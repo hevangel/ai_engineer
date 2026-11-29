@@ -85,6 +85,10 @@ For retrospective Start-date reconciliation requested by the owner:
 - When correcting a demonstrably invalid value, such as a future Start date for work already committed, record the old value, new date, commit evidence and reason in the issue comment. Do not silently erase user dates or overwrite a conflicting plausible date without evidence; leave unresolved conflicts for explicit triage.
 - Change only Start date and its evidence comment for a date-only request. Preserve Status, Path, Agent, End date, Sprint, issue state and dependency relationships. Re-read the resulting fields to verify the update.
 
+## Local issue cache
+
+`node scripts/dump-github-issues.mjs` writes `github_issues/ai_engineer-issues.json`: a complete, read-only JSON copy of the AI Engineer scope's issues, comments, labels, native blocked-by/blocking links, sub-issue hierarchy and project items with field values. It is a snapshot, not a source of truth; regenerate it instead of editing it. The project block is private project data and is committed only with owner approval; see [the cache README](../github_issues/README.md).
+
 ## GitHub CLI operations
 
 Inspect before changing:
