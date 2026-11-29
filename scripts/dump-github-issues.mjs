@@ -2,13 +2,16 @@
 // Cache GitHub issues in the AI Engineer scope as one JSON file.
 // Read-only: uses `gh api` (REST) and `gh project` (Projects v2) with the caller's credentials.
 //
-// Usage: node scripts/dump-github-issues.mjs [--full] [--repo owner/name] [--project 1] [--owner hevangel]
-//                                            [--out github_issues/ai_engineer-issues.json] [--skip-project]
+// Usage: node scripts/dump-github-issues.mjs [--full | --since <date>] [--repo owner/name] [--project 1]
+//                                            [--owner hevangel] [--out github_issues/ai_engineer-issues.json]
+//                                            [--skip-project]
 //
 // Default run is incremental. Per repository it lists every issue (cheap: 100 per page), refetches only issues
 // whose updated_at changed, refetches issues named in the repository events feed since the last sync (dependency
 // and sub-issue edits do not change updated_at), and drops issues that were deleted or transferred away.
 // Project fields are always read in full. --full rebuilds every record.
+// --since <date> lists only issues updated at or after that date and refreshes the changed ones. It removes
+// nothing and leaves the sync marker alone, so the next default run still checks events and deletions.
 // The scope is --repo plus every repository holding an issue on project 1, unless --skip-project is given.
 // A failed run leaves the previous cache file untouched.
 import {execFile} from 'node:child_process';
@@ -144,15 +147,16 @@ async function list(endpoint) {
 // ---- Planning (pure, unit-tested) -----------------------------------------------------------------------------
 
 // listed: Map number -> issue from the repository list; previous: Map number -> cached record;
-// eventNumbers: Set of numbers named by repository events since the last sync.
-export function planRepository({listed, previous, eventNumbers = new Set()}) {
+// eventNumbers: Set of numbers named by repository events since the last sync;
+// removeMissing: false for a date-filtered list, which cannot show whether a cached issue still exists.
+export function planRepository({listed, previous, eventNumbers = new Set(), removeMissing = true}) {
   const refresh = [];
   for (const [number, issue] of listed) {
     const cached = previous.get(number);
     if (!cached || cached.issue.updated_at !== issue.updated_at || eventNumbers.has(number)) refresh.push(number);
   }
-  const removed = [...previous.keys()].filter(number => !listed.has(number));
-  const carried = [...previous.keys()].filter(number => listed.has(number) && !refresh.includes(number));
+  const removed = removeMissing ? [...previous.keys()].filter(number => !listed.has(number)) : [];
+  const carried = [...previous.keys()].filter(number => !refresh.includes(number) && !removed.includes(number));
   return {refresh, removed, carried};
 }
 
@@ -215,30 +219,44 @@ async function eventNumbers(repository, since) {
 }
 
 // Returns {records, stats}. `previous` is the cached record list for this repository, or null for a full read.
-async function refreshRepository(repository, previous, since) {
-  const listedAll = await list(`repos/${repository}/issues?state=all`);
+// eventSince: default runs; reads the events feed. listSince: --since runs; lists only issues updated after it.
+async function refreshRepository(repository, previous, {eventSince = null, listSince = null} = {}) {
+  const filtered = listSince !== null;
+  const endpoint = `repos/${repository}/issues?state=all` +
+    (filtered ? `&since=${encodeURIComponent(listSince)}` : '');
+  const listedAll = await list(endpoint);
   const listed = new Map();
   let pullRequestsExcluded = 0;
   for (const issue of listedAll) {
     if (issue.pull_request) pullRequestsExcluded++;
     else listed.set(issue.number, issue);
   }
+
   const prior = new Map((previous ?? []).map(record => [record.number, record]));
-  const events = previous && since ? await eventNumbers(repository, since) : new Set();
-  const plan = previous && since
-    ? planRepository({listed, previous: prior, eventNumbers: events})
-    : {refresh: [...listed.keys()], removed: [], carried: []};
+  const mode = filtered ? 'filtered' : previous && eventSince ? 'incremental' : 'full';
+  let plan;
+  if (mode === 'full') {
+    plan = {
+      refresh: [...listed.keys()],
+      removed: [...prior.keys()].filter(number => !listed.has(number)),
+      carried: [],
+    };
+  } else {
+    const events = mode === 'incremental' ? await eventNumbers(repository, eventSince) : new Set();
+    plan = planRepository({listed, previous: prior, eventNumbers: events, removeMissing: !filtered});
+  }
 
   const refreshed = await mapLimit(plan.refresh, CONCURRENCY, number => enrich(repository, listed.get(number)));
   const carried = plan.carried.map(number => prior.get(number));
   return {
     records: [...refreshed, ...carried],
     stats: {
-      mode: previous && since ? 'incremental' : 'full',
+      mode,
+      listedSince: filtered ? listSince : null,
       refreshed: refreshed.length,
       carried: carried.length,
       removed: plan.removed.length,
-      pullRequestsExcluded,
+      pullRequestsExcluded: filtered ? null : pullRequestsExcluded, // a filtered list cannot count all pull requests
     },
   };
 }
@@ -273,7 +291,12 @@ async function readPrevious(file) {
 async function main() {
   const args = process.argv.slice(2);
   const flag = name => args.includes(name);
-  const option = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
+  const option = (name, fallback) => {
+    if (!args.includes(name)) return fallback;
+    const value = args[args.indexOf(name) + 1];
+    if (value === undefined || value.startsWith('--')) throw new Error(`${name} needs a value`);
+    return value;
+  };
   const syncConfig = JSON.parse(await fs.readFile(path.join(root, 'data/sync.json'), 'utf8'));
 
   const repo = option('--repo', 'hevangel/ai_engineer');
@@ -282,6 +305,11 @@ async function main() {
   const out = path.resolve(root, option('--out', 'github_issues/ai_engineer-issues.json'));
   const skipProject = flag('--skip-project');
   const full = flag('--full');
+  const sinceOption = args.includes('--since') ? option('--since') : null;
+  if (full && sinceOption !== null) throw new Error('--full and --since cannot be combined');
+  const sinceMs = sinceOption === null ? null : Date.parse(sinceOption);
+  if (sinceOption !== null && Number.isNaN(sinceMs)) throw new Error(`--since needs a date or timestamp, got "${sinceOption}"`);
+  const listFilter = sinceMs === null ? null : new Date(sinceMs).toISOString();
 
   const startedAt = new Date().toISOString();
   const previous = full ? null : await readPrevious(out);
@@ -305,13 +333,22 @@ async function main() {
   const records = [];
   const stats = {};
   for (const repository of repositories) {
-    const since = previous?.sync?.[repository] ? new Date(Date.parse(previous.sync[repository]) - OVERLAP_MS).toISOString() : null;
+    const syncedAt = previous?.sync?.[repository] ?? null;
+    const eventSince = syncedAt ? new Date(Date.parse(syncedAt) - OVERLAP_MS).toISOString() : null;
     const prior = previous ? previous.issues.filter(record => record.repository === repository) : null;
-    const {records: refreshed, stats: repoStats} = await refreshRepository(repository, prior, since);
+    const listSince = listFilter && syncedAt && prior ? listFilter : null;
+    if (listFilter && !listSince) log(`${repository}: no sync record; reading in full`);
+
+    const {records: refreshed, stats: repoStats} = await refreshRepository(repository, prior, {eventSince, listSince});
+    if (repoStats.pullRequestsExcluded === null) {
+      repoStats.pullRequestsExcluded = previous?.stats?.[repository]?.pullRequestsExcluded ?? 0;
+    }
     records.push(...refreshed);
     stats[repository] = repoStats;
-    sync[repository] = startedAt;
-    log(`${repository}: ${repoStats.mode}; refreshed ${repoStats.refreshed}, carried ${repoStats.carried}, removed ${repoStats.removed}`);
+    // A date-filtered run must not advance the marker: events since the old marker are still unchecked.
+    sync[repository] = listSince ? syncedAt : startedAt;
+    log(`${repository}: ${repoStats.mode}${repoStats.listedSince ? ` since ${repoStats.listedSince}` : ''}; ` +
+      `refreshed ${repoStats.refreshed}, carried ${repoStats.carried}, removed ${repoStats.removed}`);
   }
 
   // Project items are read in full each run; attach them to every record, including carried-forward ones.

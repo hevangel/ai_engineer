@@ -54,3 +54,12 @@ test('planRepository treats an empty cache as all new', () => {
   assert.deepEqual(plan.carried, []);
   assert.deepEqual(plan.removed, []);
 });
+
+test('planRepository keeps cached issues missing from a date-filtered list', () => {
+  const listed = new Map([[1, issue(1, 'a-new')]]);
+  const previous = new Map([[1, cached(1, 'a')], [2, cached(2, 'b')]]);
+  const plan = planRepository({listed, previous, removeMissing: false});
+  assert.deepEqual(plan.refresh, [1]);
+  assert.deepEqual(plan.removed, []);
+  assert.deepEqual(plan.carried, [2]);
+});
