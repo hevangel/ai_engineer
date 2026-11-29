@@ -19,11 +19,21 @@ Pull requests are excluded. Draft project items, which are not issues, appear on
 ## Regenerate
 
 ```sh
-node scripts/dump-github-issues.mjs                 # issues, comments, dependencies and project fields
-node scripts/dump-github-issues.mjs --skip-project  # issues and dependencies only; project block marked skipped
+node scripts/dump-github-issues.mjs                 # incremental: changed issues, plus project fields
+node scripts/dump-github-issues.mjs --full          # rebuild every record
+node scripts/dump-github-issues.mjs --skip-project  # no project fetch; keeps the last project block
 ```
 
-Requires `gh` with access to the repositories and, for project fields, the `project` scope on the owner. A failed run leaves the existing file untouched. Each run replaces the whole file and updates `generatedAt`.
+Requires `gh` with access to the repositories and, for project fields, the `project` scope on the owner.
+
+**Incremental by default.** Each run lists every issue in each repository (cheap: 100 per page), then refetches only:
+- issues whose `updated_at` changed or that are new;
+- issues named in the repository events feed since the last sync. Dependency and sub-issue edits do not change `updated_at`, so the events feed is the only reliable signal for them;
+- nothing else. Unchanged records carry forward, and issues deleted or transferred away are removed.
+
+Each repository's last sync time is in `sync`. A repository with no recorded sync is read in full. Project fields are always read in full. A `--full` run is needed only after a schema change or to rebuild from scratch. `stats` reports refreshed, carried and removed counts per repository.
+
+**Rate limits.** Requests are paced to at most 10 per second. The script reads `x-ratelimit-remaining` and waits for the reset when the core budget falls below 100. It retries 429s, rate-limited 403s and 5xx responses with `Retry-After`, the reset time or exponential backoff, up to six attempts. A failed run leaves the existing file untouched. Each run replaces the file atomically and updates `generatedAt`.
 
 ## Privacy
 

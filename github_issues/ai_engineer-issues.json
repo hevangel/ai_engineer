@@ -1,8 +1,11 @@
 {
-  "schemaVersion": 1,
-  "generatedAt": "2026-11-29T18:19:57.457Z",
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T19:21:26.217Z",
+  "sync": {
+    "hevangel/ai_engineer": "2026-11-29T19:21:26.217Z"
+  },
   "source": {
-    "issues": "gh api repos/{owner}/{repo}/issues (+ comments, dependencies, sub_issues, parent)",
+    "issues": "gh api repos/{owner}/{repo}/issues (+ events, comments, dependencies, sub_issues, parent)",
     "project": null
   },
   "repositories": [
@@ -13,6 +16,15 @@
     "pullRequestsExcluded": 41,
     "projectItems": null,
     "projectIssuesMatched": 0
+  },
+  "stats": {
+    "hevangel/ai_engineer": {
+      "mode": "full",
+      "refreshed": 418,
+      "carried": 0,
+      "removed": 0,
+      "pullRequestsExcluded": 41
+    }
   },
   "project": {
     "skipped": true,

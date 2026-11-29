@@ -87,7 +87,7 @@ For retrospective Start-date reconciliation requested by the owner:
 
 ## Local issue cache
 
-`node scripts/dump-github-issues.mjs` writes `github_issues/ai_engineer-issues.json`: a complete, read-only JSON copy of the AI Engineer scope's issues, comments, labels, native blocked-by/blocking links, sub-issue hierarchy and project items with field values. It is a snapshot, not a source of truth; regenerate it instead of editing it. The project block is private project data and is committed only with owner approval; see [the cache README](../github_issues/README.md).
+`node scripts/dump-github-issues.mjs` writes `github_issues/ai_engineer-issues.json`: a complete, read-only JSON copy of the AI Engineer scope's issues, comments, labels, native blocked-by/blocking links, sub-issue hierarchy and project items with field values. It is a snapshot, not a source of truth; regenerate it instead of editing it. Runs are incremental: they refetch issues whose `updated_at` changed and those named in the repository events feed (dependency edits do not bump `updated_at`), and they respect GitHub rate limits. The project block is private project data and is committed only with owner approval; see [the cache README](../github_issues/README.md).
 
 ## GitHub CLI operations
 

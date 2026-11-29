@@ -1,56 +1,170 @@
 #!/usr/bin/env node
-// Cache every GitHub issue in the AI Engineer scope as one JSON file.
+// Cache GitHub issues in the AI Engineer scope as one JSON file.
 // Read-only: uses `gh api` (REST) and `gh project` (Projects v2) with the caller's credentials.
-// Usage: node scripts/dump-github-issues.mjs [--repo owner/name] [--project 1] [--owner hevangel]
+//
+// Usage: node scripts/dump-github-issues.mjs [--full] [--repo owner/name] [--project 1] [--owner hevangel]
 //                                            [--out github_issues/ai_engineer-issues.json] [--skip-project]
+//
+// Default run is incremental. Per repository it lists every issue (cheap: 100 per page), refetches only issues
+// whose updated_at changed, refetches issues named in the repository events feed since the last sync (dependency
+// and sub-issue edits do not change updated_at), and drops issues that were deleted or transferred away.
+// Project fields are always read in full. --full rebuilds every record.
 // The scope is --repo plus every repository holding an issue on project 1, unless --skip-project is given.
 // A failed run leaves the previous cache file untouched.
 import {execFile} from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {promisify} from 'node:util';
 
 const run = promisify(execFile);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const syncConfig = JSON.parse(await fs.readFile(path.join(root, 'data/sync.json'), 'utf8'));
-const args = process.argv.slice(2);
-const flag = name => args.includes(name);
-const option = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 
-const repo = option('--repo', 'hevangel/ai_engineer');
-const projectNumber = option('--project', '1');
-const owner = option('--owner', syncConfig.githubOwner);
-const out = path.join(root, option('--out', 'github_issues/ai_engineer-issues.json'));
-const skipProject = flag('--skip-project');
-const concurrency = 6;
+export const SCHEMA_VERSION = 2;
+const CONCURRENCY = 6;
+const PACE_MS = 100; // at most 10 REST requests per second, well under GitHub's 900 points/minute secondary guidance
+const RATE_FLOOR = 100; // pause until reset when the core budget drops below this
+const MAX_ATTEMPTS = 6;
+const OVERLAP_MS = 5 * 60 * 1000; // re-read a little before the last sync to tolerate clock skew
 
-const cli = async (cmd, cmdArgs, maxBuffer = 512 * 1024 * 1024) => {
-  const {stdout} = await run(cmd, cmdArgs, {maxBuffer});
-  return JSON.parse(stdout);
-};
-const api = endpoint => cli('gh', ['api', endpoint]);
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const log = message => process.stderr.write(`[dump] ${message}\n`);
 
-// REST list endpoints are paged manually: `gh api --paginate` output is not a single JSON value for arrays.
+// ---- HTTP layer -----------------------------------------------------------------------------------------------
+
+// `gh api --include` prints the status line, headers and body; error responses are printed on stdout too.
+export function parseResponse(text) {
+  const separator = /\r?\n\r?\n/.exec(text);
+  const head = separator ? text.slice(0, separator.index) : text;
+  const bodyText = separator ? text.slice(separator.index + separator[0].length).trim() : '';
+  const [statusLine, ...lines] = head.split(/\r?\n/);
+  const headers = {};
+  for (const line of lines) {
+    const index = line.indexOf(':');
+    if (index > 0) headers[line.slice(0, index).trim().toLowerCase()] = line.slice(index + 1).trim();
+  }
+  let body = null;
+  if (bodyText) {
+    try {
+      body = JSON.parse(bodyText);
+    } catch {
+      body = bodyText;
+    }
+  }
+  return {status: Number(statusLine.split(' ')[1]), headers, body};
+}
+
+// Milliseconds to wait before retrying, or null when the response is not retryable.
+export function retryDelay(response, attempt, now = Date.now()) {
+  const {status, headers, body} = response;
+  const message = typeof body === 'object' && body ? String(body.message ?? '') : '';
+  const limited = status === 429 || (status === 403 && (headers['retry-after'] !== undefined ||
+    headers['x-ratelimit-remaining'] === '0' || /rate limit/i.test(message)));
+  if (limited) {
+    if (headers['retry-after'] !== undefined) return Number(headers['retry-after']) * 1000 + 1000;
+    if (headers['x-ratelimit-remaining'] === '0' && headers['x-ratelimit-reset'] !== undefined) {
+      return Math.max(0, Number(headers['x-ratelimit-reset']) * 1000 - now) + 1000;
+    }
+    return Math.min(2 ** attempt * 1000, 120000); // secondary limit without timing headers
+  }
+  if (status >= 500) return Math.min(2 ** attempt * 1000, 60000);
+  return null;
+}
+
+const rate = {remaining: null, resetMs: 0};
+let nextSlot = 0;
+
+async function pace() {
+  const now = Date.now();
+  const slot = Math.max(now, nextSlot);
+  nextSlot = slot + PACE_MS;
+  if (slot > now) await sleep(slot - now);
+  if (rate.remaining !== null && rate.remaining < RATE_FLOOR && Date.now() < rate.resetMs) {
+    const wait = rate.resetMs - Date.now() + 1000;
+    log(`core budget at ${rate.remaining}; waiting ${Math.ceil(wait / 1000)}s for reset`);
+    await sleep(wait);
+    rate.remaining = null;
+  }
+}
+
+// Returns the response for any HTTP status. Retries rate limits, server errors and network failures with backoff.
+export async function request(endpoint) {
+  for (let attempt = 1; ; attempt++) {
+    await pace();
+    let text;
+    try {
+      ({stdout: text} = await run('gh', ['api', '--include', endpoint], {maxBuffer: 512 * 1024 * 1024}));
+    } catch (error) {
+      if (!error.stdout) {
+        if (attempt >= MAX_ATTEMPTS) throw new Error(`gh api ${endpoint} failed: ${error.stderr || error.message}`);
+        const delay = Math.min(2 ** attempt * 1000, 60000);
+        log(`${endpoint}: network error; retry ${attempt}/${MAX_ATTEMPTS - 1} in ${delay / 1000}s`);
+        await sleep(delay);
+        continue;
+      }
+      text = error.stdout;
+    }
+    const response = parseResponse(text);
+    if (response.headers['x-ratelimit-remaining'] !== undefined) {
+      rate.remaining = Number(response.headers['x-ratelimit-remaining']);
+      rate.resetMs = Number(response.headers['x-ratelimit-reset'] ?? 0) * 1000;
+    }
+    if (response.status < 400) return response;
+    const delay = retryDelay(response, attempt);
+    if (delay === null || attempt >= MAX_ATTEMPTS) return response;
+    log(`${endpoint}: HTTP ${response.status}; retry ${attempt}/${MAX_ATTEMPTS - 1} in ${Math.ceil(delay / 1000)}s`);
+    await sleep(delay);
+  }
+}
+
+async function body(endpoint) {
+  const response = await request(endpoint);
+  if (response.status >= 400) throw new Error(`${endpoint}: HTTP ${response.status} ${response.body?.message ?? ''}`.trim());
+  return response.body;
+}
+
+// 404 means "no such resource" for this endpoint (for example, no parent issue); other errors propagate.
+async function optionalBody(endpoint) {
+  const response = await request(endpoint);
+  if (response.status === 404) return null;
+  if (response.status >= 400) throw new Error(`${endpoint}: HTTP ${response.status} ${response.body?.message ?? ''}`.trim());
+  return response.body;
+}
+
 async function list(endpoint) {
-  const sep = endpoint.includes('?') ? '&' : '?';
+  const separator = endpoint.includes('?') ? '&' : '?';
   const rows = [];
   for (let page = 1; ; page++) {
-    const batch = await api(`${endpoint}${sep}per_page=100&page=${page}`);
+    const batch = await body(`${endpoint}${separator}per_page=100&page=${page}`);
     rows.push(...batch);
     if (batch.length < 100) return rows;
   }
 }
 
-// Returns null only for GitHub's documented 404 "no parent issue" answer; every other failure propagates.
-async function optional(endpoint) {
-  try {
-    return await api(endpoint);
-  } catch (error) {
-    if (/HTTP 404/.test(String(error.stderr || error.message))) return null;
-    throw error;
+// ---- Planning (pure, unit-tested) -----------------------------------------------------------------------------
+
+// listed: Map number -> issue from the repository list; previous: Map number -> cached record;
+// eventNumbers: Set of numbers named by repository events since the last sync.
+export function planRepository({listed, previous, eventNumbers = new Set()}) {
+  const refresh = [];
+  for (const [number, issue] of listed) {
+    const cached = previous.get(number);
+    if (!cached || cached.issue.updated_at !== issue.updated_at || eventNumbers.has(number)) refresh.push(number);
   }
+  const removed = [...previous.keys()].filter(number => !listed.has(number));
+  const carried = [...previous.keys()].filter(number => listed.has(number) && !refresh.includes(number));
+  return {refresh, removed, carried};
 }
+
+// ---- Issue records --------------------------------------------------------------------------------------------
+
+const summary = entry => ({
+  repository: entry.repository?.full_name ?? entry.repository_url?.replace('https://api.github.com/repos/', ''),
+  number: entry.number,
+  title: entry.title,
+  state: entry.state,
+  url: entry.html_url,
+});
 
 async function mapLimit(items, limit, fn) {
   const results = new Array(items.length);
@@ -64,10 +178,77 @@ async function mapLimit(items, limit, fn) {
   return results;
 }
 
-// Projects v2 data (custom fields and items) comes through the gh CLI's GraphQL path.
-async function fetchProject() {
-  const fields = await cli('gh', ['project', 'field-list', projectNumber, '--owner', owner, '--format', 'json', '--limit', '1000']);
-  const items = await cli('gh', ['project', 'item-list', projectNumber, '--owner', owner, '--format', 'json', '--limit', '10000']);
+async function enrich(repository, issue) {
+  const base = `repos/${repository}/issues/${issue.number}`;
+  const [comments, blockedBy, blocking, subIssues, parent] = await Promise.all([
+    issue.comments > 0 ? list(`${base}/comments`) : [],
+    list(`${base}/dependencies/blocked_by`),
+    list(`${base}/dependencies/blocking`),
+    list(`${base}/sub_issues`),
+    optionalBody(`${base}/parent`),
+  ]);
+  return {
+    repository,
+    number: issue.number,
+    issue,
+    comments,
+    blockedBy: blockedBy.map(summary),
+    blocking: blocking.map(summary),
+    subIssues: subIssues.map(summary),
+    parent: parent ? summary(parent) : null,
+    projectItem: null,
+  };
+}
+
+// Issue numbers named by repository events newer than `since`. The feed is newest first, so reading stops early.
+async function eventNumbers(repository, since) {
+  const numbers = new Set();
+  const cutoff = Date.parse(since);
+  for (let page = 1; ; page++) {
+    const batch = await body(`repos/${repository}/issues/events?per_page=100&page=${page}`);
+    for (const event of batch) {
+      if (Date.parse(event.created_at) < cutoff) return numbers;
+      if (event.issue?.number) numbers.add(event.issue.number);
+    }
+    if (batch.length < 100) return numbers;
+  }
+}
+
+// Returns {records, stats}. `previous` is the cached record list for this repository, or null for a full read.
+async function refreshRepository(repository, previous, since) {
+  const listedAll = await list(`repos/${repository}/issues?state=all`);
+  const listed = new Map();
+  let pullRequestsExcluded = 0;
+  for (const issue of listedAll) {
+    if (issue.pull_request) pullRequestsExcluded++;
+    else listed.set(issue.number, issue);
+  }
+  const prior = new Map((previous ?? []).map(record => [record.number, record]));
+  const events = previous && since ? await eventNumbers(repository, since) : new Set();
+  const plan = previous && since
+    ? planRepository({listed, previous: prior, eventNumbers: events})
+    : {refresh: [...listed.keys()], removed: [], carried: []};
+
+  const refreshed = await mapLimit(plan.refresh, CONCURRENCY, number => enrich(repository, listed.get(number)));
+  const carried = plan.carried.map(number => prior.get(number));
+  return {
+    records: [...refreshed, ...carried],
+    stats: {
+      mode: previous && since ? 'incremental' : 'full',
+      refreshed: refreshed.length,
+      carried: carried.length,
+      removed: plan.removed.length,
+      pullRequestsExcluded,
+    },
+  };
+}
+
+// ---- Project --------------------------------------------------------------------------------------------------
+
+async function fetchProject(owner, projectNumber) {
+  const cli = async cmdArgs => JSON.parse((await run('gh', cmdArgs, {maxBuffer: 512 * 1024 * 1024})).stdout);
+  const fields = await cli(['project', 'field-list', projectNumber, '--owner', owner, '--format', 'json', '--limit', '1000']);
+  const items = await cli(['project', 'item-list', projectNumber, '--owner', owner, '--format', 'json', '--limit', '10000']);
   return {
     owner,
     number: Number(projectNumber),
@@ -78,90 +259,112 @@ async function fetchProject() {
   };
 }
 
-const issueKey = (repository, number) => `${repository}#${number}`;
-const repoOf = entry => entry.repository?.full_name ?? entry.repository_url?.replace('https://api.github.com/repos/', '');
-const summary = entry => ({repository: repoOf(entry), number: entry.number, title: entry.title, state: entry.state, url: entry.html_url});
+// ---- Main -----------------------------------------------------------------------------------------------------
 
-async function dumpRepository(repository) {
-  const all = await list(`repos/${repository}/issues?state=all`);
-  const issues = all.filter(issue => !issue.pull_request);
-  return {pullRequestsExcluded: all.length - issues.length, issues: await mapLimit(issues, concurrency, async issue => {
-    const base = `repos/${repository}/issues/${issue.number}`;
-    const [comments, blockedBy, blocking, subIssues, parent] = await Promise.all([
-      issue.comments > 0 ? list(`${base}/comments`) : [],
-      list(`${base}/dependencies/blocked_by`),
-      list(`${base}/dependencies/blocking`),
-      list(`${base}/sub_issues`),
-      optional(`${base}/parent`),
-    ]);
-    return {
-      repository,
-      number: issue.number,
-      issue,
-      comments,
-      blockedBy: blockedBy.map(summary),
-      blocking: blocking.map(summary),
-      subIssues: subIssues.map(summary),
-      parent: parent ? summary(parent) : null,
-    };
-  })};
-}
-
-const generatedAt = new Date().toISOString();
-const project = skipProject ? null : await fetchProject();
-const projectIssueRepos = project
-  ? project.items.filter(item => item.content?.type === 'Issue').map(item => item.content.repository)
-  : [];
-const repositories = [...new Set([repo, ...projectIssueRepos])].sort();
-
-const records = [];
-let pullRequestsExcluded = 0;
-for (const repository of repositories) {
-  const dump = await dumpRepository(repository);
-  pullRequestsExcluded += dump.pullRequestsExcluded;
-  records.push(...dump.issues);
-}
-
-// Attach each project item to its issue, keeping every field value; draft items stay in project.items only.
-const itemByKey = new Map();
-if (project) {
-  for (const item of project.items) {
-    if (item.content?.type === 'Issue') itemByKey.set(issueKey(item.content.repository, item.content.number), item);
+async function readPrevious(file) {
+  try {
+    const cache = JSON.parse(await fs.readFile(file, 'utf8'));
+    return cache.schemaVersion === SCHEMA_VERSION ? cache : null;
+  } catch {
+    return null;
   }
 }
-for (const record of records) {
-  const item = itemByKey.get(issueKey(record.repository, record.number)) ?? null;
-  record.projectItem = item ? Object.fromEntries(Object.entries(item).filter(([key]) => key !== 'content')) : null;
-}
-records.sort((a, b) => a.repository.localeCompare(b.repository) || a.number - b.number);
 
-const cache = {
-  schemaVersion: 1,
-  generatedAt,
-  source: {
-    issues: 'gh api repos/{owner}/{repo}/issues (+ comments, dependencies, sub_issues, parent)',
-    project: project ? `gh project item-list ${projectNumber} --owner ${owner}` : null,
-  },
-  repositories,
-  counts: {
-    issues: records.length,
-    pullRequestsExcluded,
-    projectItems: project ? project.items.length : null,
-    projectIssuesMatched: records.filter(record => record.projectItem).length,
-  },
-  project: project ?? {skipped: true, reason: '--skip-project: project fields not fetched'},
-  issues: records,
-};
+async function main() {
+  const args = process.argv.slice(2);
+  const flag = name => args.includes(name);
+  const option = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
+  const syncConfig = JSON.parse(await fs.readFile(path.join(root, 'data/sync.json'), 'utf8'));
 
-const temp = `${out}.tmp`;
-try {
-  await fs.mkdir(path.dirname(out), {recursive: true});
-  await fs.writeFile(temp, JSON.stringify(cache, null, 2) + '\n');
-  await fs.rename(temp, out);
-} catch (error) {
-  await fs.rm(temp, {force: true});
-  throw error;
+  const repo = option('--repo', 'hevangel/ai_engineer');
+  const projectNumber = option('--project', '1');
+  const owner = option('--owner', syncConfig.githubOwner);
+  const out = path.resolve(root, option('--out', 'github_issues/ai_engineer-issues.json'));
+  const skipProject = flag('--skip-project');
+  const full = flag('--full');
+
+  const startedAt = new Date().toISOString();
+  const previous = full ? null : await readPrevious(out);
+
+  let project;
+  if (!skipProject) {
+    project = await fetchProject(owner, projectNumber);
+  } else if (previous && previous.project && !previous.project.skipped) {
+    project = previous.project; // carry forward the last fetched project block
+  } else {
+    project = {skipped: true, reason: '--skip-project: project fields not fetched'};
+  }
+
+  const projectIssueRepos = project.skipped ? [] : project.items
+    .filter(item => item.content?.type === 'Issue')
+    .map(item => item.content.repository);
+  const previousRepos = project.skipped && previous ? previous.repositories : [];
+  const repositories = [...new Set([repo, ...projectIssueRepos, ...previousRepos])].sort();
+
+  const sync = {};
+  const records = [];
+  const stats = {};
+  for (const repository of repositories) {
+    const since = previous?.sync?.[repository] ? new Date(Date.parse(previous.sync[repository]) - OVERLAP_MS).toISOString() : null;
+    const prior = previous ? previous.issues.filter(record => record.repository === repository) : null;
+    const {records: refreshed, stats: repoStats} = await refreshRepository(repository, prior, since);
+    records.push(...refreshed);
+    stats[repository] = repoStats;
+    sync[repository] = startedAt;
+    log(`${repository}: ${repoStats.mode}; refreshed ${repoStats.refreshed}, carried ${repoStats.carried}, removed ${repoStats.removed}`);
+  }
+
+  // Project items are read in full each run; attach them to every record, including carried-forward ones.
+  const itemByKey = new Map();
+  if (!project.skipped) {
+    for (const item of project.items) {
+      if (item.content?.type === 'Issue') itemByKey.set(`${item.content.repository}#${item.content.number}`, item);
+    }
+  }
+  for (const record of records) {
+    const item = itemByKey.get(`${record.repository}#${record.number}`) ?? null;
+    record.projectItem = item ? Object.fromEntries(Object.entries(item).filter(([key]) => key !== 'content')) : null;
+  }
+  records.sort((a, b) => a.repository.localeCompare(b.repository) || a.number - b.number);
+
+  const pullRequestsExcluded = Object.values(stats).reduce((sum, s) => sum + s.pullRequestsExcluded, 0);
+  const cache = {
+    schemaVersion: SCHEMA_VERSION,
+    generatedAt: startedAt,
+    sync,
+    source: {
+      issues: 'gh api repos/{owner}/{repo}/issues (+ events, comments, dependencies, sub_issues, parent)',
+      project: project.skipped ? null : `gh project item-list ${projectNumber} --owner ${owner}`,
+    },
+    repositories,
+    counts: {
+      issues: records.length,
+      pullRequestsExcluded,
+      projectItems: project.skipped ? null : project.items.length,
+      projectIssuesMatched: records.filter(record => record.projectItem).length,
+    },
+    stats,
+    project,
+    issues: records,
+  };
+
+  const temp = `${out}.tmp`;
+  try {
+    await fs.mkdir(path.dirname(out), {recursive: true});
+    await fs.writeFile(temp, JSON.stringify(cache, null, 2) + '\n');
+    await fs.rename(temp, out);
+  } catch (error) {
+    await fs.rm(temp, {force: true});
+    throw error;
+  }
+  console.log(`Cached ${records.length} issues from ${repositories.length} repositories` +
+    (project.skipped ? ' (project fields skipped)' : ` with ${project.items.length} project items`) +
+    ` into ${path.relative(root, out)}`);
 }
-console.log(`Cached ${records.length} issues from ${repositories.length} repositories` +
-  (project ? ` with ${project.items.length} project items` : ' (project fields skipped)') +
-  ` into ${path.relative(root, out)}`);
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  main().catch(error => {
+    process.stderr.write(`dump-github-issues: ${error.message}\n`);
+    process.exitCode = 1;
+  });
+}
