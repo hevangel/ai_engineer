@@ -13,6 +13,9 @@
 [submodule "e1647-rs"]
 	path = e1647-rs
 	url = https://github.com/hevangel/e1647-rs.git
+[submodule "ai_robotics_engineer"]
+	path = ai_robotics_engineer
+	url = https://github.com/hevangel/ai_robotics_engineer.git
 [submodule "learning/computer_architecture_a_quantitative_approach"]
 	path = learning/computer_architecture_a_quantitative_approach
 	url = https://github.com/hevangel/computer_architecture_a_quantitative_approach.git
@@ -34,3 +37,6 @@
 [submodule "learning/digital_design"]
 	path = learning/digital_design
 	url = https://github.com/hevangel/digital_design.git
+[submodule "learning/rust_programming_language"]
+	path = learning/rust_programming_language
+	url = https://github.com/hevangel/rust_programming_language
