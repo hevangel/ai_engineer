@@ -311,3 +311,41 @@ The approximately 1975 16 KiB 8008 SCELBI 8B is distinct from the 1974 8H. https
 - fpga: https://github.com/hevangel/ai_engineer/issues/344
 
 Existing SV work is unmerged in hardware PR #65 at commit `49c1bf6e7e4f4b423b26bd14ec20b0147428e09e`, path `ai_hw_engineer/system/scelbi_8b`. System status Building reflects partial implementation, not complete verification. Historical reports were inspected, not rerun. LET hangs, missing waveform/screenshots, paper tape and supplements remain explicit. Other tracks are Planned. Software depends on the compiler profile; existing emulators may be used without waiting for the Rust emulator/frontend. The frontend defaults to Rust/WASM with optional Xezim SV signal inspection. No exact licensed photograph was selected; the timeline uses Photo needed.
+
+## Early FPGA and programmable-logic architecture roadmap
+
+Candidate scope comes from the owner-supplied overview. Dates and architecture summaries remain research leads; each issue requires primary manufacturer or archival sources before its device contract is fixed. All chip issues are in project 1 under Chips and Planned. Family trackers own the listed native member issues.
+
+| Key | Canonical issue | Identified member issues |
+| --- | --- | --- |
+| xilinx_xc2000 | [ai_hw_engineer#323 — XC2000 / XC2064 and XC2018](https://github.com/hevangel/ai_hw_engineer/issues/323) | [XC2064 #343](https://github.com/hevangel/ai_hw_engineer/issues/343), [XC2018 #344](https://github.com/hevangel/ai_hw_engineer/issues/344) |
+| xilinx_xc3000 | [ai_hw_engineer#325 — XC3000](https://github.com/hevangel/ai_hw_engineer/issues/325) | [XC3020 #345](https://github.com/hevangel/ai_hw_engineer/issues/345) |
+| actel_a10xx | [ai_hw_engineer#326 — A10xx antifuse family](https://github.com/hevangel/ai_hw_engineer/issues/326) | [A1010 #346](https://github.com/hevangel/ai_hw_engineer/issues/346), [A1020 #347](https://github.com/hevangel/ai_hw_engineer/issues/347) |
+| plessey_era60100 | [ai_hw_engineer#327 — ERA60100](https://github.com/hevangel/ai_hw_engineer/issues/327) | — |
+| algotronix_cal1024 | [ai_hw_engineer#328 — CAL1024](https://github.com/hevangel/ai_hw_engineer/issues/328) | — |
+| xilinx_xc4000 | [ai_hw_engineer#329 — XC4000 / XC4005 profile](https://github.com/hevangel/ai_hw_engineer/issues/329) | [XC4005 #348](https://github.com/hevangel/ai_hw_engineer/issues/348) |
+| quicklogic_pasic1 | [ai_hw_engineer#330 — pASIC 1](https://github.com/hevangel/ai_hw_engineer/issues/330) | [pASIC 1 #349](https://github.com/hevangel/ai_hw_engineer/issues/349) |
+| concurrent_cfa6006 | [ai_hw_engineer#331 — CFA6006](https://github.com/hevangel/ai_hw_engineer/issues/331) | [CFA6006 #350](https://github.com/hevangel/ai_hw_engineer/issues/350) |
+| altera_flex8000 | [ai_hw_engineer#332 — FLEX 8000 / EPF8282 profile](https://github.com/hevangel/ai_hw_engineer/issues/332) | [EPF8282 #351](https://github.com/hevangel/ai_hw_engineer/issues/351) |
+| atmel_at6000 | [ai_hw_engineer#333 — AT6000](https://github.com/hevangel/ai_hw_engineer/issues/333) | [AT6000 #352](https://github.com/hevangel/ai_hw_engineer/issues/352) |
+| att_orca | [ai_hw_engineer#334 — ORCA family](https://github.com/hevangel/ai_hw_engineer/issues/334) | Exact members to be sourced |
+| xilinx_xc5200 | [ai_hw_engineer#335 — XC5200 family](https://github.com/hevangel/ai_hw_engineer/issues/335) | Exact members to be sourced |
+| xilinx_xc6200 | [ai_hw_engineer#336 — XC6200 / XC6216 profile](https://github.com/hevangel/ai_hw_engineer/issues/336) | [XC6216 #353](https://github.com/hevangel/ai_hw_engineer/issues/353) |
+| altera_flex10k | [ai_hw_engineer#337 — FLEX 10K family](https://github.com/hevangel/ai_hw_engineer/issues/337) | Exact members to be sourced |
+| intersil_im5200 | [ai_hw_engineer#338 — IM5200 FPLA](https://github.com/hevangel/ai_hw_engineer/issues/338) | — |
+| mmi_pal16l8 | [ai_hw_engineer#339 — PAL16L8](https://github.com/hevangel/ai_hw_engineer/issues/339) | — |
+| altera_ep300 | [ai_hw_engineer#340 — EP300](https://github.com/hevangel/ai_hw_engineer/issues/340) | — |
+| altera_ep600 | [ai_hw_engineer#341 — EP600](https://github.com/hevangel/ai_hw_engineer/issues/341) | — |
+| lattice_gal16v8 | [ai_hw_engineer#342 — GAL16V8](https://github.com/hevangel/ai_hw_engineer/issues/342) | — |
+
+The FPGA issues follow the planned build-before-tools order. Rust implementation tooling is coordinated under the FPGA workstream until the planned ai_fpga_engineer repository exists:
+
+| Key | Issue | Workstream | Blocked by |
+| --- | --- | --- | --- |
+| fpga_rust_tools | [Rust synthesis, placement, routing and bitstream generation](https://github.com/hevangel/ai_engineer/issues/483) | FPGA | Staged child issues below |
+| fpga_rust_synthesis | [Synthesis](https://github.com/hevangel/ai_engineer/issues/484) | FPGA | All 19 chip-family trackers above |
+| fpga_rust_placement | [Placement](https://github.com/hevangel/ai_engineer/issues/485) | FPGA | [Synthesis #484](https://github.com/hevangel/ai_engineer/issues/484) |
+| fpga_rust_routing | [Routing](https://github.com/hevangel/ai_engineer/issues/486) | FPGA | [Placement #485](https://github.com/hevangel/ai_engineer/issues/485) |
+| fpga_rust_bitstream | [Bitstream generation](https://github.com/hevangel/ai_engineer/issues/487) | FPGA | [Routing #486](https://github.com/hevangel/ai_engineer/issues/486) |
+
+The synthesis stage has native blocked-by edges to every chip-family tracker. Chip implementation is to be completed before the tool build sequence; tool-stage research does not claim that gate has passed. Transfer the Rust implementation issues to ai_fpga_engineer when that repository is established.
