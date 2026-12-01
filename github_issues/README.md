@@ -1,0 +1,43 @@
+# GitHub issue cache
+
+`ai_engineer-issues.json` is a local JSON copy of the GitHub issues in the AI Engineer scope, written by `node scripts/dump-github-issues.mjs`. It is a read-only snapshot for review and offline search; GitHub stays the source of truth. Regenerate it rather than editing it by hand.
+
+## Contents
+
+- `repositories`: the repositories in scope. Always `hevangel/ai_engineer`, plus every repository holding an issue on [project 1](https://github.com/users/hevangel/projects/1) when project fields are fetched.
+- `counts`: issue, pull-request-excluded and project-item totals.
+- `project`: Projects v2 fields (`fields`) and every item (`items`) with its custom field values, or `{"skipped": true}` when the run used `--skip-project`.
+- `issues[]`, one per issue, sorted by repository and number:
+  - `issue`: the complete REST issue object, including title, body, state, state reason, labels, assignees, milestone, issue type, timestamps, reactions and counts.
+  - `comments`: every comment on the issue.
+  - `blockedBy` / `blocking`: native GitHub blocked-by relationships, with repository, number, title, state and URL.
+  - `subIssues` / `parent`: native sub-issue hierarchy.
+  - `projectItem`: the issue's project item with all field values (Status, Path, Start date, Agent, Workstream, Sprint and others), or `null`.
+
+Pull requests are excluded. Draft project items, which are not issues, appear only in `project.items`.
+
+## Regenerate
+
+```sh
+node scripts/dump-github-issues.mjs                 # incremental: changed issues, plus project fields
+node scripts/dump-github-issues.mjs --full          # rebuild every record
+node scripts/dump-github-issues.mjs --since 2026-11-20  # refresh issues updated on or after a date
+node scripts/dump-github-issues.mjs --skip-project  # no project fetch; keeps the last project block
+```
+
+Requires `gh` with access to the repositories and, for project fields, the `project` scope on the owner.
+
+**Incremental by default.** Each run lists every issue in each repository (cheap: 100 per page), then refetches only:
+- issues whose `updated_at` changed or that are new;
+- issues named in the repository events feed since the last sync. Dependency and sub-issue edits do not change `updated_at`, so the events feed is the only reliable signal for them;
+- nothing else. Unchanged records carry forward, and issues deleted or transferred away are removed.
+
+Each repository's last sync time is in `sync`. A repository with no recorded sync is read in full.
+
+**`--since <date>`.** The run lists only issues whose `updated_at` is at or after the date, and refreshes the changed ones. Cached issues outside that window are kept as they are. A filtered run cannot see deletions or transfers, so it removes nothing, and it leaves the repository's `sync` time unchanged. The next default run therefore still checks the events feed and removes deleted issues. `--since` cannot be combined with `--full`. Project fields are always read in full. A `--full` run is needed only after a schema change or to rebuild from scratch. `stats` reports refreshed, carried and removed counts per repository.
+
+**Rate limits.** Requests are paced to at most 10 per second. The script reads `x-ratelimit-remaining` and waits for the reset when the core budget falls below 100. It retries 429s, rate-limited 403s and 5xx responses with `Retry-After`, the reset time or exponential backoff, up to six attempts. A failed run leaves the existing file untouched. Each run replaces the file atomically and updates `generatedAt`.
+
+## Privacy
+
+The repository is public, but the AI Engineer project is private. Project field values are private project data. Commit a regenerated file that includes `project` only after the owner approves that publication.
