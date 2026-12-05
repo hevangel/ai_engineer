@@ -1,6 +1,6 @@
 # GitHub issue cache
 
-`ai_engineer-issues.json` is a local JSON copy of the GitHub issues in the AI Engineer scope, written by `node scripts/dump-github-issues.mjs`. It is a read-only snapshot for review and offline search; GitHub stays the source of truth. Regenerate it rather than editing it by hand.
+`ai_engineer-issues.json` is a local JSON copy of the GitHub issues in the AI Engineer scope, written by `node scripts/dump-github-issues.mjs`. It is a snapshot for review and offline search; GitHub stays the source of truth. The dump command only reads GitHub. To intentionally push supported issue fields from a reviewed cache record, use `node scripts/sync-github-issues.mjs`; it defaults to dry-run and needs `--apply` to write.
 
 ## Contents
 
@@ -37,6 +37,17 @@ Each repository's last sync time is in `sync`. A repository with no recorded syn
 **`--since <date>`.** The run lists only issues whose `updated_at` is at or after the date, and refreshes the changed ones. Cached issues outside that window are kept as they are. A filtered run cannot see deletions or transfers, so it removes nothing, and it leaves the repository's `sync` time unchanged. The next default run therefore still checks the events feed and removes deleted issues. `--since` cannot be combined with `--full`. Project fields are always read in full. A `--full` run is needed only after a schema change or to rebuild from scratch. `stats` reports refreshed, carried and removed counts per repository.
 
 **Rate limits.** Requests are paced to at most 10 per second. The script reads `x-ratelimit-remaining` and waits for the reset when the core budget falls below 100. It retries 429s, rate-limited 403s and 5xx responses with `Retry-After`, the reset time or exponential backoff, up to six attempts. A failed run leaves the existing file untouched. Each run replaces the file atomically and updates `generatedAt`.
+
+## Push selected cache changes
+
+```sh
+node scripts/sync-github-issues.mjs --issue hevangel/ai_hw_engineer#435
+node scripts/sync-github-issues.mjs --issue hevangel/ai_hw_engineer#435 --apply
+```
+
+The push tool selects one or more issues explicitly. `--all --confirm-all` is available for intentional bulk reconciliation, but can take a long time. It checks the cached `updated_at` against GitHub for every selected issue before the first write; a changed issue stops the run so you can refresh and reconcile the cache. Apply mode writes changed title, body, labels, assignees and milestone. State changes require `--allow-state`. It sends at most one REST request per second, honors rate-limit reset and retry headers, and retries transient failures. After a fully successful apply, it refreshes the corresponding issue records in the local cache; a partial failure leaves the cache untouched, so refresh it from GitHub before retrying.
+
+Relationship writes are separate opt-ins: `--sync-relations` adds cached blocked-by and sub-issue relationships; it does not remove anything. `--replace-relations` also removes live relationships absent from the cache and requires `--apply`. Issue comments and Projects v2 custom fields are never written. Keep the cache's `project` block private as described below.
 
 ## Privacy
 
