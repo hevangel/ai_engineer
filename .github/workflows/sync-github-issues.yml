@@ -1,0 +1,76 @@
+name: Sync GitHub issue cache
+
+on:
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+  pull-requests: write
+
+concurrency:
+  group: github-issue-cache-sync
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Refresh public issue cache
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/dump-github-issues.mjs --skip-project --public-cache
+
+      - name: Open or update cache pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          GH_OWNER: ${{ github.repository_owner }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch='automation/github-issue-cache-sync'
+          cache='github_issues/ai_engineer-issues.json'
+
+          if git diff --quiet -- "$cache"; then
+            echo 'Issue cache is already current.'
+            exit 0
+          fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch --create "$branch"
+          git add -- "$cache"
+          git commit -m 'Refresh public GitHub issue cache'
+          git push --force origin "HEAD:refs/heads/$branch"
+
+          existing_pr=$(gh api "repos/$GH_REPO/pulls?state=open&head=$GH_OWNER:$branch" --jq '.[0].number // empty')
+          if [[ -n "$existing_pr" ]]; then
+            echo "Updated existing issue cache pull request #$existing_pr"
+            exit 0
+          fi
+
+          body=$(cat <<'EOF'
+          This automated update refreshes the public GitHub issue cache.
+
+          The workflow uses the repository-scoped `GITHUB_TOKEN`, omits Projects v2 data, and opens this pull request for review instead of pushing generated data directly to `main`.
+          EOF
+          )
+          gh api "repos/$GH_REPO/pulls" --method POST \
+            -f title='Refresh public GitHub issue cache' \
+            -f head="$branch" \
+            -f base='main' \
+            -f body="$body"

@@ -23,6 +23,7 @@ node scripts/dump-github-issues.mjs                 # incremental: changed issue
 node scripts/dump-github-issues.mjs --full          # rebuild every record
 node scripts/dump-github-issues.mjs --since 2026-11-20  # refresh issues updated on or after a date
 node scripts/dump-github-issues.mjs --skip-project  # no project fetch; keeps the last project block
+node scripts/dump-github-issues.mjs --skip-project --public-cache  # omit and clear Projects v2 fields
 ```
 
 Requires `gh` with access to the repositories and, for project fields, the `project` scope on the owner.
@@ -35,6 +36,8 @@ Requires `gh` with access to the repositories and, for project fields, the `proj
 Each repository's last sync time is in `sync`. A repository with no recorded sync is read in full.
 
 **`--since <date>`.** The run lists only issues whose `updated_at` is at or after the date, and refreshes the changed ones. Cached issues outside that window are kept as they are. A filtered run cannot see deletions or transfers, so it removes nothing, and it leaves the repository's `sync` time unchanged. The next default run therefore still checks the events feed and removes deleted issues. `--since` cannot be combined with `--full`. Project fields are always read in full. A `--full` run is needed only after a schema change or to rebuild from scratch. `stats` reports refreshed, carried and removed counts per repository.
+
+**`--public-cache`.** Use with `--skip-project` to avoid Project v2 API access and explicitly remove any previously cached project fields and project items from the output. The automated GitHub Actions sync uses this mode before proposing a cache update, so it cannot carry private Project v2 data into its pull request. Ordinary `--skip-project` retains the prior project block for local workflows.
 
 **Rate limits.** Requests are paced to at most 10 per second. The script reads `x-ratelimit-remaining` and waits for the reset when the core budget falls below 100. It retries 429s, rate-limited 403s and 5xx responses with `Retry-After`, the reset time or exponential backoff, up to six attempts. A failed run leaves the existing file untouched. Each run replaces the file atomically and updates `generatedAt`.
 
