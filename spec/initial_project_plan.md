@@ -349,3 +349,31 @@ The FPGA issues follow the planned build-before-tools order. Rust implementation
 | fpga_rust_bitstream | [Bitstream generation](https://github.com/hevangel/ai_engineer/issues/487) | FPGA | [Routing #486](https://github.com/hevangel/ai_engineer/issues/486) |
 
 The synthesis stage has native blocked-by edges to every chip-family tracker. Chip implementation is to be completed before the tool build sequence; tool-stage research does not claim that gate has passed. Transfer the Rust implementation issues to ai_fpga_engineer when that repository is established.
+
+## IA-32 post-386 chip-only expansion (2026-12-05)
+
+The owner expanded chip reconstruction beyond the prior 386 endpoint, using the shared CPU reference as a candidate list. This authorizes chip issues and chip reconstruction only; it does not add 486-and-later computers, system software, frontends or FPGA system builds. Family names, model revisions, dates and architectural claims remain candidates until checked against primary manufacturer documentation. See the linked issue acceptance criteria for source and implementation gates.
+
+| Family | Canonical issue | Native member issues |
+| --- | --- | --- |
+| Chips & Technologies Super386 | [ai_hw_engineer#378](https://github.com/hevangel/ai_hw_engineer/issues/378) | [38600DX #397](https://github.com/hevangel/ai_hw_engineer/issues/397), [38600SX #398](https://github.com/hevangel/ai_hw_engineer/issues/398) |
+| Intel i486 | [#379](https://github.com/hevangel/ai_hw_engineer/issues/379) | [#399](https://github.com/hevangel/ai_hw_engineer/issues/399), [#400](https://github.com/hevangel/ai_hw_engineer/issues/400), [#401](https://github.com/hevangel/ai_hw_engineer/issues/401), [#402](https://github.com/hevangel/ai_hw_engineer/issues/402), [#403](https://github.com/hevangel/ai_hw_engineer/issues/403) |
+| AMD Am486 | [#380](https://github.com/hevangel/ai_hw_engineer/issues/380) | [#404](https://github.com/hevangel/ai_hw_engineer/issues/404), [#405](https://github.com/hevangel/ai_hw_engineer/issues/405), [#406](https://github.com/hevangel/ai_hw_engineer/issues/406) |
+| AMD Am5x86 | [#381](https://github.com/hevangel/ai_hw_engineer/issues/381) | [#407](https://github.com/hevangel/ai_hw_engineer/issues/407) |
+| Cyrix/TI Cx486 | [#382](https://github.com/hevangel/ai_hw_engineer/issues/382) | [#408](https://github.com/hevangel/ai_hw_engineer/issues/408), [#409](https://github.com/hevangel/ai_hw_engineer/issues/409), [#410](https://github.com/hevangel/ai_hw_engineer/issues/410) |
+| Cyrix Cx5x86 | [#383](https://github.com/hevangel/ai_hw_engineer/issues/383) | [#413](https://github.com/hevangel/ai_hw_engineer/issues/413) |
+| IBM 486SLC2 / Blue Lightning | [#384](https://github.com/hevangel/ai_hw_engineer/issues/384) | [#411](https://github.com/hevangel/ai_hw_engineer/issues/411), [#412](https://github.com/hevangel/ai_hw_engineer/issues/412) |
+| Intel Pentium P5 | [#385](https://github.com/hevangel/ai_hw_engineer/issues/385) | [#414](https://github.com/hevangel/ai_hw_engineer/issues/414), [#415](https://github.com/hevangel/ai_hw_engineer/issues/415), [#416](https://github.com/hevangel/ai_hw_engineer/issues/416) |
+| NexGen Nx586 | [ai_hw_engineer#386](https://github.com/hevangel/ai_hw_engineer/issues/386) | Standalone processor issue |
+| NexGen Nx587 | [#387](https://github.com/hevangel/ai_hw_engineer/issues/387) | Standalone coprocessor issue |
+| AMD K5 / SSA/5 / 5k86 | [#388](https://github.com/hevangel/ai_hw_engineer/issues/388) | Standalone family issue; exact members to be sourced |
+| Cyrix 6x86 / M1, 6x86MX / M2, MII | [#389](https://github.com/hevangel/ai_hw_engineer/issues/389) | [#417](https://github.com/hevangel/ai_hw_engineer/issues/417), [#418](https://github.com/hevangel/ai_hw_engineer/issues/418), [#419](https://github.com/hevangel/ai_hw_engineer/issues/419) |
+| Cyrix MediaGX | [#390](https://github.com/hevangel/ai_hw_engineer/issues/390) | Standalone integrated-processor issue |
+| IDT/Centaur WinChip | [#391](https://github.com/hevangel/ai_hw_engineer/issues/391) | [#420](https://github.com/hevangel/ai_hw_engineer/issues/420), [#421](https://github.com/hevangel/ai_hw_engineer/issues/421) |
+| Rise mP6 | [#392](https://github.com/hevangel/ai_hw_engineer/issues/392) | Standalone processor issue |
+| Intel P6 | [#393](https://github.com/hevangel/ai_hw_engineer/issues/393) | [#422](https://github.com/hevangel/ai_hw_engineer/issues/422), [#423](https://github.com/hevangel/ai_hw_engineer/issues/423), [#424](https://github.com/hevangel/ai_hw_engineer/issues/424), [#425](https://github.com/hevangel/ai_hw_engineer/issues/425) |
+| AMD K6 | [#394](https://github.com/hevangel/ai_hw_engineer/issues/394) | [#426](https://github.com/hevangel/ai_hw_engineer/issues/426), [#427](https://github.com/hevangel/ai_hw_engineer/issues/427), [#428](https://github.com/hevangel/ai_hw_engineer/issues/428) |
+| AMD Athlon K7 | [#395](https://github.com/hevangel/ai_hw_engineer/issues/395) | [#429](https://github.com/hevangel/ai_hw_engineer/issues/429), [#430](https://github.com/hevangel/ai_hw_engineer/issues/430), [#431](https://github.com/hevangel/ai_hw_engineer/issues/431) |
+| Transmeta Crusoe | [#396](https://github.com/hevangel/ai_hw_engineer/issues/396) | [#432](https://github.com/hevangel/ai_hw_engineer/issues/432), [#433](https://github.com/hevangel/ai_hw_engineer/issues/433), [#434](https://github.com/hevangel/ai_hw_engineer/issues/434) |
+
+The existing [Intel 80386 family tracker #116](https://github.com/hevangel/ai_engineer/issues/116) remains canonical for DX/SX and now includes [386SL #435](https://github.com/hevangel/ai_hw_engineer/issues/435) and [386EX #436](https://github.com/hevangel/ai_hw_engineer/issues/436) as sourced member candidates. Existing IBM 386SLC and AMD Am386 trackers are reused; no duplicate family issues were created. Native family/member hierarchy records decomposition. These processor builds are independent, so no historical-lineage blocked-by edges were added; add real system prerequisites only when a specific host configuration is selected.

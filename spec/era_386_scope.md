@@ -130,3 +130,7 @@ AMD 8086/8088, 80186/80188, 80286/Am286 and Am386DX/SX have explicit history ent
 [287 and 387 profiles](coprocessors_287_387.md) retain canonical #113/#115, distinguish 387DX/SX history and host interfaces, and record optional machine configurations without adding base-machine blockers. The 387SX has a separate photograph and a November 1988 manufacturer-document bound.
 
 See [Roland LAPC-I ISA profiles](roland_isa.md) for the 1989 manufacturer-document bound, licensed photo, four planned host buses and physical-fit qualifications.
+
+## Chip-only CPU scope extension (2026-12-05)
+
+The owner has now authorized reconstruction of the additional Intel 386SL/386EX and selected Super386, 486 through K7, and Crusoe processor/coprocessor chips listed in the [roadmap issue inventory](initial_project_plan.md#ia-32-post-386-chip-only-expansion-2026-12-05). This decision covers chip issues and chip reconstruction only; it does not expand the selected computer, software or FPGA-system endpoints beyond the existing 386/68030 plan. Every candidate model, revision and architecture must still be verified from primary sources before implementation. The chip targets are independent; native issue hierarchy groups physical members and no blocked-by edge is inferred from historical lineage.
