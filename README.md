@@ -94,6 +94,16 @@ node scripts/serve.mjs
 
 Open **http://127.0.0.1:4173/**. Serve the page over HTTP so its JSON files load correctly.
 
+## Run the local issue dashboard
+
+The separate read-only issue dashboard has a Python API, browser interface, CLI and MCP server. Run Python through `uv`:
+
+```powershell
+uv run --project issue_dashboard python -m issue_dashboard serve
+```
+
+Open **http://127.0.0.1:8787/**. See [issue_dashboard/README.md](issue_dashboard/README.md) for CLI and MCP setup.
+
 To explore the hardware/software projects and learning references as well, run `git submodule update --init`. Initialize nested dependencies only when you need them; some are large.
 
 Maintainers can find status-refresh commands, checks and release instructions in [scripts/README.md](scripts/README.md) and the [website maintenance guide](spec/website.md). GitHub Pages serves a static snapshot from the generated `gh-pages` branch.
