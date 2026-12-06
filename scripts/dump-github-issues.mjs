@@ -4,7 +4,7 @@
 //
 // Usage: node scripts/dump-github-issues.mjs [--full | --since <date>] [--repo owner/name] [--project 1]
 //                                            [--owner hevangel] [--out github_issues/ai_engineer-issues.json]
-//                                            [--skip-project]
+//                                            [--skip-project] [--public-cache]
 //
 // Default run is incremental. Per repository it lists every issue (cheap: 100 per page), refetches only issues
 // whose updated_at changed, refetches issues named in the repository events feed since the last sync (dependency
@@ -13,6 +13,7 @@
 // --since <date> lists only issues updated at or after that date and refreshes the changed ones. It removes
 // nothing and leaves the sync marker alone, so the next default run still checks events and deletions.
 // The scope is --repo plus every repository holding an issue on project 1, unless --skip-project is given.
+// --public-cache skips Project v2 and clears carried-forward Project v2 fields/items from the output.
 // A failed run leaves the previous cache file untouched.
 import {execFile} from 'node:child_process';
 import fs from 'node:fs/promises';
@@ -304,6 +305,7 @@ async function main() {
   const owner = option('--owner', syncConfig.githubOwner);
   const out = path.resolve(root, option('--out', 'github_issues/ai_engineer-issues.json'));
   const skipProject = flag('--skip-project');
+  const publicCache = flag('--public-cache');
   const full = flag('--full');
   const sinceOption = args.includes('--since') ? option('--since') : null;
   if (full && sinceOption !== null) throw new Error('--full and --since cannot be combined');
@@ -315,12 +317,17 @@ async function main() {
   const previous = full ? null : await readPrevious(out);
 
   let project;
+  if (publicCache && !skipProject) {
+    throw new Error('--public-cache requires --skip-project');
+  }
   if (!skipProject) {
     project = await fetchProject(owner, projectNumber);
-  } else if (previous && previous.project && !previous.project.skipped) {
+  } else if (!publicCache && previous && previous.project && !previous.project.skipped) {
     project = previous.project; // carry forward the last fetched project block
   } else {
-    project = {skipped: true, reason: '--skip-project: project fields not fetched'};
+    project = {skipped: true, reason: publicCache
+      ? '--public-cache: Project v2 data omitted'
+      : '--skip-project: project fields not fetched'};
   }
 
   const projectIssueRepos = project.skipped ? [] : project.items
