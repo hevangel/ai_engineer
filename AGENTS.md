@@ -13,6 +13,7 @@ Read the specification that covers your task before changing anything:
 | Task | Read |
 | --- | --- |
 | Any change: mission, repository map, submodule ownership and pins, public-content accuracy, branch workflow | [spec/repository.md](spec/repository.md) |
+| Local cached GitHub issue dashboard, Python API, CLI and MCP server | [issue_dashboard/README.md](issue_dashboard/README.md), [github_issues/README.md](github_issues/README.md) |
 | Using the learning reference textbooks, their editions, ownership and citation expectations | [learning/README.md](learning/README.md), [spec/repository.md](spec/repository.md) |
 | Website pages, rendering, styles, data flow, status refresh, timeline content, checks and GitHub Pages publication | [spec/website.md](spec/website.md) |
 | Page wording, labels, tooltips, help text, filter tabs, wire legend, stage badge icons and colors (all JSON-driven) | [spec/website.md](spec/website.md) (data table, rendering and navigation), `data/ui.json`, `data/stages.json` |
@@ -35,6 +36,7 @@ Read the specification that covers your task before changing anything:
 ## Essential rules
 
 - Work in a feature branch and merge through a reviewed pull request; never push directly to `main`.
+- Always run Python through `uv` (for example, `uv run --project issue_dashboard python -m issue_dashboard ...`); do not invoke `python` or `python3` directly. Keep Python dependencies and commands declared in the relevant `pyproject.toml`.
 - Keep the site static: no server runtime, credentials, analytics or visitor-tracking scripts.
 - Keep statuses, connections, colors and percentages in the JSON data files, never hard-coded in HTML or presentation code. Verification requires inspected, linked evidence.
 - Keep user-visible wording in JSON too. Labels, tooltips, dialog and help text, counts, filter tabs, the wire legend and the status-guide footnote live in `data/ui.json` and are read with `text('<path>')` in `assets/timeline.js`; stage and build icons (SVG shape lists) and colors live in `data/stages.json`. Add new wording or icons there, never inline in `timeline.js` or `index.html`. Build SVG with DOM calls from the shape allowlist, never by inserting markup strings. All editable facts, wording and curation/configuration data must come from JSON under `data/`. `index.html` is generated from the structural `templates/index.html` and `data/ui.json` by `node scripts/render-site.mjs`; edit the JSON/template and regenerate, never hand-edit its text. The generated HTML also carries no-JavaScript and load-error wording so those work if JSON loading fails. Photo attribution is `data/photo-credits.json`; photo-search curation is `data/image-import.json`; sync metadata is `data/sync.json`. Layout measurements, DOM identifiers, protocol/state identifiers and technical diagnostics remain code. See [spec/content_data.md](spec/content_data.md).

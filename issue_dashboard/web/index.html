@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AI Engineer · Issue cache</title>
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <script src="/assets/dashboard.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="AI Engineer issue dashboard home">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span><strong>AI Engineer</strong><small>Issue cache</small></span>
+      </a>
+      <div class="topbar-meta">
+        <span class="local-badge"><i aria-hidden="true"></i>Local snapshot</span>
+        <button class="icon-button" id="refresh-button" type="button" title="Reload the cache view" aria-label="Reload the cache view">↻</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">READ ONLY · OFFLINE SEARCH</p>
+          <h1>Issue workspace</h1>
+          <p class="intro-copy">Search and inspect the GitHub issue snapshot stored on this machine.</p>
+        </div>
+        <div class="snapshot-stamp"><span>Cache generated</span><strong id="generated-at">Loading…</strong></div>
+      </section>
+
+      <section class="metrics" aria-label="Issue cache summary">
+        <article class="metric"><span>Total issues</span><strong id="metric-issues">—</strong></article>
+        <article class="metric"><span>Repositories</span><strong id="metric-repositories">—</strong></article>
+        <article class="metric"><span>Project items</span><strong id="metric-project">—</strong></article>
+        <article class="metric metric-path"><span>Cache file</span><strong id="cache-path">—</strong></article>
+      </section>
+
+      <section class="workspace" aria-label="Issue search and details">
+        <div class="results-panel">
+          <form class="filters" id="filter-form">
+            <label class="search-field">
+              <span class="sr-only">Search issues</span>
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="query" name="q" type="search" placeholder="Search titles, issue text, labels…" autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <div class="filter-row">
+              <label><span>Repository</span><select id="repository-filter" name="repository"><option value="">All repositories</option></select></label>
+              <label><span>State</span><select id="state-filter" name="state"><option value="all">All states</option><option value="open">Open</option><option value="closed">Closed</option></select></label>
+              <label><span>Project status</span><select id="status-filter" name="status"><option value="">Any status</option></select></label>
+              <label><span>Workstream</span><select id="workstream-filter" name="workstream"><option value="">Any workstream</option></select></label>
+              <label><span>Agent</span><select id="agent-filter" name="agent"><option value="">Any agent</option></select></label>
+              <label><span>Label</span><select id="label-filter" name="label"><option value="">Any label</option></select></label>
+            </div>
+          </form>
+          <div class="results-heading"><strong id="result-count">Loading issues…</strong><span id="page-label"></span></div>
+          <div class="issue-list" id="issue-list" aria-live="polite"></div>
+          <div class="pagination">
+            <button id="previous-page" class="quiet-button" type="button" disabled>← Previous</button>
+            <button id="next-page" class="quiet-button" type="button" disabled>Next →</button>
+          </div>
+        </div>
+
+        <aside class="detail-panel" id="detail-panel" aria-label="Selected issue details">
+          <div class="empty-detail" id="empty-detail">
+            <span class="empty-icon" aria-hidden="true">↖</span>
+            <h2>Select an issue</h2>
+            <p>Choose a result to inspect its body, labels, comments and cached project fields.</p>
+          </div>
+          <div class="issue-detail hidden" id="issue-detail">
+            <div class="detail-topline"><span id="detail-key"></span><a id="github-link" href="#" target="_blank" rel="noreferrer">Open on GitHub ↗</a></div>
+            <h2 id="detail-title"></h2>
+            <div class="detail-badges" id="detail-badges"></div>
+            <section class="detail-section"><h3>Issue body</h3><pre id="detail-body" class="body-text"></pre></section>
+            <section class="detail-section"><h3>Project fields</h3><dl id="detail-project" class="field-list"></dl></section>
+            <section class="detail-section"><h3>Relationships</h3><div id="detail-relations" class="relationship-list"></div></section>
+            <section class="detail-section"><h3>Comments <span id="comment-count" class="section-count"></span></h3><div id="detail-comments" class="comments-list"></div></section>
+          </div>
+        </aside>
+      </section>
+      <p class="footer-note">This dashboard reads the local cache and makes no GitHub API calls. Refresh the snapshot with <code>node scripts/dump-github-issues.mjs</code>.</p>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
