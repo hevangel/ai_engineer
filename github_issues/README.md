@@ -46,11 +46,15 @@ Each repository's last sync time is in `sync`. A repository with no recorded syn
 ```sh
 node scripts/sync-github-issues.mjs --issue hevangel/ai_hw_engineer#435
 node scripts/sync-github-issues.mjs --issue hevangel/ai_hw_engineer#435 --apply
+node scripts/sync-github-issues.mjs --issue hevangel/ai_hw_engineer#435 --sync-project
+node scripts/sync-github-issues.mjs --issue hevangel/ai_hw_engineer#435 --sync-project --apply
 ```
 
 The push tool selects one or more issues explicitly. `--all --confirm-all` is available for intentional bulk reconciliation, but can take a long time. It checks the cached `updated_at` against GitHub for every selected issue before the first write; a changed issue stops the run so you can refresh and reconcile the cache. Apply mode writes changed title, body, labels, assignees and milestone. State changes require `--allow-state`. It sends at most one REST request per second, honors rate-limit reset and retry headers, and retries transient failures. After a fully successful apply, it refreshes the corresponding issue records in the local cache; a partial failure leaves the cache untouched, so refresh it from GitHub before retrying.
 
-Relationship writes are separate opt-ins: `--sync-relations` adds cached blocked-by and sub-issue relationships; it does not remove anything. `--replace-relations` also removes live relationships absent from the cache and requires `--apply`. Issue comments and Projects v2 custom fields are never written. Keep the cache's `project` block private as described below.
+Relationship writes are separate opt-ins: `--sync-relations` adds cached blocked-by and sub-issue relationships; it does not remove anything. `--replace-relations` also removes live relationships absent from the cache and requires `--apply`.
+
+Project custom fields are another opt-in: `--sync-project` previews `Status`, `Agent`, `Sprint`, `Start date`, `End date`, `Workstream` and `Path`; add `--apply` to write them. It requires a full private project snapshot from the normal dump, plus `gh` access to the project. Edit the selected issue's `projectItem` values; the full `project.items` copy is the saved baseline. Before writing, the script reads the live project and aborts if a targeted field changed since that baseline. On success it refreshes the cached project snapshot. Built-in fields such as Title, Labels, Assignees and Milestone follow the corresponding issue fields; computed fields, comments and unrelated project fields are never written. `--public-cache` deliberately removes the project snapshot, so run a normal dump before using `--sync-project`. Keep the cache's `project` block private as described below.
 
 ## Privacy
 

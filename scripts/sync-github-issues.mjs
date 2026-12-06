@@ -1,18 +1,27 @@
 #!/usr/bin/env node
 // Apply explicitly selected records from the local issue cache to GitHub.
-// Dry-run by default. Project V2 custom fields and comments are intentionally read-only here.
+// Dry-run by default. Project V2 custom fields are an explicit opt-in; comments stay read-only.
 import {spawn} from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PACE_MS = 1000; // One REST request per second, including reads and writes.
+const PACE_MS = 1000; // Pace REST and gh project (GraphQL) requests conservatively.
 const RATE_FLOOR = 100;
 const MAX_ATTEMPTS = 6;
 const MAX_BUFFER = 64 * 1024 * 1024;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const log = message => process.stderr.write(`[sync] ${message}\n`);
+const PROJECT_EDITORS = new Map([
+  ['Status', 'singleSelect'],
+  ['Agent', 'singleSelect'],
+  ['Sprint', 'iteration'],
+  ['Start date', 'date'],
+  ['End date', 'date'],
+  ['Workstream', 'singleSelect'],
+  ['Path', 'text'],
+]);
 
 let nextRequestAt = 0;
 let remaining = null;
@@ -75,6 +84,42 @@ async function runGh(args, input = null) {
     }));
     child.stdin.end(input === null ? undefined : `${JSON.stringify(input)}\n`);
   });
+}
+
+async function runGhCommand(args) {
+  for (let attempt = 1; ; attempt++) {
+    await pace();
+    const result = await new Promise((resolve, reject) => {
+      const child = spawn('gh', args, {windowsHide: true, stdio: ['ignore', 'pipe', 'pipe']});
+      const stdout = [], stderr = [];
+      child.stdout.on('data', chunk => stdout.push(chunk));
+      child.stderr.on('data', chunk => stderr.push(chunk));
+      child.on('error', reject);
+      child.on('close', code => resolve({code, stdout: Buffer.concat(stdout).toString('utf8'), stderr: Buffer.concat(stderr).toString('utf8')}));
+    });
+    if (result.code === 0) return result.stdout;
+    const detail = result.stderr.trim() || result.stdout.trim() || `exit ${result.code}`;
+    const retryable = /rate limit|secondary rate|abuse|try again|HTTP 5\d\d|timeout|temporar/i.test(detail);
+    if (!retryable || attempt >= MAX_ATTEMPTS) throw new Error(`gh ${args.join(' ')} failed: ${detail}`);
+    const retryAfter = detail.match(/retry[- ]after[: ]+(\d+)/i);
+    let delay = retryAfter ? Number(retryAfter[1]) * 1000 + 1000 : Math.min(2 ** attempt * 1000, 120000);
+    if (!retryAfter && /secondary|abuse/i.test(detail)) delay = Math.max(delay, 60000);
+    if (!retryAfter && /rate limit.*exceeded/i.test(detail) && !/secondary/i.test(detail)) {
+      try {
+        const rateLimit = await getJson('rate_limit');
+        const reset = Number(rateLimit.resources?.graphql?.reset ?? 0) * 1000;
+        if (reset > Date.now()) delay = reset - Date.now() + 1000;
+      } catch { /* Fall back to exponential backoff when the REST rate endpoint is unavailable. */ }
+    }
+    log(`gh ${args.slice(0, 3).join(' ')}: transient GraphQL/CLI error; retry ${attempt}/${MAX_ATTEMPTS - 1} in ${Math.ceil(delay / 1000)}s`);
+    await sleep(delay);
+  }
+}
+
+async function runGhJson(args) {
+  const output = await runGhCommand(args);
+  try { return JSON.parse(output); }
+  catch { throw new Error(`Could not parse JSON from gh ${args.join(' ')}`); }
 }
 
 async function pace() {
@@ -175,8 +220,148 @@ export function diffIssue(cached, remote, {allowState = false} = {}) {
   return {payload, changed};
 }
 
+function projectIssueKey(item) {
+  const content = item?.content;
+  return content?.type === 'Issue' && content.repository && Number.isInteger(content.number)
+    ? issueKey(content.repository.toLowerCase(), content.number)
+    : null;
+}
+
+function projectComparable(value, kind) {
+  if (value === null || value === undefined) return null;
+  if (kind === 'iteration') return value.iterationId ?? null;
+  return value;
+}
+
+async function fetchLiveProject(cache) {
+  if (!cache.project || cache.project.skipped || !Array.isArray(cache.project.fields) || !Array.isArray(cache.project.items)) {
+    throw new Error('--sync-project needs a complete project snapshot; run dump-github-issues.mjs without --skip-project first');
+  }
+  const owner = cache.project.owner;
+  const number = cache.project.number;
+  if (!owner || !Number.isInteger(number)) throw new Error('Project cache is missing its owner or number');
+  const view = await runGhJson(['project', 'view', String(number), '--owner', owner, '--format', 'json']);
+  if (!view.id) throw new Error(`Could not read the project node ID for ${owner} project ${number}`);
+  const fieldResult = await runGhJson(['project', 'field-list', String(number), '--owner', owner, '--format', 'json', '--limit', '1000']);
+  const itemResult = await runGhJson(['project', 'item-list', String(number), '--owner', owner, '--format', 'json', '--limit', '10000']);
+  if (!Array.isArray(fieldResult.fields) || !Array.isArray(itemResult.items)) throw new Error('Unexpected gh project JSON response');
+  return {id: view.id, owner, number, fields: fieldResult.fields, items: itemResult.items};
+}
+
+function planProjectFields(record, cache, liveProject) {
+  if (!record.projectItem) return {projectItemId: null, projectChanges: []};
+  const key = issueKey(record.repository.toLowerCase(), record.number);
+  const cachedItem = cache.project.items.find(item => projectIssueKey(item) === key);
+  const liveItem = liveProject.items.find(item => projectIssueKey(item) === key);
+  if (!cachedItem || !liveItem) throw new Error(`${key}: project item is missing from the cache or live project; refresh the project snapshot`);
+  if (record.projectItem.id && record.projectItem.id !== cachedItem.id) throw new Error(`${key}: issue projectItem and project.items cache entries disagree`);
+
+  const changes = [];
+  for (const [name, kind] of PROJECT_EDITORS) {
+    const cachedField = cache.project.fields.find(field => field.name === name);
+    const liveField = liveProject.fields.find(field => field.name === name);
+    if (!cachedField || !liveField || cachedField.type !== liveField.type) {
+      throw new Error(`${key}: project field ${JSON.stringify(name)} is missing or changed; refresh the project snapshot`);
+    }
+    const desired = record.projectItem[name.toLowerCase()];
+    const baseline = cachedItem[name.toLowerCase()];
+    const remote = liveItem[name.toLowerCase()];
+    const desiredValue = projectComparable(desired, kind);
+    const baselineValue = projectComparable(baseline, kind);
+    const remoteValue = projectComparable(remote, kind);
+    if (equalJson(desiredValue, baselineValue) || equalJson(desiredValue, remoteValue)) continue;
+    if (!equalJson(baselineValue, remoteValue)) {
+      throw new Error(`${key}: project field ${JSON.stringify(name)} changed on GitHub since the cached snapshot; refresh and reconcile before applying`);
+    }
+
+    let value = null;
+    if (kind === 'singleSelect' && desired !== null && desired !== undefined) {
+      if (typeof desired !== 'string') throw new Error(`${key}: ${name} must be a single-select option name or null`);
+      const option = liveField.options?.find(candidate => candidate.name === desired);
+      if (!option) throw new Error(`${key}: ${name} option ${JSON.stringify(desired)} is not present in the live project`);
+      value = option.id;
+    } else if (kind === 'iteration' && desired !== null && desired !== undefined) {
+      value = typeof desired === 'object' ? desired.iterationId : null;
+      if (!value) throw new Error(`${key}: Sprint must contain an iterationId from the project cache, or be null`);
+    } else if ((kind === 'date' || kind === 'text') && desired !== null && desired !== undefined) {
+      if (typeof desired !== 'string') throw new Error(`${key}: ${name} must be text or null`);
+      value = desired;
+    }
+    changes.push({name, kind, fieldId: liveField.id, value, desired});
+  }
+  return {projectItemId: liveItem.id, projectChanges: changes};
+}
+
+async function applyProjectChanges(plan, projectId, liveProject) {
+  for (const change of plan.projectChanges) {
+    const args = ['project', 'item-edit', '--id', plan.projectItemId, '--project-id', projectId, '--field-id', change.fieldId];
+    if (change.value === null) args.push('--clear');
+    else if (change.kind === 'singleSelect') args.push('--single-select-option-id', change.value);
+    else if (change.kind === 'iteration') args.push('--iteration-id', change.value);
+    else if (change.kind === 'date') args.push('--date', change.value);
+    else args.push('--text', change.value);
+    await runGhCommand(args);
+    const item = liveProject.items.find(candidate => candidate.id === plan.projectItemId);
+    if (item) {
+      const key = change.name.toLowerCase();
+      if (change.desired === null || change.desired === undefined) delete item[key];
+      else item[key] = change.desired;
+    }
+  }
+}
+
+function updateProjectCache(cache, liveProject, plans, updatedIssues) {
+  for (const plan of plans) {
+    const issue = updatedIssues.get(issueKey(plan.record.repository, plan.record.number));
+    const item = liveProject.items.find(candidate => projectIssueKey(candidate) === issueKey(plan.record.repository.toLowerCase(), plan.record.number));
+    if (!issue || !item) continue;
+    item.title = issue.title;
+    item.labels = labelsOf(issue);
+    item.assignees = assigneesOf(issue);
+    if (issue.milestone?.title) item.milestone = issue.milestone.title;
+    else delete item.milestone;
+    if (item.content) item.content = {...item.content, title: issue.title, body: issue.body, url: issue.html_url};
+  }
+  cache.project.fields = liveProject.fields;
+  cache.project.items = liveProject.items;
+  cache.project.fetchedAt = new Date().toISOString();
+  cache.project.totalCount = liveProject.items.length;
+  const itemByKey = new Map(cache.project.items.map(item => [projectIssueKey(item), item]).filter(([key]) => key));
+  for (const record of cache.issues) {
+    const item = itemByKey.get(issueKey(record.repository.toLowerCase(), record.number));
+    record.projectItem = item ? Object.fromEntries(Object.entries(item).filter(([name]) => name !== 'content')) : null;
+  }
+  for (const plan of plans) if (plan.projectItemId) plan.record.projectItem = {
+    ...plan.record.projectItem,
+    id: plan.projectItemId,
+  };
+  cache.counts.projectItems = liveProject.items.length;
+  cache.counts.projectIssuesMatched = cache.issues.filter(record => record.projectItem).length;
+}
+
+function refreshDerivedIssueFields(cache, updatedIssues) {
+  const update = (item, issue) => {
+    item.title = issue.title;
+    item.labels = labelsOf(issue);
+    item.assignees = assigneesOf(issue);
+    if (issue.milestone?.title) item.milestone = issue.milestone.title;
+    else delete item.milestone;
+    if (item.content) item.content = {...item.content, title: issue.title, body: issue.body, url: issue.html_url};
+  };
+  for (const record of cache.issues) {
+    const issue = updatedIssues.get(issueKey(record.repository, record.number));
+    if (!issue) continue;
+    if (record.projectItem) update(record.projectItem, issue);
+  }
+  for (const item of cache.project?.items ?? []) {
+    const key = projectIssueKey(item);
+    const issue = key ? updatedIssues.get(key) : null;
+    if (issue) update(item, issue);
+  }
+}
+
 function parseArgs(args) {
-  const options = {issues: [], apply: false, allowState: false, syncRelations: false, replaceRelations: false};
+  const options = {issues: [], apply: false, allowState: false, syncRelations: false, replaceRelations: false, syncProject: false};
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (arg === '--apply') options.apply = true;
@@ -184,6 +369,7 @@ function parseArgs(args) {
     else if (arg === '--confirm-all') options.confirmAll = true;
     else if (arg === '--allow-state') options.allowState = true;
     else if (arg === '--sync-relations') options.syncRelations = true;
+    else if (arg === '--sync-project') options.syncProject = true;
     else if (arg === '--replace-relations') { options.syncRelations = true; options.replaceRelations = true; }
     else if (arg === '--issue') options.issues.push(args[++i]);
     else if (arg === '--cache') options.cache = args[++i];
@@ -253,7 +439,10 @@ async function planRecord(record, recordByKey, options) {
     ]);
     relations = planRelations(record, {blockedBy, subIssues}, recordByKey, options.replaceRelations);
   }
-  return {record, remote, issueDiff, relations};
+  const projectPlan = options.syncProject
+    ? planProjectFields(record, options.cacheData, options.liveProject)
+    : {projectItemId: null, projectChanges: []};
+  return {record, remote, issueDiff, relations, ...projectPlan};
 }
 
 function describePlan(plan, options) {
@@ -262,10 +451,13 @@ function describePlan(plan, options) {
   const additions = plan.relations.additions.map(r => `add ${r.kind} ${summaryKey(r.summary)}`);
   const removals = plan.relations.removals.map(r => `remove ${r.kind} ${summaryKey(r.summary)}`);
   const relationText = [...additions, ...removals].join('; ') || (options.syncRelations ? 'relationships already match' : 'relationships untouched');
-  console.log(`${options.apply ? 'APPLY' : 'DRY RUN'} ${key}: ${fields}; ${relationText}`);
+  const projectText = plan.projectChanges.length
+    ? `project fields: ${plan.projectChanges.map(change => change.name).join(', ')}`
+    : (options.syncProject ? (plan.projectItemId ? 'project fields already match' : 'no project item') : 'project fields untouched');
+  console.log(`${options.apply ? 'APPLY' : 'DRY RUN'} ${key}: ${fields}; ${relationText}; ${projectText}`);
 }
 
-async function applyPlan(plan) {
+async function applyPlan(plan, projectId, liveProject) {
   const {record, issueDiff, relations} = plan;
   const base = `repos/${record.repository}/issues/${record.number}`;
   let savedIssue = plan.remote;
@@ -289,6 +481,7 @@ async function applyPlan(plan) {
       await request(`${base}/sub_issue`, {method: 'DELETE', body: {sub_issue_id: targetId}});
     }
   }
+  if (plan.projectChanges.length) await applyProjectChanges(plan, projectId, liveProject);
   return savedIssue;
 }
 
@@ -312,11 +505,13 @@ Options:
   --allow-state           Include open/closed state changes (separate, explicit opt-in).
   --sync-relations        Add cached blocked-by and sub-issue relationships; never removes.
   --replace-relations     Also remove live relationships missing from cache; requires --apply.
+  --sync-project          Preview cached Status, Agent, Sprint, dates, Workstream and Path changes.
   --cache <path>          Cache file (default github_issues/ai_engineer-issues.json).
   --all --confirm-all     Select the whole cache (network-intensive; use only intentionally).
   --help                  Print this help.
 
-Issue comments and Project V2 custom fields are never written by this script.
+Issue comments and derived Project V2 fields are never written by this script.
+Add --apply to write project fields; they require a full private project snapshot in the cache.
 `;
 
 async function main() {
@@ -336,6 +531,12 @@ async function main() {
   });
   if (options.all) log(`preflighting all ${records.length} cached issues at one REST request per second`);
 
+  const liveProject = options.syncProject ? await fetchLiveProject(cache) : null;
+  if (options.syncProject) {
+    options.cacheData = cache;
+    options.liveProject = liveProject;
+  }
+
   // Preflight every selected record before the first write, so stale issue snapshots fail safely.
   const plans = [];
   for (const record of records) plans.push(await planRecord(record, recordByKey, options));
@@ -347,7 +548,7 @@ async function main() {
 
   const updatedIssues = new Map();
   for (const plan of plans) {
-    const saved = await applyPlan(plan);
+    const saved = await applyPlan(plan, liveProject?.id, liveProject);
     updatedIssues.set(issueKey(plan.record.repository, plan.record.number), saved);
   }
   // Reflect completed issue updates in the cache so its updated_at baseline remains current.
@@ -365,9 +566,11 @@ async function main() {
       plan.record.subIssues = subIssues.map(entry => ({repository: entry.repository?.full_name ?? entry.repository_url?.replace('https://api.github.com/repos/', ''), number: entry.number, title: entry.title, state: entry.state, url: entry.html_url}));
     }
   }
+  if (liveProject) updateProjectCache(cache, liveProject, plans, updatedIssues);
+  refreshDerivedIssueFields(cache, updatedIssues);
   cache.generatedAt = new Date().toISOString();
   await writeCache(cachePath, cache);
-  console.log(`Applied ${plans.length} selected issue record(s); updated the local cache. Project V2 fields and comments were untouched.`);
+  console.log(`Applied ${plans.length} selected issue record(s); updated the local cache${liveProject ? ' and refreshed the project snapshot' : ''}.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
