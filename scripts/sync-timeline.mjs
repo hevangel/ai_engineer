@@ -26,7 +26,7 @@ export function normalizeIssue(issue,projectStatus=null){
  if(stage==='sources_ready'&&(coverage.total===null||coverage.cleaned!==coverage.total))throw Error('Sources ready requires explicit 100% cleaned source coverage');
  if(!fromProject&&stage==='ai_verified'&&!verifyRecord(meta.verification?.ai))throw Error('AI verification needs evidence URL and timestamp');
  if(!fromProject&&stage==='human_verified'&&!verifyRecord(meta.verification?.human,true))throw Error('Human verification needs reviewer, evidence URL and timestamp');
- return {stage,coverage,verification:{ai:verifyRecord(meta.verification?.ai)?{evidence:meta.verification.ai.evidence,at:meta.verification.ai.at}:null,human:verifyRecord(meta.verification?.human,true)?{evidence:meta.verification.human.evidence,at:meta.verification.human.at,reviewer:meta.verification.human.reviewer}:null},issueState:issue.state,projectStatus,updatedAt:issue.updated_at,issueUrl:issue.html_url};
+ return {stage,coverage,verification:{ai:verifyRecord(meta.verification?.ai)?{evidence:meta.verification.ai.evidence,at:meta.verification.ai.at}:null,human:verifyRecord(meta.verification?.human,true)?{evidence:meta.verification.human.evidence,at:meta.verification.human.at,reviewer:meta.verification.human.reviewer}:null},issueState:issue.state,projectStatus,blocked:projectStatus==='Blocked',updatedAt:issue.updated_at,issueUrl:issue.html_url};
 }
 function gh(args){return JSON.parse(execFileSync('gh',args,{encoding:'utf8',maxBuffer:32*1024*1024}));}
 /* The project's Path field is "<repo>/<repository-relative path>"; map the short repo name through data/sync.json. */

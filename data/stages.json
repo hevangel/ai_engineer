@@ -170,5 +170,27 @@
       "color": "#237647",
       "description": "A named human approval links supporting evidence."
     }
-  ]
+  ],
+  "flags": {
+    "blocked": {
+      "label": "Blocked",
+      "icon": {
+        "viewBox": "0 0 24 24",
+        "shapes": [
+          {
+            "tag": "circle",
+            "cx": 12,
+            "cy": 12,
+            "r": 10
+          },
+          {
+            "tag": "path",
+            "d": "m4.9 4.9 14.2 14.2"
+          }
+        ]
+      },
+      "color": "#b3261e",
+      "description": "Active work cannot progress until a named dependency or external condition changes. The timeline stage is unchanged."
+    }
+  }
 }
