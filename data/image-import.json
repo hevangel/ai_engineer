@@ -547,7 +547,12 @@
     "amd_am26xx",
     "amd_am27xx",
     "amd_am28xx",
-    "amd_am29xxx"
+    "amd_am29xxx",
+    "chip_amd_am486_family",
+    "chip_amd_am5x86_family",
+    "chip_amd_k5_ssa_5_5k86_processor_family",
+    "chip_amd_k6_processor_family",
+    "chip_amd_athlon_k7_family"
   ],
   "userSupplied": {
     "amd_am2501": {

@@ -93,6 +93,82 @@
     "wdc": {
       "name": "Western Design Center",
       "color": "#005a9c"
+    },
+    "xilinx": {
+      "name": "Xilinx",
+      "color": "#1f6f8b"
+    },
+    "actel": {
+      "name": "Actel",
+      "color": "#5b7b1e"
+    },
+    "plessey": {
+      "name": "Plessey",
+      "color": "#3d5a80"
+    },
+    "algotronix": {
+      "name": "Algotronix",
+      "color": "#6d4c41"
+    },
+    "quicklogic": {
+      "name": "QuickLogic",
+      "color": "#2a9d8f"
+    },
+    "concurrent": {
+      "name": "Concurrent Logic",
+      "color": "#9b2226"
+    },
+    "altera": {
+      "name": "Altera",
+      "color": "#4a148c"
+    },
+    "atmel": {
+      "name": "Atmel",
+      "color": "#00897b"
+    },
+    "att": {
+      "name": "AT&T",
+      "color": "#37474f"
+    },
+    "intersil": {
+      "name": "Intersil",
+      "color": "#bf6d00"
+    },
+    "mmi": {
+      "name": "MMI",
+      "color": "#2f4f4f"
+    },
+    "lattice": {
+      "name": "Lattice",
+      "color": "#8d6e63"
+    },
+    "cyrix": {
+      "name": "Cyrix",
+      "color": "#1b5e20"
+    },
+    "nexgen": {
+      "name": "NexGen",
+      "color": "#c2185b"
+    },
+    "idt": {
+      "name": "IDT / Centaur",
+      "color": "#546e7a"
+    },
+    "rise": {
+      "name": "Rise Technology",
+      "color": "#827717"
+    },
+    "transmeta": {
+      "name": "Transmeta",
+      "color": "#004d40"
+    },
+    "rca": {
+      "name": "RCA",
+      "color": "#7a1f5c"
+    },
+    "fairchild": {
+      "name": "Fairchild",
+      "color": "#8a5a00"
     }
   },
   "eras": [
@@ -4508,6 +4584,1041 @@
           "note": "Manufacturer architecture and product documentation."
         }
       ]
+    },
+    {
+      "id": "chip_xilinx_xc2000_fpga_family",
+      "title": "Xilinx XC2000 FPGA family",
+      "kind": "chip",
+      "company": "xilinx",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Xilinx XC2000 FPGA family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 323,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/323"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Xilinx XC2000 FPGA family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_xilinx_xc3000_fpga_family",
+      "title": "Xilinx XC3000 FPGA family",
+      "kind": "chip",
+      "company": "xilinx",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Xilinx XC3000 FPGA family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 325,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/325"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Xilinx XC3000 FPGA family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_actel_a10xx_antifuse_fpga_family",
+      "title": "Actel A10xx antifuse FPGA family",
+      "kind": "chip",
+      "company": "actel",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Actel A10xx antifuse FPGA family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 326,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/326"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Actel A10xx antifuse FPGA family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_plessey_era60100_reconfigurable_logic",
+      "title": "Plessey ERA60100 reconfigurable logic",
+      "kind": "chip",
+      "company": "plessey",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Plessey ERA60100 reconfigurable logic integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 327,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/327"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Plessey ERA60100 reconfigurable logic (reconstruction candidate)"
+    },
+    {
+      "id": "chip_algotronix_cal1024_dynamically_reconfigurable_logic",
+      "title": "Algotronix CAL1024 dynamically reconfigurable logic",
+      "kind": "chip",
+      "company": "algotronix",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Algotronix CAL1024 dynamically reconfigurable logic integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 328,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/328"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Algotronix CAL1024 dynamically reconfigurable logic (reconstruction candidate)"
+    },
+    {
+      "id": "chip_xilinx_xc4000_fpga_family",
+      "title": "Xilinx XC4000 FPGA family",
+      "kind": "chip",
+      "company": "xilinx",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Xilinx XC4000 FPGA family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 329,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/329"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Xilinx XC4000 FPGA family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_quicklogic_pasic_1_antifuse_fpga",
+      "title": "QuickLogic pASIC 1 antifuse FPGA",
+      "kind": "chip",
+      "company": "quicklogic",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "QuickLogic pASIC 1 antifuse FPGA integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 330,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/330"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "QuickLogic pASIC 1 antifuse FPGA (reconstruction candidate)"
+    },
+    {
+      "id": "chip_concurrent_logic_cfa6006_fine_grained_logic_array",
+      "title": "Concurrent Logic CFA6006 fine-grained logic array",
+      "kind": "chip",
+      "company": "concurrent",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Concurrent Logic CFA6006 fine-grained logic array integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 331,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/331"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Concurrent Logic CFA6006 fine-grained logic array (reconstruction candidate)"
+    },
+    {
+      "id": "chip_altera_flex_8000_fpga_family",
+      "title": "Altera FLEX 8000 FPGA family",
+      "kind": "chip",
+      "company": "altera",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Altera FLEX 8000 FPGA family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 332,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/332"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Altera FLEX 8000 FPGA family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_atmel_at6000_dynamically_reconfigurable_fpga",
+      "title": "Atmel AT6000 dynamically reconfigurable FPGA",
+      "kind": "chip",
+      "company": "atmel",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Atmel AT6000 dynamically reconfigurable FPGA integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 333,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/333"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Atmel AT6000 dynamically reconfigurable FPGA (reconstruction candidate)"
+    },
+    {
+      "id": "chip_at_and_t_orca_fpga_family",
+      "title": "AT&T ORCA FPGA family",
+      "kind": "chip",
+      "company": "att",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "AT&T ORCA FPGA family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 334,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/334"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "AT&T ORCA FPGA family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_xilinx_xc5200_fpga_family",
+      "title": "Xilinx XC5200 FPGA family",
+      "kind": "chip",
+      "company": "xilinx",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Xilinx XC5200 FPGA family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 335,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/335"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Xilinx XC5200 FPGA family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_xilinx_xc6200_fpga_family",
+      "title": "Xilinx XC6200 FPGA family",
+      "kind": "chip",
+      "company": "xilinx",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Xilinx XC6200 FPGA family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 336,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/336"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Xilinx XC6200 FPGA family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_altera_flex_10k_fpga_family",
+      "title": "Altera FLEX 10K FPGA family",
+      "kind": "chip",
+      "company": "altera",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Altera FLEX 10K FPGA family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 337,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/337"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Altera FLEX 10K FPGA family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_intersil_im5200_field_programmable_logic_array",
+      "title": "Intersil IM5200 field-programmable logic array",
+      "kind": "chip",
+      "company": "intersil",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Intersil IM5200 field-programmable logic array integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 338,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/338"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Intersil IM5200 field-programmable logic array (reconstruction candidate)"
+    },
+    {
+      "id": "chip_mmi_pal16l8_programmable_array_logic",
+      "title": "MMI PAL16L8 programmable array logic",
+      "kind": "chip",
+      "company": "mmi",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "MMI PAL16L8 programmable array logic integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 339,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/339"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "MMI PAL16L8 programmable array logic (reconstruction candidate)"
+    },
+    {
+      "id": "chip_altera_ep300_uv_erasable_programmable_logic_device",
+      "title": "Altera EP300 UV-erasable programmable logic device",
+      "kind": "chip",
+      "company": "altera",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Altera EP300 UV-erasable programmable logic device integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 340,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/340"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Altera EP300 UV-erasable programmable logic device (reconstruction candidate)"
+    },
+    {
+      "id": "chip_altera_ep600_uv_erasable_programmable_logic_device",
+      "title": "Altera EP600 UV-erasable programmable logic device",
+      "kind": "chip",
+      "company": "altera",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Altera EP600 UV-erasable programmable logic device integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 341,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/341"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Altera EP600 UV-erasable programmable logic device (reconstruction candidate)"
+    },
+    {
+      "id": "chip_lattice_gal16v8_electrically_reprogrammable_logic",
+      "title": "Lattice GAL16V8 electrically reprogrammable logic",
+      "kind": "chip",
+      "company": "lattice",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Lattice GAL16V8 electrically reprogrammable logic integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 342,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/342"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Lattice GAL16V8 electrically reprogrammable logic (reconstruction candidate)"
+    },
+    {
+      "id": "chip_chips_and_technologies_super386_family",
+      "title": "Chips & Technologies Super386 family",
+      "kind": "chip",
+      "company": "chips",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Chips & Technologies Super386 family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 378,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/378"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Chips & Technologies Super386 family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_intel_i486_family",
+      "title": "Intel i486 family",
+      "kind": "chip",
+      "company": "intel",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Intel i486 family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 379,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/379"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Intel i486 family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_amd_am486_family",
+      "title": "AMD Am486 family",
+      "kind": "chip",
+      "company": "amd",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "AMD Am486 family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 380,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/380"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "AMD Am486 family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_amd_am5x86_family",
+      "title": "AMD Am5x86 family",
+      "kind": "chip",
+      "company": "amd",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "AMD Am5x86 family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 381,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/381"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "AMD Am5x86 family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_cyrix_ti_cx486_family",
+      "title": "Cyrix/TI Cx486 family",
+      "kind": "chip",
+      "company": "cyrix",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Cyrix/TI Cx486 family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 382,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/382"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Cyrix/TI Cx486 family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_cyrix_cx5x86_family",
+      "title": "Cyrix Cx5x86 family",
+      "kind": "chip",
+      "company": "cyrix",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Cyrix Cx5x86 family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 383,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/383"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Cyrix Cx5x86 family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_ibm_486slc2_and_blue_lightning_family",
+      "title": "IBM 486SLC2 and Blue Lightning family",
+      "kind": "chip",
+      "company": "ibm",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "IBM 486SLC2 and Blue Lightning family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 384,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/384"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "IBM 486SLC2 and Blue Lightning family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_intel_pentium_p5_family",
+      "title": "Intel Pentium P5 family",
+      "kind": "chip",
+      "company": "intel",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Intel Pentium P5 family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 385,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/385"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Intel Pentium P5 family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_nexgen_nx586_processor",
+      "title": "NexGen Nx586 processor",
+      "kind": "chip",
+      "company": "nexgen",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "NexGen Nx586 processor integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 386,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/386"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "NexGen Nx586 processor (reconstruction candidate)"
+    },
+    {
+      "id": "chip_nexgen_nx587_floating_point_coprocessor",
+      "title": "NexGen Nx587 floating-point coprocessor",
+      "kind": "chip",
+      "company": "nexgen",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "NexGen Nx587 floating-point coprocessor integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 387,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/387"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "NexGen Nx587 floating-point coprocessor (reconstruction candidate)"
+    },
+    {
+      "id": "chip_amd_k5_ssa_5_5k86_processor_family",
+      "title": "AMD K5 / SSA/5 / 5k86 processor family",
+      "kind": "chip",
+      "company": "amd",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "AMD K5 / SSA/5 / 5k86 processor family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 388,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/388"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "AMD K5 / SSA/5 / 5k86 processor family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_cyrix_6x86_processor_family",
+      "title": "Cyrix 6x86 processor family",
+      "kind": "chip",
+      "company": "cyrix",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Cyrix 6x86 processor family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 389,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/389"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Cyrix 6x86 processor family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_cyrix_mediagx_integrated_processor",
+      "title": "Cyrix MediaGX integrated processor",
+      "kind": "chip",
+      "company": "cyrix",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Cyrix MediaGX integrated processor integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 390,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/390"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Cyrix MediaGX integrated processor (reconstruction candidate)"
+    },
+    {
+      "id": "chip_idt_centaur_winchip_family",
+      "title": "IDT/Centaur WinChip family",
+      "kind": "chip",
+      "company": "idt",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "IDT/Centaur WinChip family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 391,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/391"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "IDT/Centaur WinChip family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_rise_technology_mp6_processor",
+      "title": "Rise Technology mP6 processor",
+      "kind": "chip",
+      "company": "rise",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Rise Technology mP6 processor integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 392,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/392"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Rise Technology mP6 processor (reconstruction candidate)"
+    },
+    {
+      "id": "chip_intel_p6_processor_family",
+      "title": "Intel P6 processor family",
+      "kind": "chip",
+      "company": "intel",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Intel P6 processor family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 393,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/393"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Intel P6 processor family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_amd_k6_processor_family",
+      "title": "AMD K6 processor family",
+      "kind": "chip",
+      "company": "amd",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "AMD K6 processor family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 394,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/394"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "AMD K6 processor family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_amd_athlon_k7_family",
+      "title": "AMD Athlon K7 family",
+      "kind": "chip",
+      "company": "amd",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "AMD Athlon K7 family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 395,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/395"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "AMD Athlon K7 family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_transmeta_crusoe_processor_family",
+      "title": "Transmeta Crusoe processor family",
+      "kind": "chip",
+      "company": "transmeta",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Transmeta Crusoe processor family integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 396,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/396"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Transmeta Crusoe processor family (reconstruction candidate)"
+    },
+    {
+      "id": "chip_rca_1802",
+      "title": "RCA 1802",
+      "kind": "chip",
+      "company": "rca",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "RCA 1802 integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 472,
+        "url": "https://github.com/hevangel/ai_engineer/issues/472"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "8-bit CMOS COSMAC processor with register-oriented architecture and on-chip DMA"
+    },
+    {
+      "id": "chip_motorola_68hc11",
+      "title": "Motorola 68HC11",
+      "kind": "chip",
+      "company": "motorola",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Motorola 68HC11 integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 473,
+        "url": "https://github.com/hevangel/ai_engineer/issues/473"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "8-bit microcontroller with on-chip EEPROM, RAM, timers and serial interfaces"
+    },
+    {
+      "id": "chip_intel_8048",
+      "title": "Intel 8048",
+      "kind": "chip",
+      "company": "intel",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Intel 8048 integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 474,
+        "url": "https://github.com/hevangel/ai_engineer/issues/474"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "8-bit single-chip microcontroller family with on-chip program memory and a timer"
+    },
+    {
+      "id": "chip_intel_8051",
+      "title": "Intel 8051",
+      "kind": "chip",
+      "company": "intel",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Intel 8051 integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 475,
+        "url": "https://github.com/hevangel/ai_engineer/issues/475"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "8-bit Harvard-architecture microcontroller with on-chip ROM, UART and timers"
+    },
+    {
+      "id": "chip_intel_8085",
+      "title": "Intel 8085",
+      "kind": "chip",
+      "company": "intel",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Intel 8085 integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 476,
+        "url": "https://github.com/hevangel/ai_engineer/issues/476"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "8080-compatible 8-bit CPU with a single +5V supply, serial I/O and extra interrupts"
+    },
+    {
+      "id": "chip_fairchild_f8",
+      "title": "Fairchild F8",
+      "kind": "chip",
+      "company": "fairchild",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Fairchild F8 integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 477,
+        "url": "https://github.com/hevangel/ai_engineer/issues/477"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "Multi-chip 8-bit system built around the 3850 CPU and its scratchpad register file"
+    },
+    {
+      "id": "chip_zilog_z8",
+      "title": "Zilog Z8",
+      "kind": "chip",
+      "company": "zilog",
+      "year": null,
+      "dateLabel": "Date under review",
+      "dateSource": null,
+      "era": "undated",
+      "query": "Zilog Z8 integrated circuit",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 478,
+        "url": "https://github.com/hevangel/ai_engineer/issues/478"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Chip · reconstruction candidate",
+      "summary": "8-bit microcontroller with a 124-register file, on-chip ROM/RAM and counters"
     }
   ],
   "buses": {
