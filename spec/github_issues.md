@@ -89,6 +89,8 @@ For retrospective Start-date reconciliation requested by the owner:
 
 `node scripts/dump-github-issues.mjs` writes `github_issues/ai_engineer-issues.json`: a complete, read-only JSON copy of the AI Engineer scope's issues, comments, labels, native blocked-by/blocking links, sub-issue hierarchy and project items with field values. It is a snapshot, not a source of truth; regenerate it instead of editing it. Runs are incremental: they refetch issues whose `updated_at` changed and those named in the repository events feed (dependency edits do not bump `updated_at`), and they respect GitHub rate limits. The project block is private project data and is committed only with owner approval; see [the cache README](../github_issues/README.md).
 
+The manually dispatched `.github/workflows/sync-github-issues.yml` refresh uses the repository-scoped `GITHUB_TOKEN` and `--skip-project --public-cache`. A person or authorized AI agent can start it with `workflow_dispatch`. It strips cached Projects v2 fields and opens or updates a pull request for review; it does not push generated cache changes directly to `main`. Local `gh` credentials and the Actions token have separate primary rate-limit buckets, while both remain subject to GitHub's shared secondary limits. The dump script's pacing and retry logic applies to the workflow as well. For intentional local Project v2 edits, `sync-github-issues.mjs --sync-project` previews supported custom fields and compares them with the live project before `--apply`; the public workflow cache cannot carry those private fields.
+
 ## GitHub CLI operations
 
 Inspect before changing:
