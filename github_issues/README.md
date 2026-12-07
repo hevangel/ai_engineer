@@ -58,4 +58,4 @@ Project custom fields are another opt-in: `--sync-project` previews `Status`, `A
 
 ## Privacy
 
-The repository is public, but the AI Engineer project is private. Project field values are private project data. Commit a regenerated file that includes `project` only after the owner approves that publication.
+The repository is public, but the AI Engineer project is private. Project field values are private project data. The owner has approved publishing these project fields in this public cache, and the GitHub project is public only to the extent the owner chooses.

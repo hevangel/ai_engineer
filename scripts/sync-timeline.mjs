@@ -15,14 +15,17 @@ export function normalizeIssue(issue,projectStatus=null){
  const labels=(issue.labels||[]).map(l=>typeof l==='string'?l:l.name);
  const marked=labels.filter(l=>l.startsWith('timeline:')).map(l=>l.slice(9));
  if(marked.length>1)throw Error('Multiple timeline stage labels');
- const stage=meta.stage||marked[0]||(syncConfig.projectStages[projectStatus]||'planned');
+ /* The GitHub project Status is ground truth when it maps to a timeline stage; unmapped values such as Blocked fall back to the issue. */
+ const projectStage=syncConfig.projectStages[projectStatus]||null;
+ const fromProject=projectStage!==null;
+ const stage=projectStage||meta.stage||marked[0]||'planned';
  if(!validStages.includes(stage))throw Error('Unknown timeline stage: '+stage);
  if(meta.stage&&marked.length&&meta.stage!==marked[0])throw Error('Stage block and label disagree');
  let coverage={collected:null,cleaned:null,total:null,percent:null};
  if(meta.sources){const {collected,cleaned,total}=meta.sources;if(![collected,cleaned,total].every(Number.isSafeInteger)||total<=0||cleaned<0||collected<cleaned||collected>total)throw Error('Source counts must satisfy 0 <= cleaned <= collected <= total, total > 0');coverage={collected,cleaned,total,percent:Math.round(cleaned/total*100)};}
  if(stage==='sources_ready'&&(coverage.total===null||coverage.cleaned!==coverage.total))throw Error('Sources ready requires explicit 100% cleaned source coverage');
- if(stage==='ai_verified'&&!verifyRecord(meta.verification?.ai))throw Error('AI verification needs evidence URL and timestamp');
- if(stage==='human_verified'&&!verifyRecord(meta.verification?.human,true))throw Error('Human verification needs reviewer, evidence URL and timestamp');
+ if(!fromProject&&stage==='ai_verified'&&!verifyRecord(meta.verification?.ai))throw Error('AI verification needs evidence URL and timestamp');
+ if(!fromProject&&stage==='human_verified'&&!verifyRecord(meta.verification?.human,true))throw Error('Human verification needs reviewer, evidence URL and timestamp');
  return {stage,coverage,verification:{ai:verifyRecord(meta.verification?.ai)?{evidence:meta.verification.ai.evidence,at:meta.verification.ai.at}:null,human:verifyRecord(meta.verification?.human,true)?{evidence:meta.verification.human.evidence,at:meta.verification.human.at,reviewer:meta.verification.human.reviewer}:null},issueState:issue.state,projectStatus,updatedAt:issue.updated_at,issueUrl:issue.html_url};
 }
 function gh(args){return JSON.parse(execFileSync('gh',args,{encoding:'utf8',maxBuffer:32*1024*1024}));}

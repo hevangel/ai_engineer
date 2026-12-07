@@ -71,7 +71,7 @@ Use authenticated `gh` with repository issue access and the `project` scope for 
 - Read an issue's single fenced `timeline-status` JSON block and/or its matching `timeline:<stage>` label. Follow the schema and examples in [timeline.md](timeline.md).
 - An explicit issue stage takes precedence; otherwise project `In progress` maps to Building and the default is Planned. Todo is pending acceptance review, not proof that no implementation exists. Closed/Done never establishes verification.
 - Source coverage is rounded `cleaned / total`, with `0 <= cleaned <= collected <= total` and positive total. Unknown counts remain unknown. Sources Ready requires every defined item cleaned, even if an incomplete fraction rounds to 100%.
-- AI verification needs linked evidence and a timestamp; human verification also needs a named reviewer. Agents must inspect the evidence rather than treating syntactically valid metadata as proof of correctness.
+- Verified stages come from the project Status (ground truth) and need no issue-body evidence. Stages without a project item still need linked evidence and a timestamp; human verification also needs a named reviewer.
 - Export only the public metadata allowlist. Never export full issue bodies, arbitrary verification fields, tokens or private project content.
 
 ## Adding or updating timeline content
