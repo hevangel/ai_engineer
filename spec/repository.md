@@ -22,6 +22,7 @@ All changes to this repository are made by AI coding agents. Humans do not edit 
 | `data/` | Curated timeline catalog, stage vocabulary and generated GitHub status snapshot |
 | `images/` | Local photographs and their attribution records |
 | `scripts/` | Local preview, GitHub status synchronization, photo import and offline checks |
+| `issue_dashboard/` | Local read-only dashboard, API, CLI and MCP tools for the cached GitHub issue snapshot |
 | `ai_hw_engineer/` | Hardware designs, RTL, verification, and virtual systems |
 | `ai_sw_engineer/` | Software reimplementations, Rust, LLVM backends, and target systems |
 | `ai_fpga_engineer/` | FPGA designs, implementation, and verification |
