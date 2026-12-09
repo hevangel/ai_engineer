@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "syncedAt": "2026-11-07T16:34:57.271Z",
+  "syncedAt": "2026-11-16T06:25:43.708Z",
   "source": "GitHub public issues and selected project statuses",
   "statuses": {
     "system_pdp1": {
-      "stage": "planned",
+      "stage": "building",
       "coverage": {
         "collected": null,
         "cleaned": null,
@@ -78,9 +78,7 @@
       "issueState": "open",
       "projectStatus": "Building",
       "updatedAt": "2026-10-31T05:02:04Z",
-      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/5",
-      "implementationPath": "ai_hw_engineer/design",
-      "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/design"
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/5"
     },
     "amd_am3101": {
       "stage": "ai_verified",
@@ -135,9 +133,9 @@
         "ai": null,
         "human": null
       },
-      "issueState": "open",
-      "projectStatus": "Building",
-      "updatedAt": "2026-10-31T16:53:23Z",
+      "issueState": "closed",
+      "projectStatus": "Human verified",
+      "updatedAt": "2026-11-20T07:00:15Z",
       "issueUrl": "https://github.com/hevangel/ai_engineer/issues/65",
       "implementationPath": "ai_hw_engineer/system/busicom_141pf",
       "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/system/busicom_141pf"
@@ -242,6 +240,23 @@
       "issueUrl": "https://github.com/hevangel/ai_engineer/issues/43",
       "implementationPath": "ai_hw_engineer/design/motorola_6800",
       "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/design/motorola_6800"
+    },
+    "amd_am26xx": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "updatedAt": "2026-11-07T16:35:37Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/127"
     },
     "mos_6502_family": {
       "stage": "building",
@@ -583,8 +598,8 @@
       },
       "issueState": "open",
       "projectStatus": "Planned",
-      "updatedAt": "2026-10-24T01:27:58Z",
-      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/108"
+      "updatedAt": "2026-11-15T21:53:57Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/269"
     },
     "mos_6522": {
       "stage": "building",
@@ -677,7 +692,7 @@
       },
       "issueState": "closed",
       "projectStatus": "AI verified",
-      "updatedAt": "2026-11-06T06:24:18Z",
+      "updatedAt": "2026-11-07T16:51:05Z",
       "issueUrl": "https://github.com/hevangel/ai_engineer/issues/13",
       "implementationPath": "ai_hw_engineer/design/amd_am9517",
       "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/design/amd_am9517"
@@ -702,7 +717,7 @@
       "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/design/intel_8086_8088/intel_8086"
     },
     "rtc146818": {
-      "stage": "planned",
+      "stage": "building",
       "coverage": {
         "collected": null,
         "cleaned": null,
@@ -714,9 +729,11 @@
         "human": null
       },
       "issueState": "open",
-      "projectStatus": "Planned",
-      "updatedAt": "2026-10-24T01:38:43Z",
-      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/121"
+      "projectStatus": "Building",
+      "updatedAt": "2026-11-15T04:38:48Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/262",
+      "implementationPath": "ai_hw_engineer/design/motorola_mc146818",
+      "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/design/motorola_mc146818"
     },
     "motorola_6809": {
       "stage": "building",
@@ -815,7 +832,7 @@
       "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/design/motorola_68000"
     },
     "intel_8088": {
-      "stage": "planned",
+      "stage": "building",
       "coverage": {
         "collected": null,
         "cleaned": null,
@@ -893,6 +910,23 @@
       "implementationPath": "ai_hw_engineer/design/mos_6560",
       "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/design/mos_6560"
     },
+    "amd_am9518": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "updatedAt": "2026-11-07T16:35:04Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/122"
+    },
     "mos_6526": {
       "stage": "building",
       "coverage": {
@@ -968,24 +1002,7 @@
       "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/system/ibm_pc"
     },
     "intel_8042": {
-      "stage": "planned",
-      "coverage": {
-        "collected": null,
-        "cleaned": null,
-        "total": null,
-        "percent": null
-      },
-      "verification": {
-        "ai": null,
-        "human": null
-      },
-      "issueState": "open",
-      "projectStatus": "Planned",
-      "updatedAt": "2026-10-24T01:38:38Z",
-      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/120"
-    },
-    "intel_80286": {
-      "stage": "planned",
+      "stage": "building",
       "coverage": {
         "collected": null,
         "cleaned": null,
@@ -998,7 +1015,26 @@
       },
       "issueState": "open",
       "projectStatus": "Building",
-      "updatedAt": "2026-11-04T12:37:59Z",
+      "updatedAt": "2026-11-13T19:26:26Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/256",
+      "implementationPath": "ai_hw_engineer/design/intel_mcs48",
+      "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/design/intel_mcs48"
+    },
+    "intel_80286": {
+      "stage": "building",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Building",
+      "updatedAt": "2026-11-13T01:43:25Z",
       "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/80",
       "implementationPath": "ai_hw_engineer/design/intel_80286",
       "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/design/intel_80286"
@@ -1315,7 +1351,7 @@
       "issueUrl": "https://github.com/hevangel/ai_engineer/issues/122"
     },
     "ega_chip": {
-      "stage": "planned",
+      "stage": "building",
       "coverage": {
         "collected": null,
         "cleaned": null,
@@ -1327,9 +1363,11 @@
         "human": null
       },
       "issueState": "open",
-      "projectStatus": "Planned",
-      "updatedAt": "2026-10-24T01:38:49Z",
-      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/126"
+      "projectStatus": "Building",
+      "updatedAt": "2026-11-16T03:27:52Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/270",
+      "implementationPath": "ai_hw_engineer/design/ibm_ega",
+      "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/design/ibm_ega"
     },
     "mac_floppy": {
       "stage": "planned",
@@ -1434,7 +1472,7 @@
       "issueUrl": "https://github.com/hevangel/ai_engineer/issues/129"
     },
     "card_ega": {
-      "stage": "planned",
+      "stage": "building",
       "coverage": {
         "collected": null,
         "cleaned": null,
@@ -1446,12 +1484,14 @@
         "human": null
       },
       "issueState": "open",
-      "projectStatus": "Planned",
-      "updatedAt": "2026-10-24T01:39:04Z",
-      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/134"
+      "projectStatus": "Building",
+      "updatedAt": "2026-11-16T03:27:55Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/271",
+      "implementationPath": "ai_hw_engineer/design/ibm_ega",
+      "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/design/ibm_ega"
     },
     "system_ibm_at_5170": {
-      "stage": "planned",
+      "stage": "building",
       "coverage": {
         "collected": null,
         "cleaned": null,
@@ -1463,9 +1503,11 @@
         "human": null
       },
       "issueState": "open",
-      "projectStatus": "Planned",
-      "updatedAt": "2026-10-31T16:19:39Z",
-      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/142"
+      "projectStatus": "Building",
+      "updatedAt": "2026-11-17T23:37:32Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/254",
+      "implementationPath": "ai_hw_engineer/system/ibm_pc_at_5170",
+      "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/system/ibm_pc_at_5170"
     },
     "system_mac_128k": {
       "stage": "planned",
@@ -1674,7 +1716,7 @@
       "issueUrl": "https://github.com/hevangel/ai_engineer/issues/118"
     },
     "vga_chip": {
-      "stage": "planned",
+      "stage": "building",
       "coverage": {
         "collected": null,
         "cleaned": null,
@@ -1686,9 +1728,11 @@
         "human": null
       },
       "issueState": "open",
-      "projectStatus": "Planned",
-      "updatedAt": "2026-10-24T01:38:50Z",
-      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/127"
+      "projectStatus": "Building",
+      "updatedAt": "2026-11-16T13:52:23Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/274",
+      "implementationPath": "ai_hw_engineer/design/ibm_vga",
+      "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/design/ibm_vga"
     },
     "card_adlib": {
       "stage": "planned",
@@ -1708,7 +1752,7 @@
       "issueUrl": "https://github.com/hevangel/ai_engineer/issues/137"
     },
     "card_vga": {
-      "stage": "planned",
+      "stage": "building",
       "coverage": {
         "collected": null,
         "cleaned": null,
@@ -1720,9 +1764,11 @@
         "human": null
       },
       "issueState": "open",
-      "projectStatus": "Planned",
-      "updatedAt": "2026-10-24T01:39:04Z",
-      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/136"
+      "projectStatus": "Building",
+      "updatedAt": "2026-11-16T13:52:24Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/275",
+      "implementationPath": "ai_hw_engineer/design/ibm_vga",
+      "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/design/ibm_vga"
     },
     "card_nubus_video": {
       "stage": "planned",
@@ -2169,7 +2215,7 @@
       "issueUrl": "https://github.com/hevangel/ai_engineer/issues/199"
     },
     "zilog_z80": {
-      "stage": "planned",
+      "stage": "building",
       "coverage": {
         "collected": null,
         "cleaned": null,
@@ -2182,7 +2228,7 @@
       },
       "issueState": "open",
       "projectStatus": "Building",
-      "updatedAt": "2026-11-06T16:31:40Z",
+      "updatedAt": "2026-11-17T15:55:18Z",
       "issueUrl": "https://github.com/hevangel/ai_engineer/issues/347",
       "implementationPath": "ai_hw_engineer/design/zilog_z80",
       "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/design/zilog_z80"
@@ -2204,6 +2250,23 @@
       "updatedAt": "2026-10-26T14:03:37Z",
       "issueUrl": "https://github.com/hevangel/ai_engineer/issues/349"
     },
+    "amd_am28xx": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "updatedAt": "2026-11-07T16:35:24Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/125"
+    },
     "system_trs80_model1": {
       "stage": "planned",
       "coverage": {
@@ -2221,6 +2284,40 @@
       "updatedAt": "2026-10-26T14:03:48Z",
       "issueUrl": "https://github.com/hevangel/ai_engineer/issues/352"
     },
+    "amd_am9519": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "updatedAt": "2026-11-07T16:35:11Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/123"
+    },
+    "amd_am27xx": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "updatedAt": "2026-11-07T16:35:42Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/128"
+    },
     "system_atari_800": {
       "stage": "planned",
       "coverage": {
@@ -2237,6 +2334,57 @@
       "projectStatus": null,
       "updatedAt": "2026-10-26T14:04:00Z",
       "issueUrl": "https://github.com/hevangel/ai_engineer/issues/355"
+    },
+    "amd_am9512": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "updatedAt": "2026-11-07T16:34:04Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/120"
+    },
+    "amd_am9513": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "updatedAt": "2026-11-07T16:34:10Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/121"
+    },
+    "amd_amz8000": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "updatedAt": "2026-11-07T16:35:17Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/124"
     },
     "system_atari_5200": {
       "stage": "planned",
@@ -2272,6 +2420,23 @@
       "updatedAt": "2026-10-26T14:04:33Z",
       "issueUrl": "https://github.com/hevangel/ai_engineer/issues/364"
     },
+    "amd_am29xxx": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "updatedAt": "2026-11-07T16:35:30Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/126"
+    },
     "system_atari_7800": {
       "stage": "planned",
       "coverage": {
@@ -2303,7 +2468,7 @@
       },
       "issueState": "open",
       "projectStatus": "Building",
-      "updatedAt": "2026-10-31T04:57:48Z",
+      "updatedAt": "2026-11-17T16:42:13Z",
       "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/86",
       "implementationPath": "ai_hw_engineer/system/scelbi_8b",
       "implementationUrl": "https://github.com/hevangel/ai_hw_engineer/tree/main/system/scelbi_8b"
@@ -2326,7 +2491,7 @@
       "issueUrl": "https://github.com/hevangel/ai_engineer/issues/393"
     },
     "system_pdp8": {
-      "stage": "planned",
+      "stage": "building",
       "coverage": {
         "collected": null,
         "cleaned": null,
@@ -3101,6 +3266,816 @@
       "projectStatus": null,
       "updatedAt": "2026-10-26T08:17:52Z",
       "issueUrl": "https://github.com/hevangel/ai_sw_engineer/issues/162"
+    },
+    "chip_xilinx_xc2000_fpga_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:55:57Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/323"
+    },
+    "chip_xilinx_xc3000_fpga_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:07Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/325"
+    },
+    "chip_actel_a10xx_antifuse_fpga_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:08Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/326"
+    },
+    "chip_plessey_era60100_reconfigurable_logic": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:10Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/327"
+    },
+    "chip_algotronix_cal1024_dynamically_reconfigurable_logic": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:11Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/328"
+    },
+    "chip_xilinx_xc4000_fpga_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:13Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/329"
+    },
+    "chip_quicklogic_pasic_1_antifuse_fpga": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:14Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/330"
+    },
+    "chip_concurrent_logic_cfa6006_fine_grained_logic_array": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:16Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/331"
+    },
+    "chip_altera_flex_8000_fpga_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:17Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/332"
+    },
+    "chip_atmel_at6000_dynamically_reconfigurable_fpga": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:19Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/333"
+    },
+    "chip_at_and_t_orca_fpga_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:20Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/334"
+    },
+    "chip_xilinx_xc5200_fpga_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:21Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/335"
+    },
+    "chip_xilinx_xc6200_fpga_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:23Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/336"
+    },
+    "chip_altera_flex_10k_fpga_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:24Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/337"
+    },
+    "chip_intersil_im5200_field_programmable_logic_array": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:26Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/338"
+    },
+    "chip_mmi_pal16l8_programmable_array_logic": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:27Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/339"
+    },
+    "chip_altera_ep300_uv_erasable_programmable_logic_device": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:29Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/340"
+    },
+    "chip_altera_ep600_uv_erasable_programmable_logic_device": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:31Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/341"
+    },
+    "chip_lattice_gal16v8_electrically_reprogrammable_logic": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-01T07:45:33Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/342"
+    },
+    "chip_chips_and_technologies_super386_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T22:59:48Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/378"
+    },
+    "chip_intel_i486_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T22:59:44Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/379"
+    },
+    "chip_amd_am486_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T22:59:40Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/380"
+    },
+    "chip_amd_am5x86_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T22:59:36Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/381"
+    },
+    "chip_cyrix_ti_cx486_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T22:59:34Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/382"
+    },
+    "chip_cyrix_cx5x86_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T22:59:30Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/383"
+    },
+    "chip_ibm_486slc2_and_blue_lightning_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T22:59:27Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/384"
+    },
+    "chip_intel_pentium_p5_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T22:59:24Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/385"
+    },
+    "chip_nexgen_nx586_processor": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T18:42:44Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/386"
+    },
+    "chip_nexgen_nx587_floating_point_coprocessor": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T18:42:49Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/387"
+    },
+    "chip_amd_k5_ssa_5_5k86_processor_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T18:42:53Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/388"
+    },
+    "chip_cyrix_6x86_processor_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T22:59:21Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/389"
+    },
+    "chip_cyrix_mediagx_integrated_processor": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T18:43:02Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/390"
+    },
+    "chip_idt_centaur_winchip_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T23:00:08Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/391"
+    },
+    "chip_rise_technology_mp6_processor": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T18:43:12Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/392"
+    },
+    "chip_intel_p6_processor_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T23:00:05Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/393"
+    },
+    "chip_amd_k6_processor_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T23:00:00Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/394"
+    },
+    "chip_amd_athlon_k7_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T22:59:55Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/395"
+    },
+    "chip_transmeta_crusoe_processor_family": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-05T22:59:51Z",
+      "issueUrl": "https://github.com/hevangel/ai_hw_engineer/issues/396"
+    },
+    "chip_rca_1802": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": null,
+      "blocked": false,
+      "updatedAt": "2026-11-24T02:59:12Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/472"
+    },
+    "chip_motorola_68hc11": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": null,
+      "blocked": false,
+      "updatedAt": "2026-11-24T02:59:14Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/473"
+    },
+    "chip_intel_8048": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": null,
+      "blocked": false,
+      "updatedAt": "2026-11-24T02:59:16Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/474"
+    },
+    "chip_intel_8051": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": null,
+      "blocked": false,
+      "updatedAt": "2026-11-24T02:59:18Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/475"
+    },
+    "chip_intel_8085": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": null,
+      "blocked": false,
+      "updatedAt": "2026-11-24T02:59:23Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/476"
+    },
+    "chip_fairchild_f8": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": null,
+      "blocked": false,
+      "updatedAt": "2026-11-24T02:59:25Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/477"
+    },
+    "chip_zilog_z8": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": null,
+      "blocked": false,
+      "updatedAt": "2026-11-24T02:59:27Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/478"
     }
   }
 }
