@@ -83,7 +83,7 @@ Merging does not deploy the site; publication is a separate, explicitly authoriz
 
 - Human-authored file edits (enforced by review)
 - Changes without the relevant verification
-- Hard-coded statuses, percentages or verification claims that are not backed by linked evidence
+- Hard-coded statuses or percentages, and verification claims that come from neither the project Status nor linked evidence
 - Unsourced historical claims
 - Analytics, tracking or server-side runtime requirements
 - Routine submodule pin bumps without review of the represented changes

@@ -280,6 +280,16 @@ async function fetchProject(owner, projectNumber) {
 
 // ---- Main -----------------------------------------------------------------------------------------------------
 
+// Repositories that hold issues the page tracks (hardware catalog and software titles).
+async function trackedRepositories() {
+  const repos = new Set();
+  for (const file of ['data/catalog.json', 'data/software.json']) {
+    const data = JSON.parse(await fs.readFile(path.join(root, file), 'utf8'));
+    for (const entry of data.entries) if (entry.issue?.repo) repos.add(entry.issue.repo);
+  }
+  return [...repos];
+}
+
 async function readPrevious(file) {
   try {
     const cache = JSON.parse(await fs.readFile(file, 'utf8'));
@@ -300,7 +310,14 @@ async function main() {
   };
   const syncConfig = JSON.parse(await fs.readFile(path.join(root, 'data/sync.json'), 'utf8'));
 
-  const repo = option('--repo', 'hevangel/ai_engineer');
+  // --repo may be repeated; the default scope is the AI Engineer repository plus every repository tracked by the page.
+  const repoOptions = args.flatMap((arg, index) => {
+    if (arg !== '--repo') return [];
+    if (!args[index + 1] || args[index + 1].startsWith('--')) throw new Error('--repo needs owner/name');
+    return [args[index + 1]];
+  });
+  const repoDefaults = repoOptions.length ? repoOptions : ['hevangel/ai_engineer'];
+  const trackedRepos = await trackedRepositories();
   const projectNumber = option('--project', '1');
   const owner = option('--owner', syncConfig.githubOwner);
   const out = path.resolve(root, option('--out', 'github_issues/ai_engineer-issues.json'));
@@ -334,7 +351,7 @@ async function main() {
     .filter(item => item.content?.type === 'Issue')
     .map(item => item.content.repository);
   const previousRepos = project.skipped && previous ? previous.repositories : [];
-  const repositories = [...new Set([repo, ...projectIssueRepos, ...previousRepos])].sort();
+  const repositories = [...new Set([...repoDefaults, ...trackedRepos, ...projectIssueRepos, ...previousRepos])].sort();
 
   const sync = {};
   const records = [];

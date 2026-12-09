@@ -33,7 +33,7 @@ An issue can contain one fenced JSON block with language `timeline-status`:
 }
 ~~~
 
-The allowed stages are `planned`, `researching`, `sources_ready`, `building`, `ai_verified`, and `human_verified`. A single corresponding label such as `timeline:researching` may supply the stage instead. A label and a block must agree. Without either, the default is Planned, except for the explicitly mapped project state. Closing an issue, marking a project item Done, or checking an unrelated task list never supplies verification evidence or a data percentage.
+The allowed stages are `planned`, `researching`, `sources_ready`, `building`, `ai_verified`, and `human_verified`. A single corresponding label such as `timeline:researching` may supply the stage instead. The GitHub project Status is ground truth: when it maps to a timeline stage it sets the stage, overriding any block or label. Unmapped project values fall back to the block or label, then to Planned. A project Status of `Blocked` sets `blocked: true` on the status record and leaves the stage unchanged; the page shows it as a second badge beside the stage badge. A label and a block must agree. Closing an issue, marking a project item Done, or checking an unrelated task list never supplies verification evidence or a data percentage.
 
 Source coverage is `cleaned / total`, rounded to a percentage. The counts must satisfy `0 <= cleaned <= collected <= total`, with a positive total. Unknown counts display as an em dash. Sources Ready requires explicitly defined, 100% cleaned source coverage. The source inventory should link the actual requirements, datasheets, manuals, provenance, transcription and cleaning work in the issue; the count is not an invented fraction of all possible historical data.
 
@@ -61,7 +61,7 @@ For verified stages, add evidence:
 }
 ~~~
 
-These are schema examples, not evidence that any current device has passed. AI Verified requires an AI evidence URL and timestamp. Human Verified requires a reviewer, evidence URL and timestamp. The sync script validates presence and shape; the project manager remains responsible for checking that evidence is accurate, relevant, current, and actually supplied by the named reviewer. Never attach verification labels merely to change a website icon.
+These are schema examples, not evidence that any current device has passed. Verified stages that come from the project Status need no issue-body evidence, because the project is ground truth; the reviewer and evidence record is not displayed. A verified stage without a project item still requires an AI evidence URL and timestamp, or a reviewer, evidence URL and timestamp for Human Verified. The sync script validates presence and shape; the project manager remains responsible for checking that evidence is accurate and current. Never attach verification labels merely to change a website icon.
 
 The public snapshot exports only stage, source counts, build evidence, verification records, issue state/URL, selected project state, and update timestamps. Do not put private information into this public metadata block.
 
