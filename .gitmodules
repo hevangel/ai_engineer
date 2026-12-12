@@ -72,7 +72,7 @@
 	url = https://github.com/reverse-distill-computer-textbooks/.github.git
 [submodule "reverse-distill-computer-textbooks/reverse-distill-computer-textbooks.github.io"]
 	path = reverse-distill-computer-textbooks/reverse-distill-computer-textbooks.github.io
-	url = https://github.com/reverse-distill-computer-textbooks/reverse-distill-computer-textbooks.github.io.git
+	url = https://github.com/reverse-distill-computer-textbooks/reverse-distill-computer-textbooks.github.io
 [submodule "reverse-distill-computer-textbooks/introduction_to_the_theory_of_computation"]
 	path = reverse-distill-computer-textbooks/introduction_to_the_theory_of_computation
 	url = https://github.com/reverse-distill-computer-textbooks/introduction_to_the_theory_of_computation.git
