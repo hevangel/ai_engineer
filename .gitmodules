@@ -17,5 +17,5 @@
 	path = ai_robotics_engineer
 	url = https://github.com/hevangel/ai_robotics_engineer.git
 [submodule "reverse-distill-computer-textbooks.github.io"]
-	path = reverse-distill-computer-textbooks.github.io
+	path = reverse-distill-computer-textbooks
 	url = https://github.com/reverse-distill-computer-textbooks/reverse-distill-computer-textbooks.github.io
