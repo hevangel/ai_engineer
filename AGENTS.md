@@ -2,7 +2,7 @@
 
 ## Role
 
-You are the sole author of all code, documentation, data and configuration in this repository. Humans never edit files by hand; they direct the work and review, approve or reject pull requests. Follow [CONTRIBUTING.md](CONTRIBUTING.md) for branches, verification and pull requests.
+You are the sole author of all code, documentation, data and configuration in this repository. Humans never edit files by hand; they direct the work and review, approve or reject pull requests. Follow [CONTRIBUTING.md](CONTRIBUTING.md) for verification; its branch and pull request workflow is for other contributors — the repo owner edits and pushes on `main` (see Essential rules).
 
 This repository is the public static website and integrated presentation for the `ai_*` projects and HDL Workbench. The component projects are independent Git repositories pinned as submodules; before editing one, read and follow its own `AGENTS.md`.
 
@@ -35,7 +35,7 @@ Read the specification that covers your task before changing anything:
 
 ## Essential rules
 
-- Work in a feature branch and merge through a reviewed pull request; never push directly to `main`.
+- Edit locally on `main`: the repo owner works directly on `main` and may push to it. The feature-branch and reviewed pull request workflow in [CONTRIBUTING.md](CONTRIBUTING.md) applies to other contributors, not the owner.
 - Always run Python through `uv` (for example, `uv run --project issue_dashboard python -m issue_dashboard ...`); do not invoke `python` or `python3` directly. Keep Python dependencies and commands declared in the relevant `pyproject.toml`.
 - Keep the site static: no server runtime, credentials, analytics or visitor-tracking scripts.
 - Keep statuses, connections, colors and percentages in the JSON data files, never hard-coded in HTML or presentation code. The GitHub project Status is the ground truth for a timeline stage; verified stages mapped from a project item need no issue-body evidence. Only stages without a project mapping need inspected, linked evidence.
