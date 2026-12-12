@@ -67,3 +67,6 @@
 [submodule "reverse-distill-computer-textbooks-repos/types_and_programming_languages"]
 	path = reverse-distill-computer-textbooks-repos/types_and_programming_languages
 	url = https://github.com/reverse-distill-computer-textbooks/types_and_programming_languages.git
+[submodule "textbooks"]
+	path = textbooks
+	url = http://localhost/gogs/data/ai_engineer_textbooks
