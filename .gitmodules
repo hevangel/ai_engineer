@@ -16,54 +16,6 @@
 [submodule "ai_robotics_engineer"]
 	path = ai_robotics_engineer
 	url = https://github.com/hevangel/ai_robotics_engineer.git
-[submodule "learning/computer_architecture_a_quantitative_approach"]
-	path = learning/computer_architecture_a_quantitative_approach
-	url = https://github.com/reverse-distill-computer-textbooks/computer_architecture_a_quantitative_approach.git
-[submodule "learning/introduction_to_algorithms"]
-	path = learning/introduction_to_algorithms
-	url = https://github.com/reverse-distill-computer-textbooks/introduction_to_algorithms.git
-[submodule "learning/structure_and_interpretation_of_computer_programs"]
-	path = learning/structure_and_interpretation_of_computer_programs
-	url = https://github.com/reverse-distill-computer-textbooks/structure_and_interpretation_of_computer_programs.git
-[submodule "learning/compilers_principles_techniques_and_tools"]
-	path = learning/compilers_principles_techniques_and_tools
-	url = https://github.com/reverse-distill-computer-textbooks/compilers_principles_techniques_and_tools.git
-[submodule "learning/textbooks"]
-	path = learning/textbooks
-	url = http://localhost/gogs/data/ai_engineer_textbooks
-[submodule "learning/introduction_to_the_theory_of_computation"]
-	path = learning/introduction_to_the_theory_of_computation
-	url = https://github.com/reverse-distill-computer-textbooks/introduction_to_the_theory_of_computation.git
-[submodule "learning/digital_design"]
-	path = learning/digital_design
-	url = https://github.com/reverse-distill-computer-textbooks/digital_design.git
-[submodule "learning/rust_programming_language"]
-	path = learning/rust_programming_language
-	url = https://github.com/reverse-distill-computer-textbooks/rust_programming_language.git
-[submodule "learning/programming-massively-parallel-processors"]
-	path = learning/programming-massively-parallel-processors
-	url = https://github.com/reverse-distill-computer-textbooks/programming-massively-parallel-processors.git
-[submodule "learning/the-art-of-computer-programming"]
-	path = learning/the-art-of-computer-programming
-	url = https://github.com/reverse-distill-computer-textbooks/the-art-of-computer-programming.git
-[submodule "learning/algorithms-for-modern-hardware"]
-	path = learning/algorithms-for-modern-hardware
-	url = https://github.com/reverse-distill-computer-textbooks/algorithms-for-modern-hardware.git
-[submodule "learning/algorithms-for-memory-hierarchies"]
-	path = learning/algorithms-for-memory-hierarchies
-	url = https://github.com/reverse-distill-computer-textbooks/algorithms-for-memory-hierarchies.git
-[submodule "learning/sequential-and-parallel-algorithms-and-data-structures"]
-	path = learning/sequential-and-parallel-algorithms-and-data-structures
-	url = https://github.com/reverse-distill-computer-textbooks/sequential-and-parallel-algorithms-and-data-structures.git
-[submodule "learning/hackers-delight"]
-	path = learning/hackers-delight
-	url = https://github.com/reverse-distill-computer-textbooks/hackers-delight.git
-[submodule "learning/types_and_programming_languages"]
-	path = learning/types_and_programming_languages
-	url = https://github.com/reverse-distill-computer-textbooks/types_and_programming_languages.git
-[submodule "learning/computer_systems_a_programmer_perspective"]
-	path = learning/computer_systems_a_programmer_perspective
-	url = https://github.com/reverse-distill-computer-textbooks/computer_systems_a_programmer_perspective.git
-[submodule "learning/computer_structures_principles_and_examples"]
-	path = learning/computer_structures_principles_and_examples
-	url = https://github.com/reverse-distill-computer-textbooks/computer_structures_principles_and_examples.git
+[submodule "reverse-distill-computer-textbooks.github.io"]
+	path = reverse-distill-computer-textbooks
+	url = https://github.com/reverse-distill-computer-textbooks/reverse-distill-computer-textbooks.github.io
