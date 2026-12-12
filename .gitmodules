@@ -67,3 +67,6 @@
 [submodule "learning/computer_structures_principles_and_examples"]
 	path = learning/computer_structures_principles_and_examples
 	url = https://github.com/reverse-distill-computer-textbooks/computer_structures_principles_and_examples.git
+[submodule "reverse-distill-computer-textbooks.github.io"]
+	path = reverse-distill-computer-textbooks.github.io
+	url = https://github.com/reverse-distill-computer-textbooks/reverse-distill-computer-textbooks.github.io
