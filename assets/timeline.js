@@ -6,14 +6,15 @@ import {minimumBoardWidth,preferredColumns} from './timeline-layout.js';
 import {groupCompatibleConnections} from './compatible-layout.js';
 import {createSoftwareView} from './software-view.js';
 import {groupExpansionBuses,allocateBusLanes,groupBusRowRuns,busTapPoints} from './bus-layout.js';
-const $=id=>document.getElementById(id);let catalog,snapshot,vocabulary,credits,relationships,compatible,ui,softwareData,softwareView;let kind='all';let showHistory=false;let showEmbedded=false;let visible=[];let drawFrame=0;
+const $=id=>document.getElementById(id);let catalog,snapshot,vocabulary,credits,relationships,compatible,ui,softwareData,softwareView;let kind='all';let showHistory=false;let showEmbedded=false;let showPreTransistor=false;let visible=[];let drawFrame=0;
 // Interface wording lives in data/ui.json; {name} placeholders take their values from vars.
 const text=(path,vars={})=>formatText(ui,path,vars);
-// Eras listed in data/ui.json stay hidden until the discrete-era toggle is on, so the timeline opens at 74-series logic.
+// Eras listed in data/ui.json stay hidden until their toggles are on, so the timeline opens at 74-series/personal systems.
 const isHidden=entry=>Boolean(ui.hidden?.ids?.includes(entry.id));
 const isEmbedded=entry=>Boolean(ui.embedded?.ids?.includes(entry.id));
 const isHistory=entry=>ui.history.eras.includes(entry.era)||Boolean(ui.history.ids?.includes(entry.id));
-const inPool=entry=>!isHidden(entry)&&(showEmbedded||!isEmbedded(entry))&&(showHistory||!isHistory(entry));
+const isPreTransistor=entry=>Boolean(ui.preTransistor?.eras?.includes(entry.era)||ui.preTransistor?.ids?.includes(entry.id));
+const inPool=entry=>!isHidden(entry)&&(showPreTransistor||!isPreTransistor(entry))&&(showEmbedded||!isEmbedded(entry))&&(showHistory||!isHistory(entry));
 const element=(tag,className,text)=>{const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;};
 const link=(text,url)=>{const a=element('a','',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
 async function read(url){const r=await fetch(url);if(!r.ok)throw Error(url+' returned HTTP '+r.status);return r.json();}
@@ -108,7 +109,7 @@ function render(){
 function scheduleDraw(){cancelAnimationFrame(drawFrame);drawFrame=requestAnimationFrame(drawConnections);}
 // The trace button toggles: choosing the traced computer again returns to the overview, keeping that card in view.
 function focusComputer(id,anchor=id){
- if(id!=='all'){const target=catalog.entries.find(entry=>entry.id===id);if(target&&!isHidden(target)){if(isEmbedded(target)&&!showEmbedded)setEmbedded(true,{draw:false});if(!inPool(target))setHistory(true,{draw:false});}}
+ if(id!=='all'){const target=catalog.entries.find(entry=>entry.id===id);if(target&&!isHidden(target)){if(isPreTransistor(target)&&!showPreTransistor)setPreTransistor(true,{draw:false});if(isEmbedded(target)&&!showEmbedded)setEmbedded(true,{draw:false});if(isHistory(target)&&!showHistory)setHistory(true,{draw:false});}}
  $('computer').value=id;
  // Start a focused trace with computer links only; returning restores the maker overview.
  $('show-makers').checked=id==='all';$('show-systems').checked=id!=='all';
@@ -413,11 +414,15 @@ function buildYearRail(){
 }
 function setHistory(on,{draw=true}={}){
  showHistory=on;$('view-history').setAttribute('aria-pressed',String(on));buildYearRail();
- if(draw){render();scrollTo({top:document.querySelector('.archive-layout').offsetTop,behavior:'instant'});}
+ if(draw){render();scrollTo({top:document.querySelector('.archive-layout').offsetTop,behavior:'instant'});if(document.body.classList.contains('view-software'))softwareView?.show();}
+}
+function setPreTransistor(on,{draw=true}={}){
+ showPreTransistor=on;$('view-pre-transistor').setAttribute('aria-pressed',String(on));buildYearRail();
+ if(draw){render();scrollTo({top:document.querySelector('.archive-layout').offsetTop,behavior:'instant'});if(document.body.classList.contains('view-software'))softwareView?.show();}
 }
 function setEmbedded(on,{draw=true}={}){
  showEmbedded=on;$('view-embedded').setAttribute('aria-pressed',String(on));buildYearRail();
- if(draw){render();updateYear();}
+ if(draw){render();updateYear();if(document.body.classList.contains('view-software'))softwareView?.show();}
 }
 function updateYear(){let selected=null;for(const group of document.querySelectorAll('.year-block[data-year]')){if(group.getBoundingClientRect().top<220)selected=group.dataset.year;else if(selected===null)selected=group.dataset.year;else break;}if(selected&&selected!=='undated'){$('current-year').textContent=selected;$('year-scrubber').value=selected;}else if(selected==='undated')$('current-year').textContent=text('card.unknownSymbol');}
 function goYear(year){const groups=[...document.querySelectorAll('.year-block')].filter(g=>g.dataset.year!=='undated');let group=groups.find(g=>Number(g.dataset.year)>=year)||groups.at(-1);group?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}
@@ -430,7 +435,7 @@ function hydrate(){
 // The masthead switch chooses between the hardware timeline and the software view; #software in the URL selects the latter.
 function setView(view,{remember=true}={}){
  const software=view==='software';
- if(software&&!softwareView){softwareView=createSoftwareView({data:softwareData,catalog,snapshot,vocabulary,ui,text,element,link,badge,iconNode,openHardwareInfo:openInfo,photoCredit,appendPhoto,$});}
+ if(software&&!softwareView){softwareView=createSoftwareView({data:softwareData,catalog,snapshot,vocabulary,ui,text,element,link,badge,iconNode,openHardwareInfo:openInfo,photoCredit,appendPhoto,$,isSystemVisible:entry=>inPool(entry)});}
  document.body.classList.toggle('view-software',software);
  $('software-view').hidden=!software;document.querySelector('.archive-layout').hidden=software;
  for(const [id,on] of [['view-hardware',!software],['view-software',software]]){$(id).setAttribute('aria-pressed',String(on));$(id).classList.toggle('selected',on);}
@@ -438,6 +443,7 @@ function setView(view,{remember=true}={}){
  if(remember)history.replaceState(null,'',software?'#software':location.pathname+location.search);
 }
 function setupViews(){
+ $('view-pre-transistor').addEventListener('click',()=>setPreTransistor(!showPreTransistor));
  $('view-history').addEventListener('click',()=>setHistory(!showHistory));
  $('view-embedded').addEventListener('click',()=>setEmbedded(!showEmbedded));
  $('view-hardware').addEventListener('click',()=>setView('hardware'));$('view-software').addEventListener('click',()=>setView('software'));

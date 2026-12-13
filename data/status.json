@@ -4455,6 +4455,420 @@
       "blocked": false,
       "updatedAt": "2026-10-26T08:17:52Z",
       "issueUrl": "https://github.com/hevangel/ai_sw_engineer/issues/162"
+    },
+    "system_zuse_z3": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.079Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/500"
+    },
+    "system_colossus": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/501"
+    },
+    "system_harvard_mark_i": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/502"
+    },
+    "system_eniac": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/503"
+    },
+    "system_manchester_baby": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/504"
+    },
+    "system_edsac": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/505"
+    },
+    "system_manchester_mark_1": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/506"
+    },
+    "system_ias_machine": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/507"
+    },
+    "system_edvac": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/508"
+    },
+    "system_whirlwind_i": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/509"
+    },
+    "system_univac_i": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/510"
+    },
+    "system_leo_i": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/511"
+    },
+    "system_ibm_701": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/512"
+    },
+    "system_ibm_650": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/513"
+    },
+    "system_ibm_704": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/514"
+    },
+    "system_manchester_tc": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/515"
+    },
+    "system_tradik": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/516"
+    },
+    "system_tx_0": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/517"
+    },
+    "system_tx_2": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/518"
+    },
+    "system_ibm_1401": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/519"
+    },
+    "system_ibm_7090": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/520"
+    },
+    "system_cdc_1604": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/521"
+    },
+    "system_ferranti_atlas": {
+      "stage": "planned",
+      "coverage": {
+        "collected": null,
+        "cleaned": null,
+        "total": null,
+        "percent": null
+      },
+      "verification": {
+        "ai": null,
+        "human": null
+      },
+      "issueState": "open",
+      "projectStatus": "Planned",
+      "blocked": false,
+      "updatedAt": "2026-12-13T07:47:12.084Z",
+      "issueUrl": "https://github.com/hevangel/ai_engineer/issues/522"
     }
   }
 }

@@ -126,7 +126,7 @@
 .intro-top{display:flex;align-items:center;justify-content:space-between;gap:16px}.view-switch{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
 .view-switch button{background:none;border:0;border-radius:0;font-family:inherit;padding:7px 14px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);cursor:pointer}
 .view-switch button.selected{background:var(--ink);color:#fff}
-.intro-switches{display:flex;align-items:center;gap:10px}.history-toggle{background:none;border:1px solid var(--ink);border-radius:999px;font-family:inherit;padding:7px 14px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);cursor:pointer}.history-toggle[aria-pressed="true"]{background:var(--ink);color:#fff}.history-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.view-software .history-toggle{display:none}
+.intro-switches{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.intro-era-switches{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.history-toggle{background:none;border:1px solid var(--ink);border-radius:999px;font-family:inherit;padding:7px 14px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);cursor:pointer}.history-toggle[aria-pressed="true"]{background:var(--ink);color:#fff}.history-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .view-switch button:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
 
 /* Software view */

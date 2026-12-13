@@ -173,6 +173,12 @@
   },
   "eras": [
     {
+      "id": "vt",
+      "title": "Before transistors",
+      "label": "Relay & vacuum-tube era",
+      "range": "1941—1954"
+    },
+    {
       "id": "18",
       "title": "Before the microprocessor",
       "label": "Discrete-logic 18-bit prelude",
@@ -211,6 +217,462 @@
   ],
   "entries": [
     {
+      "id": "system_zuse_z3",
+      "title": "Zuse Z3",
+      "kind": "system",
+      "company": "other",
+      "year": 1941,
+      "dateBasis": "introduced",
+      "dateLabel": "1941 · Zuse Z3",
+      "dateSource": "https://zuse.zib.de/z3",
+      "era": "vt",
+      "query": "Zuse Z3",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 500,
+        "url": "https://github.com/hevangel/ai_engineer/issues/500"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Relay-based 22-bit floating-point computer (1941); target L1-L3 SV reconstruction with non-IEEE-754 floating-point semantics.",
+      "summary": "22-bit floating-point electromechanical computer with 64-word memory and punched-film instructions"
+    },
+    {
+      "id": "system_colossus",
+      "title": "Colossus",
+      "kind": "system",
+      "company": "other",
+      "year": 1944,
+      "dateBasis": "introduced",
+      "dateLabel": "1944 · Colossus",
+      "dateSource": "https://www.tnmoc.org/rebuilding-colossus",
+      "era": "vt",
+      "query": "Colossus",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 501,
+        "url": "https://github.com/hevangel/ai_engineer/issues/501"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Specialized streaming digital processor (1943-1944); configurable switch/patch-panel topology and optical tape input.",
+      "summary": "Programmable streaming electronic digital codebreaking machine using vacuum tubes and patch panels"
+    },
+    {
+      "id": "system_harvard_mark_i",
+      "title": "Harvard Mark I / IBM ASCC",
+      "kind": "system",
+      "company": "ibm",
+      "year": 1944,
+      "dateBasis": "introduced",
+      "dateLabel": "1944 · Harvard Mark I / IBM ASCC",
+      "dateSource": "https://chsi.harvard.edu/harvard-ibm-mark-1-manual",
+      "era": "vt",
+      "query": "Harvard Mark I / IBM ASCC",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 502,
+        "url": "https://github.com/hevangel/ai_engineer/issues/502"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Decimal arithmetic electromechanical computer (1944) with punched-tape sequencing and independent functional units.",
+      "summary": "23-digit decimal electromechanical sequence-controlled calculator"
+    },
+    {
+      "id": "system_eniac",
+      "title": "ENIAC",
+      "kind": "system",
+      "company": "other",
+      "year": 1945,
+      "dateBasis": "introduced",
+      "dateLabel": "1945 · ENIAC",
+      "dateSource": "https://eniacinaction.com/the-book/supporting-technical-materials/",
+      "era": "vt",
+      "query": "ENIAC",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 503,
+        "url": "https://github.com/hevangel/ai_engineer/issues/503"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Turing-complete electronic decimal dataflow computer (1945); plugboard-configured distributed accumulators and function tables.",
+      "summary": "20-accumulator decimal dataflow electronic computer with plugboard and function tables"
+    },
+    {
+      "id": "system_manchester_baby",
+      "title": "Manchester Baby / SSEM",
+      "kind": "system",
+      "company": "other",
+      "year": 1948,
+      "dateBasis": "introduced",
+      "dateLabel": "1948 · Manchester Baby / SSEM",
+      "dateSource": "https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/simulators.html",
+      "era": "vt",
+      "query": "Manchester Baby / SSEM",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 504,
+        "url": "https://github.com/hevangel/ai_engineer/issues/504"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "First electronic stored-program computer (1948); 32-bit accumulator architecture and 32-word CRT memory.",
+      "summary": "32-bit, 32-word Williams-tube stored-program computer with seven instructions"
+    },
+    {
+      "id": "system_edsac",
+      "title": "EDSAC",
+      "kind": "system",
+      "company": "other",
+      "year": 1949,
+      "dateBasis": "introduced",
+      "dateLabel": "1949 · EDSAC",
+      "dateSource": "https://www.dcs.warwick.ac.uk/~edsac/Home.html",
+      "era": "vt",
+      "query": "EDSAC",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 505,
+        "url": "https://github.com/hevangel/ai_engineer/issues/505"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Cambridge University serial binary computer (1949) with mercury delay lines, Initial Orders bootstrap, and subroutine library.",
+      "summary": "Serial binary stored-program computer with mercury delay-line memory and paper-tape I/O"
+    },
+    {
+      "id": "system_manchester_mark_1",
+      "title": "Manchester Mark 1",
+      "kind": "system",
+      "company": "other",
+      "year": 1949,
+      "dateBasis": "introduced",
+      "dateLabel": "1949 · Manchester Mark 1",
+      "dateSource": "https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/MM1.html",
+      "era": "vt",
+      "query": "Manchester Mark 1",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 506,
+        "url": "https://github.com/hevangel/ai_engineer/issues/506"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Manchester stored-program computer (1949) introducing index registers, CRT main memory, and magnetic drum storage.",
+      "summary": "40-bit stored-program computer introducing index registers (B-lines), CRT memory and drum storage"
+    },
+    {
+      "id": "system_ias_machine",
+      "title": "IAS machine",
+      "kind": "system",
+      "company": "other",
+      "year": 1951,
+      "dateBasis": "introduced",
+      "dateLabel": "1951 · IAS machine",
+      "dateSource": "https://www.ias.edu/ideas/electronic-computer-project",
+      "era": "vt",
+      "query": "IAS machine",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 507,
+        "url": "https://github.com/hevangel/ai_engineer/issues/507"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Institute for Advanced Study 40-bit stored-program computer (1951-1952) with accumulator and MQ registers.",
+      "summary": "40-bit von Neumann stored-program computer with two 20-bit instructions per word"
+    },
+    {
+      "id": "system_edvac",
+      "title": "EDVAC",
+      "kind": "system",
+      "company": "other",
+      "year": 1951,
+      "dateBasis": "introduced",
+      "dateLabel": "1951 · EDVAC",
+      "dateSource": "https://archives.upenn.edu/collections/finding-aid/upd8_4/",
+      "era": "vt",
+      "query": "EDVAC",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 508,
+        "url": "https://github.com/hevangel/ai_engineer/issues/508"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Serial binary stored-program computer (1951) with four-address instruction format and mercury delay-line memory.",
+      "summary": "44-bit serial binary computer with mercury delay-line memory and four-address instructions"
+    },
+    {
+      "id": "system_whirlwind_i",
+      "title": "Whirlwind I",
+      "kind": "system",
+      "company": "other",
+      "year": 1951,
+      "dateBasis": "introduced",
+      "dateLabel": "1951 · Whirlwind I",
+      "dateSource": "https://github.com/gfedorkow/Whirlwind-Instruction-Simulator",
+      "era": "vt",
+      "query": "Whirlwind I",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 509,
+        "url": "https://github.com/hevangel/ai_engineer/issues/509"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "MIT 16-bit parallel real-time computer (1951) with magnetic-core RAM, CRT graphics, and recovered paper-tape library.",
+      "summary": "16-bit parallel real-time computer with magnetic-core memory and CRT display"
+    },
+    {
+      "id": "system_univac_i",
+      "title": "UNIVAC I",
+      "kind": "system",
+      "company": "other",
+      "year": 1951,
+      "dateBasis": "introduced",
+      "dateLabel": "1951 · UNIVAC I",
+      "dateSource": "https://emulators.org/emulator/univac-1/",
+      "era": "vt",
+      "query": "UNIVAC I",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 510,
+        "url": "https://github.com/hevangel/ai_engineer/issues/510"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "First US commercial electronic computer (1951) with 12-character decimal words, delay-line memory, and UNISERVO tapes.",
+      "summary": "Decimal alphanumeric commercial computer with mercury delay lines and UNISERVO tape drives"
+    },
+    {
+      "id": "system_leo_i",
+      "title": "LEO I",
+      "kind": "system",
+      "company": "other",
+      "year": 1951,
+      "dateBasis": "introduced",
+      "dateLabel": "1951 · LEO I",
+      "dateSource": "https://www.computinghistory.org.uk/sec/46234/LEO-Archive-at-CCH/",
+      "era": "vt",
+      "query": "LEO I",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 511,
+        "url": "https://github.com/hevangel/ai_engineer/issues/511"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Lyons Electronic Office I (1951), EDSAC-derived commercial computer with Initial Orders and buffered business I/O.",
+      "summary": "EDSAC-derived British commercial data-processing computer"
+    },
+    {
+      "id": "system_ibm_701",
+      "title": "IBM 701",
+      "kind": "system",
+      "company": "ibm",
+      "year": 1952,
+      "dateBasis": "introduced",
+      "dateLabel": "1952 · IBM 701",
+      "dateSource": "https://opensimh.org/simdocs/i701_doc.html",
+      "era": "vt",
+      "query": "IBM 701",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 512,
+        "url": "https://github.com/hevangel/ai_engineer/issues/512"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "IBM Defense Calculator (1952), 36-bit binary stored-program scientific computer.",
+      "summary": "36-bit binary scientific computer with Williams-tube memory"
+    },
+    {
+      "id": "system_ibm_650",
+      "title": "IBM 650",
+      "kind": "system",
+      "company": "ibm",
+      "year": 1953,
+      "dateBasis": "introduced",
+      "dateLabel": "1953 · IBM 650",
+      "dateSource": "https://opensimh.org/simdocs/i650_doc.html",
+      "era": "vt",
+      "query": "IBM 650",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 513,
+        "url": "https://github.com/hevangel/ai_engineer/issues/513"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "IBM 650 Magnetic Drum Data Processing Machine (1953) with SOAP II, FORTRANSIT, and two-address drum timing.",
+      "summary": "Bi-quinary decimal magnetic-drum computer with rotational-latency-aware addressing"
+    },
+    {
+      "id": "system_manchester_tc",
+      "title": "Manchester Transistor Computer",
+      "kind": "system",
+      "company": "other",
+      "year": 1953,
+      "dateBasis": "introduced",
+      "dateLabel": "1953 · Manchester Transistor Computer",
+      "dateSource": "https://www.curation.cs.manchester.ac.uk/computer50/www.computer50.org/kgill/transistor/trans.html",
+      "era": "4",
+      "query": "Manchester Transistor Computer",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 515,
+        "url": "https://github.com/hevangel/ai_engineer/issues/515"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "University of Manchester experimental transistorized computer (1953) using magnetic-drum memory.",
+      "summary": "Early point-contact transistor computer with magnetic-drum memory"
+    },
+    {
+      "id": "system_ibm_704",
+      "title": "IBM 704",
+      "kind": "system",
+      "company": "ibm",
+      "year": 1954,
+      "dateBasis": "introduced",
+      "dateLabel": "1954 · IBM 704",
+      "dateSource": "https://sky-visions.com/ibm/ibm704_soft.shtml",
+      "era": "vt",
+      "query": "IBM 704",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 514,
+        "url": "https://github.com/hevangel/ai_engineer/issues/514"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "IBM 704 (1954), 36-bit magnetic-core mainframe with hardware floating-point, index registers, and FORTRAN heritage.",
+      "summary": "36-bit binary mainframe introducing hardware floating point and index registers"
+    },
+    {
+      "id": "system_tradik",
+      "title": "Bell Labs TRADIC",
+      "kind": "system",
+      "company": "att",
+      "year": 1954,
+      "dateBasis": "introduced",
+      "dateLabel": "1954 · Bell Labs TRADIC",
+      "dateSource": "https://www.computerhistory.org/siliconengine/transistorized-computers-emerge/",
+      "era": "4",
+      "query": "Bell Labs TRADIC",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 516,
+        "url": "https://github.com/hevangel/ai_engineer/issues/516"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Bell Labs TRAnsistorized DIgital Computer (1954) built with discrete point-contact transistors and germanium diodes.",
+      "summary": "Early Bell Labs transistorized digital computer for airborne control"
+    },
+    {
+      "id": "system_tx_0",
+      "title": "MIT TX-0",
+      "kind": "system",
+      "company": "other",
+      "year": 1956,
+      "dateBasis": "introduced",
+      "dateLabel": "1956 · MIT TX-0",
+      "dateSource": "https://opensimh.org/simdocs/tx0_doc.html",
+      "era": "4",
+      "query": "MIT TX-0",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 517,
+        "url": "https://github.com/hevangel/ai_engineer/issues/517"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "MIT Lincoln Lab 18-bit transistorized computer (1956) with magnetic-core RAM, CRT graphics, and light pen.",
+      "summary": "18-bit transistorized computer with core memory, CRT display and light pen"
+    },
+    {
+      "id": "system_tx_2",
+      "title": "MIT TX-2",
+      "kind": "system",
+      "company": "other",
+      "year": 1958,
+      "dateBasis": "introduced",
+      "dateLabel": "1958 · MIT TX-2",
+      "dateSource": "https://tx-2.github.io/",
+      "era": "4",
+      "query": "MIT TX-2",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 518,
+        "url": "https://github.com/hevangel/ai_engineer/issues/518"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "MIT Lincoln Lab 36-bit transistorized computer (1958) with configurable arithmetic and interactive CRT/light-pen graphics.",
+      "summary": "36-bit transistorized interactive graphics computer that ran Sketchpad"
+    },
+    {
       "id": "system_pdp1",
       "title": "DEC PDP-1 · Am29xx reconstruction",
       "kind": "system",
@@ -246,6 +708,102 @@
         }
       ],
       "summary": "DEC's 1959 18-bit transistor computer, rebuilt here with Am29xx bit-slice parts"
+    },
+    {
+      "id": "system_ibm_1401",
+      "title": "IBM 1401",
+      "kind": "system",
+      "company": "ibm",
+      "year": 1959,
+      "dateBasis": "introduced",
+      "dateLabel": "1959 · IBM 1401",
+      "dateSource": "https://ibm1401.computerhistory.org/",
+      "era": "18",
+      "query": "IBM 1401",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 519,
+        "url": "https://github.com/hevangel/ai_engineer/issues/519"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "IBM 1401 (1959), variable-length character-oriented transistorized mainframe with word marks and Autocoder/COBOL/FORTRAN.",
+      "summary": "Variable-length decimal character-oriented transistorized business computer"
+    },
+    {
+      "id": "system_ibm_7090",
+      "title": "IBM 7090",
+      "kind": "system",
+      "company": "ibm",
+      "year": 1959,
+      "dateBasis": "introduced",
+      "dateLabel": "1959 · IBM 7090",
+      "dateSource": "https://opensimh.org/simdocs/i7090_doc.html",
+      "era": "18",
+      "query": "IBM 7090",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 520,
+        "url": "https://github.com/hevangel/ai_engineer/issues/520"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "IBM 7090 (1959), transistorized 36-bit mainframe with hardware floating-point, data channels, and IBSYS.",
+      "summary": "36-bit transistorized scientific mainframe with data channels and IBSYS"
+    },
+    {
+      "id": "system_cdc_1604",
+      "title": "CDC 1604",
+      "kind": "system",
+      "company": "other",
+      "year": 1960,
+      "dateBasis": "introduced",
+      "dateLabel": "1960 · CDC 1604",
+      "dateSource": "https://bitsavers.trailing-edge.com/pdf/cdc/1604/",
+      "era": "18",
+      "query": "CDC 1604",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 521,
+        "url": "https://github.com/hevangel/ai_engineer/issues/521"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Control Data 1604 (1960), Seymour Cray 48-bit transistorized scientific mainframe.",
+      "summary": "48-bit transistorized scientific computer with two 24-bit instructions per word"
+    },
+    {
+      "id": "system_ferranti_atlas",
+      "title": "Ferranti Atlas",
+      "kind": "system",
+      "company": "other",
+      "year": 1962,
+      "dateBasis": "introduced",
+      "dateLabel": "1962 · Ferranti Atlas",
+      "dateSource": "https://www.curation.cs.manchester.ac.uk/atlas/",
+      "era": "18",
+      "query": "Ferranti Atlas",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 522,
+        "url": "https://github.com/hevangel/ai_engineer/issues/522"
+      },
+      "image": {
+        "status": "needed",
+        "representative": false,
+        "sourceLeads": []
+      },
+      "description": "Ferranti Atlas (1962), 48-bit transistorized supercomputer with hardware paging, virtual memory, and Supervisor.",
+      "summary": "48-bit supercomputer introducing virtual memory, paging and extracodes"
     },
     {
       "id": "system_ibm_360_model30",

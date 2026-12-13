@@ -3,7 +3,7 @@ import {layoutRows,softwareLinks,chainIds,softwareMoves,softwareDestination} fro
 // The software view: computers on the left of each row, then operating systems, drivers, firmware and software,
 // all linked by dependency and lineage. Content is in data/software.json; wording in data/ui.json (software.*).
 const SVG='http://www.w3.org/2000/svg';
-export function createSoftwareView({data,catalog,snapshot,vocabulary,ui,text,element,link,badge,iconNode,openHardwareInfo,photoCredit,appendPhoto,$}){
+export function createSoftwareView({data,catalog,snapshot,vocabulary,ui,text,element,link,badge,iconNode,openHardwareInfo,photoCredit,appendPhoto,$,isSystemVisible=()=>true}){
  const categories=new Map(data.categories.map(category=>[category.id,category]));
  const layers=new Map(data.layers.map(layer=>[layer.id,layer]));
  const entries=new Map(data.entries.map(entry=>[entry.id,entry]));
@@ -30,6 +30,7 @@ export function createSoftwareView({data,catalog,snapshot,vocabulary,ui,text,ele
  }
  function visible(entry){
   const category=categories.get(entry.category),layer=layers.get(entry.layer),system=machine(systems.get(entry.system));
+  if(system.entry&&!isSystemVisible(system.entry))return false;
   if(state.category!=='all'&&entry.category!==state.category)return false;
   if(state.stage!=='all'&&statusOf(entry.id).status?.stage!==state.stage)return false;
   if(state.systems.size&&!state.systems.has(entry.system))return false;

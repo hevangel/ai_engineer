@@ -259,7 +259,9 @@
     "viewHistory": "Discrete era",
     "viewHistoryTitle": "Show the discrete-logic machines that came before 74-series logic",
     "viewEmbedded": "Embedded",
-    "viewEmbeddedTitle": "Show microcontrollers, XC2064 and other non-PC/server embedded chips"
+    "viewEmbeddedTitle": "Show microcontrollers, XC2064 and other non-PC/server embedded chips",
+    "viewPreTransistor": "Pre-transistor",
+    "viewPreTransistorTitle": "Show relay and vacuum-tube computers that came before transistors"
   },
   "language": "en",
   "themeColor": "#f6f5f0",
@@ -346,7 +348,15 @@
       "amd_am28xx",
       "system_datapoint_2200",
       "system_pdp11",
-      "system_pdp10"
+      "system_pdp10",
+      "system_manchester_tc",
+      "system_tradik",
+      "system_tx_0",
+      "system_tx_2",
+      "system_ibm_1401",
+      "system_ibm_7090",
+      "system_cdc_1604",
+      "system_ferranti_atlas"
     ]
   },
   "hidden": {
@@ -391,5 +401,28 @@
       "target": "chip_amd_k6_processor_family",
       "company": "amd"
     }
-  ]
+  ],
+  "preTransistor": {
+    "description": "Relay and vacuum-tube computers hidden until the Pre-transistor toggle is on.",
+    "eras": [
+      "vt"
+    ],
+    "ids": [
+      "system_zuse_z3",
+      "system_colossus",
+      "system_harvard_mark_i",
+      "system_eniac",
+      "system_manchester_baby",
+      "system_edsac",
+      "system_manchester_mark_1",
+      "system_ias_machine",
+      "system_edvac",
+      "system_whirlwind_i",
+      "system_univac_i",
+      "system_leo_i",
+      "system_ibm_701",
+      "system_ibm_650",
+      "system_ibm_704"
+    ]
+  }
 }
