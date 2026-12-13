@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T00:35:56.980Z",
+  "generatedAt": "2026-12-13T06:33:48.901Z",
   "sync": {
-    "hevangel/ai_engineer": "2026-12-13T00:35:56.980Z",
-    "hevangel/ai_hw_engineer": "2026-12-13T00:35:56.980Z",
-    "hevangel/ai_sw_engineer": "2026-12-13T00:35:56.980Z",
-    "hevangel/e1647-rs": "2026-12-13T00:35:56.980Z"
+    "hevangel/ai_engineer": "2026-12-13T06:33:48.901Z",
+    "hevangel/ai_hw_engineer": "2026-12-13T06:33:48.901Z",
+    "hevangel/ai_sw_engineer": "2026-12-13T06:33:48.901Z",
+    "hevangel/e1647-rs": "2026-12-13T06:33:48.901Z"
   },
   "source": {
     "issues": "gh api repos/{owner}/{repo}/issues (+ events, comments, dependencies, sub_issues, parent)",
@@ -27,16 +27,16 @@
     "hevangel/ai_engineer": {
       "mode": "incremental",
       "listedSince": null,
-      "refreshed": 3,
-      "carried": 422,
+      "refreshed": 8,
+      "carried": 417,
       "removed": 0,
       "pullRequestsExcluded": 51
     },
     "hevangel/ai_hw_engineer": {
       "mode": "incremental",
       "listedSince": null,
-      "refreshed": 10,
-      "carried": 248,
+      "refreshed": 16,
+      "carried": 242,
       "removed": 0,
       "pullRequestsExcluded": 191
     },
@@ -60,7 +60,7 @@
   "project": {
     "owner": "hevangel",
     "number": 1,
-    "fetchedAt": "2026-12-13T00:36:11.732Z",
+    "fetchedAt": "2026-12-13T06:34:04.053Z",
     "fields": [
       {
         "id": "PVTF_lAHOALQ9dM4BoWAFzhm2jRI",
@@ -318,7 +318,7 @@
         "labels": [
           "timeline:building"
         ],
-        "path": "ai_hw_engineer/design/am25xx",
+        "path": "ai_hw_engineer/design/amd_am25xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "Building",
@@ -335,7 +335,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/6"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDIly8",
-        "path": "ai_hw_engineer/design/amd_am2505",
+        "path": "ai_hw_engineer/design/amd_am25xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -372,7 +372,7 @@
         "labels": [
           "timeline:building"
         ],
-        "path": "ai_hw_engineer/design",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "Building",
@@ -548,7 +548,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/18"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDImDg",
-        "path": "ai_hw_engineer/design",
+        "path": "ai_hw_engineer/design/intel_mcs8",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-09-29",
         "status": "AI verified",
@@ -588,7 +588,7 @@
         "path": "ai_hw_engineer/design/intel_8080",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-08",
-        "status": "Building",
+        "status": "Human verified",
         "title": "[Chip] intel 8080",
         "workstream": "Chips"
       },
@@ -608,7 +608,7 @@
         "path": "ai_hw_engineer/design/intel_8086_8088/intel_8086",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-08",
-        "status": "Building",
+        "status": "Human verified",
         "title": "[Chip] Intel 8086",
         "workstream": "Chips"
       },
@@ -629,7 +629,7 @@
         "path": "ai_hw_engineer/design/intel_8087",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-15",
-        "status": "AI verified",
+        "status": "Human verified",
         "title": "[Chip] intel 8087",
         "workstream": "Chips"
       },
@@ -802,7 +802,7 @@
         "labels": [
           "timeline:building"
         ],
-        "path": "ai_hw_engineer/design",
+        "path": "ai_hw_engineer/design/mos_6502_family",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-09-29",
         "status": "Building",
@@ -1074,6 +1074,7 @@
         "labels": [
           "timeline:building"
         ],
+        "path": "ai_hw_engineer/design",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] NES/Famicom Ricoh CPU, PPU, APU and cartridge support",
@@ -1122,6 +1123,7 @@
         "labels": [
           "timeline:building"
         ],
+        "path": "ai_hw_engineer/design",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] Super Nintendo CPU, PPU, audio and support devices",
@@ -1489,7 +1491,7 @@
         "path": "ai_hw_engineer/system/micral_n",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-09-29",
-        "status": "Building",
+        "status": "AI verified",
         "title": "[System] Micral N — SV simulation, web frontend and FPGA handoff",
         "workstream": "Systems"
       },
@@ -1739,7 +1741,7 @@
         "path": "ai_hw_engineer/system/ibm_pc_xt_5160",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-18",
-        "status": "Building",
+        "status": "AI verified",
         "title": "[System] IBM PC XT 5160 — SV simulation, web frontend and FPGA handoff",
         "workstream": "Systems"
       },
@@ -1946,6 +1948,7 @@
         "labels": [
           "timeline:building"
         ],
+        "path": "ai_hw_engineer/system/commodore_64",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[System] Commodore 64 — SV simulation, web frontend and FPGA handoff",
@@ -1979,6 +1982,7 @@
         "labels": [
           "timeline:building"
         ],
+        "path": "ai_hw_engineer/system/nes",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[System] Nintendo NES/Famicom — SV simulation, web frontend and FPGA handoff",
@@ -2102,6 +2106,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/116"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDIrVo",
+        "path": "ai_hw_engineer/design/intel_80386",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] Intel 80386 family — DX and SX",
@@ -2118,7 +2123,7 @@
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDIrWE",
         "repository": "https://github.com/hevangel/ai_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "[Chip] Intel 80287 family — numeric coprocessors",
         "workstream": "Chips"
       },
@@ -2132,6 +2137,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/115"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDIrWc",
+        "path": "ai_hw_engineer/design/intel_80387",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] Intel 80387 family — DX and SX coprocessors",
@@ -3788,7 +3794,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/249"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBHQ",
-        "path": "ai_hw_engineer/design/amd_am2501",
+        "path": "ai_hw_engineer/design/amd_am25xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -3805,7 +3811,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/250"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBI8",
-        "path": "ai_hw_engineer/design/amd_am2901",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -3822,7 +3828,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/251"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBKI",
-        "path": "ai_hw_engineer/design/amd_am2902",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -3839,7 +3845,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/252"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBKo",
-        "path": "ai_hw_engineer/design/amd_am2903",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -3856,7 +3862,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/253"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBLI",
-        "path": "ai_hw_engineer/design/amd_am2904",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -3873,7 +3879,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/254"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBL8",
-        "path": "ai_hw_engineer/design/amd_am2909",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -3890,7 +3896,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/255"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBMo",
-        "path": "ai_hw_engineer/design/amd_am2910",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -3907,7 +3913,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/256"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBOE",
-        "path": "ai_hw_engineer/design/amd_am2911",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -3924,7 +3930,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/257"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBP4",
-        "path": "ai_hw_engineer/design/amd_am2913",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -3941,7 +3947,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/258"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBQg",
-        "path": "ai_hw_engineer/design/amd_am2914",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -3958,7 +3964,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/259"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBQ4",
-        "path": "ai_hw_engineer/design/amd_am2918",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -3975,7 +3981,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/260"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBSY",
-        "path": "ai_hw_engineer/design/intel_4001",
+        "path": "ai_hw_engineer/design/intel_mcs4",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-08-28",
         "status": "Human verified",
@@ -3992,7 +3998,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/261"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBTo",
-        "path": "ai_hw_engineer/design/intel_4002",
+        "path": "ai_hw_engineer/design/intel_mcs4",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-08-28",
         "status": "AI verified",
@@ -4009,7 +4015,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/262"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBUI",
-        "path": "ai_hw_engineer/design/intel_4003",
+        "path": "ai_hw_engineer/design/intel_mcs4",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-08-27",
         "status": "AI verified",
@@ -4026,7 +4032,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/263"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBVo",
-        "path": "ai_hw_engineer/design/intel_4004",
+        "path": "ai_hw_engineer/design/intel_mcs4",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-08-27",
         "status": "Human verified",
@@ -4060,7 +4066,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/265"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBYQ",
-        "path": "ai_hw_engineer/design/intel_3205",
+        "path": "ai_hw_engineer/design/intel_mcs8",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-08",
         "status": "AI verified",
@@ -4077,7 +4083,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/266"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBZ4",
-        "path": "ai_hw_engineer/design/intel_3404",
+        "path": "ai_hw_engineer/design/intel_mcs8",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-08",
         "status": "AI verified",
@@ -4145,10 +4151,10 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/270"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBeM",
-        "path": "ai_hw_engineer/design/intel_8086",
+        "path": "ai_hw_engineer/design/intel_8086_8088/intel_8086",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-08",
-        "status": "AI verified",
+        "status": "Human verified",
         "title": "[Chip] Intel 8086 — Intel 8086 / 8088 family — distinct external-bus profiles member",
         "workstream": "Chips"
       },
@@ -4165,7 +4171,7 @@
         "path": "ai_hw_engineer/design/intel_8086_8088/intel_8088",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-14",
-        "status": "Building",
+        "status": "Human verified",
         "title": "[Chip] Intel 8088",
         "workstream": "Chips"
       },
@@ -4423,6 +4429,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/288"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBx0",
+        "path": "ai_hw_engineer/design/ricoh_2a03",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] Ricoh 2A03 — NES/Famicom Ricoh CPU, PPU, APU and cartridge support member",
@@ -4453,6 +4460,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/290"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBzw",
+        "path": "ai_hw_engineer/design/ricoh_2c02",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] Ricoh 2C02 — NES/Famicom Ricoh CPU, PPU, APU and cartridge support member",
@@ -4483,6 +4491,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/292"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVB2o",
+        "path": "ai_hw_engineer/design/ricoh_5a22",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] Ricoh 5A22 — Super Nintendo CPU, PPU, audio and support devices member",
@@ -4498,6 +4507,7 @@
           "url": "https://github.com/hevangel/ai_engineer/issues/293"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVB3I",
+        "path": "ai_hw_engineer/design/sony_spc700",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] Sony SPC700 — Super Nintendo CPU, PPU, audio and support devices member",
@@ -5309,7 +5319,7 @@
           "title": "Sprint 1"
         },
         "start date": "2026-10-23",
-        "status": "Building",
+        "status": "AI verified",
         "title": "[Chip] intel 80286",
         "workstream": "Chips"
       },
@@ -5874,7 +5884,7 @@
           "url": "https://github.com/hevangel/ai_sw_engineer/issues/59"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDbqy4",
-        "path": "ai_sw_engineer/system/ibm_pc_xt_5160/rust",
+        "path": "ai_sw_engineer/system/ibm_pc_xt_5160",
         "repository": "https://github.com/hevangel/ai_sw_engineer",
         "status": "AI verified",
         "title": "[Toolchain] IBM PC XT 5160 — Rust compiler configuration, runtime and linker profile",
@@ -5890,6 +5900,7 @@
           "url": "https://github.com/hevangel/ai_sw_engineer/issues/60"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDbq7A",
+        "path": "ai_sw_engineer/system/ibm_ps2_model30",
         "repository": "https://github.com/hevangel/ai_sw_engineer",
         "status": "AI verified",
         "title": "[Toolchain] IBM PS/2 Model 30 — Rust compiler configuration, runtime and linker profile",
@@ -8129,8 +8140,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/58"
         ],
+        "path": "ai_hw_engineer/design/intel_mcs4",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "Fable review 4004"
       },
       {
@@ -8146,8 +8158,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/61"
         ],
+        "path": "ai_hw_engineer/design/intel_mcs8",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "Fable review 8008 and Micral"
       },
       {
@@ -8160,8 +8173,9 @@
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/60"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhFBhgY",
+        "path": "ai_hw_engineer/design/mos_6502_family",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "Fable review 6502 and Apple II"
       },
       {
@@ -8174,8 +8188,9 @@
           "url": "https://github.com/hevangel/ai_sw_engineer/issues/18"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhFBhkA",
+        "path": "ai_sw_engineer/system/busicom_141pf",
         "repository": "https://github.com/hevangel/ai_sw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "Fable code review"
       },
       {
@@ -9030,7 +9045,7 @@
         "path": "ai_hw_engineer/design/amd_am9512",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "start date": "2026-11-11",
-        "status": "Building",
+        "status": "AI verified",
         "title": "[Chip] AMD Am9512",
         "workstream": "Chips"
       },
@@ -9168,8 +9183,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/267"
         ],
+        "path": "ai_hw_engineer/design/amd_am27xx",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "[Chip] AMD Am27xx series",
         "workstream": "Chips"
       },
@@ -9640,7 +9656,7 @@
         "path": "ai_hw_engineer/design/amd_am29xxx/members/am29000",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "start date": "2026-11-28",
-        "status": "Building",
+        "status": "AI verified",
         "title": "[Chip] AMD Am29000",
         "workstream": "Chips"
       },
@@ -9948,8 +9964,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/316"
         ],
+        "path": "ai_hw_engineer/design/amd_am29xxx/members/am29c325",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "[Chip] AMD Am29C325",
         "workstream": "Chips"
       },
@@ -9966,8 +9983,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/316"
         ],
+        "path": "ai_hw_engineer/design/amd_am29xxx/members/am29c332",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "[Chip] AMD Am29C332",
         "workstream": "Chips"
       },
@@ -10020,8 +10038,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/316"
         ],
+        "path": "ai_hw_engineer/design/amd_am29xxx/members/am29c334",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "[Chip] AMD Am29C334",
         "workstream": "Chips"
       },
@@ -10056,8 +10075,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/316"
         ],
+        "path": "ai_hw_engineer/design/amd_am29xxx/members/am29c327",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "[Chip] AMD Am29C327",
         "workstream": "Chips"
       },
@@ -10999,7 +11019,7 @@
         "path": "ai_hw_engineer/design/amd_am9517",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "start date": "2026-11-13",
-        "status": "Building",
+        "status": "AI verified",
         "title": "[Chip] AMD Am9517A",
         "workstream": "Chips"
       },
@@ -11425,7 +11445,7 @@
         "path": "ai_hw_engineer/design/intel_80286",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "start date": "2026-11-18",
-        "status": "Building",
+        "status": "AI verified",
         "title": "Fable review Intel 80286 implementation review: protected-mode fault rules"
       },
       {
@@ -11551,8 +11571,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/321"
         ],
+        "path": "ai_hw_engineer/design/intel_8086_8088",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "Human verified",
         "title": "[Intel 8086/8088] Eliminate unnecessary BIU IDLE bubbles; verify safe back-to-back bus cycles"
       },
       {
@@ -11568,8 +11589,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/324"
         ],
+        "path": "ai_hw_engineer/design/intel_8086_8088",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "Human verified",
         "title": "[Intel 8086/8088] EU request handshake: allow direct T4->T1 for back-to-back EU bus cycles"
       },
       {
@@ -11582,6 +11604,7 @@
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/323"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhNVJ_c",
+        "path": "ai_hw_engineer/design/xilinx_xc2000",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Xilinx XC2000 FPGA family — XC2064 and XC2018",
@@ -11870,8 +11893,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/367"
         ],
+        "path": "ai_hw_engineer/design/xilinx_xc2000",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "Human verified",
         "title": "[Chip] Xilinx XC2064 — family member",
         "workstream": "Chips"
       },
@@ -12125,6 +12149,7 @@
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/379"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOvx_o",
+        "path": "ai_hw_engineer/design/intel_i486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel i486 family",
@@ -12140,6 +12165,7 @@
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/380"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOvyDM",
+        "path": "ai_hw_engineer/design/amd_am486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] AMD Am486 family",
@@ -12425,6 +12451,7 @@
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/399"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOyScQ",
+        "path": "ai_hw_engineer/design/intel_i486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel i486DX — family member",
@@ -12440,6 +12467,7 @@
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/400"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOySdg",
+        "path": "ai_hw_engineer/design/intel_i486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel i486SX — family member",
@@ -12455,6 +12483,7 @@
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/401"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOySeM",
+        "path": "ai_hw_engineer/design/intel_i486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel i486DX2 — family member",
@@ -12470,6 +12499,7 @@
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/402"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOySfU",
+        "path": "ai_hw_engineer/design/intel_i486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel i486DX4 — family member",
@@ -12485,6 +12515,7 @@
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/403"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOySgQ",
+        "path": "ai_hw_engineer/design/intel_i486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel i486SL — family member",
@@ -12500,6 +12531,7 @@
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/404"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOyShk",
+        "path": "ai_hw_engineer/design/amd_am486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] AMD Am486DX — family member",
@@ -12515,6 +12547,7 @@
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/405"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOySxE",
+        "path": "ai_hw_engineer/design/amd_am486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] AMD Am486DX2 — family member",
@@ -12530,6 +12563,7 @@
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/406"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOySyY",
+        "path": "ai_hw_engineer/design/amd_am486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] AMD Am486DX4 — family member",
@@ -12965,6 +12999,7 @@
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/435"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOyUSw",
+        "path": "ai_hw_engineer/design/intel_80386",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel 80386SL — family member",
@@ -12980,6 +13015,7 @@
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/436"
         },
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOyU1M",
+        "path": "ai_hw_engineer/design/intel_80386",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel 80386EX — family member",
@@ -14815,7 +14851,7 @@
         "labels": [
           "timeline:building"
         ],
-        "path": "ai_hw_engineer/design/am25xx",
+        "path": "ai_hw_engineer/design/amd_am25xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "Building",
@@ -14985,7 +15021,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDIly8",
-        "path": "ai_hw_engineer/design/amd_am2505",
+        "path": "ai_hw_engineer/design/amd_am25xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -15250,7 +15286,7 @@
         "labels": [
           "timeline:building"
         ],
-        "path": "ai_hw_engineer/design",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "Building",
@@ -17305,7 +17341,7 @@
       "parent": null,
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDImDg",
-        "path": "ai_hw_engineer/design",
+        "path": "ai_hw_engineer/design/intel_mcs8",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-09-29",
         "status": "AI verified",
@@ -17681,7 +17717,7 @@
         "path": "ai_hw_engineer/design/intel_8080",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-08",
-        "status": "Building",
+        "status": "Human verified",
         "title": "[Chip] intel 8080",
         "workstream": "Chips"
       }
@@ -17901,7 +17937,7 @@
         "path": "ai_hw_engineer/design/intel_8086_8088/intel_8086",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-08",
-        "status": "Building",
+        "status": "Human verified",
         "title": "[Chip] Intel 8086",
         "workstream": "Chips"
       }
@@ -18088,7 +18124,7 @@
         "path": "ai_hw_engineer/design/intel_8087",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-15",
-        "status": "AI verified",
+        "status": "Human verified",
         "title": "[Chip] intel 8087",
         "workstream": "Chips"
       }
@@ -20143,7 +20179,7 @@
         "labels": [
           "timeline:building"
         ],
-        "path": "ai_hw_engineer/design",
+        "path": "ai_hw_engineer/design/mos_6502_family",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-09-29",
         "status": "Building",
@@ -23026,6 +23062,7 @@
         "labels": [
           "timeline:building"
         ],
+        "path": "ai_hw_engineer/design",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] Super Nintendo CPU, PPU, audio and support devices",
@@ -23297,6 +23334,7 @@
         "labels": [
           "timeline:building"
         ],
+        "path": "ai_hw_engineer/design",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] NES/Famicom Ricoh CPU, PPU, APU and cartridge support",
@@ -28830,7 +28868,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
@@ -28922,7 +28960,7 @@
         "path": "ai_hw_engineer/system/micral_n",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-09-29",
-        "status": "Building",
+        "status": "AI verified",
         "title": "[System] Micral N — SV simulation, web frontend and FPGA handoff",
         "workstream": "Systems"
       }
@@ -33098,7 +33136,7 @@
         "path": "ai_hw_engineer/system/ibm_pc_xt_5160",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-18",
-        "status": "Building",
+        "status": "AI verified",
         "title": "[System] IBM PC XT 5160 — SV simulation, web frontend and FPGA handoff",
         "workstream": "Systems"
       }
@@ -36469,6 +36507,7 @@
         "labels": [
           "timeline:building"
         ],
+        "path": "ai_hw_engineer/system/commodore_64",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[System] Commodore 64 — SV simulation, web frontend and FPGA handoff",
@@ -37267,6 +37306,7 @@
         "labels": [
           "timeline:building"
         ],
+        "path": "ai_hw_engineer/system/nes",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[System] Nintendo NES/Famicom — SV simulation, web frontend and FPGA handoff",
@@ -39432,7 +39472,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
@@ -39490,7 +39530,7 @@
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDIrWE",
         "repository": "https://github.com/hevangel/ai_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "[Chip] Intel 80287 family — numeric coprocessors",
         "workstream": "Chips"
       }
@@ -39941,6 +39981,7 @@
       "parent": null,
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDIrWc",
+        "path": "ai_hw_engineer/design/intel_80387",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] Intel 80387 family — DX and SX coprocessors",
@@ -40245,6 +40286,7 @@
       "parent": null,
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDIrVo",
+        "path": "ai_hw_engineer/design/intel_80386",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] Intel 80386 family — DX and SX",
@@ -59103,7 +59145,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBHQ",
-        "path": "ai_hw_engineer/design/amd_am2501",
+        "path": "ai_hw_engineer/design/amd_am25xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -59273,7 +59315,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBI8",
-        "path": "ai_hw_engineer/design/amd_am2901",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -59443,7 +59485,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBKI",
-        "path": "ai_hw_engineer/design/amd_am2902",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -59613,7 +59655,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBKo",
-        "path": "ai_hw_engineer/design/amd_am2903",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -59783,7 +59825,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBLI",
-        "path": "ai_hw_engineer/design/amd_am2904",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -59953,7 +59995,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBL8",
-        "path": "ai_hw_engineer/design/amd_am2909",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -60123,7 +60165,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBMo",
-        "path": "ai_hw_engineer/design/amd_am2910",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -60293,7 +60335,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBOE",
-        "path": "ai_hw_engineer/design/amd_am2911",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -60463,7 +60505,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBP4",
-        "path": "ai_hw_engineer/design/amd_am2913",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -60633,7 +60675,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBQg",
-        "path": "ai_hw_engineer/design/amd_am2914",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -60803,7 +60845,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBQ4",
-        "path": "ai_hw_engineer/design/amd_am2918",
+        "path": "ai_hw_engineer/design/amd_am29xx",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-03",
         "status": "AI verified",
@@ -60973,7 +61015,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBSY",
-        "path": "ai_hw_engineer/design/intel_4001",
+        "path": "ai_hw_engineer/design/intel_mcs4",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-08-28",
         "status": "Human verified",
@@ -61143,7 +61185,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBTo",
-        "path": "ai_hw_engineer/design/intel_4002",
+        "path": "ai_hw_engineer/design/intel_mcs4",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-08-28",
         "status": "AI verified",
@@ -61313,7 +61355,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBUI",
-        "path": "ai_hw_engineer/design/intel_4003",
+        "path": "ai_hw_engineer/design/intel_mcs4",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-08-27",
         "status": "AI verified",
@@ -61491,7 +61533,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBVo",
-        "path": "ai_hw_engineer/design/intel_4004",
+        "path": "ai_hw_engineer/design/intel_mcs4",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-08-27",
         "status": "Human verified",
@@ -61956,7 +61998,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBYQ",
-        "path": "ai_hw_engineer/design/intel_3205",
+        "path": "ai_hw_engineer/design/intel_mcs8",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-08",
         "status": "AI verified",
@@ -62126,7 +62168,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBZ4",
-        "path": "ai_hw_engineer/design/intel_3404",
+        "path": "ai_hw_engineer/design/intel_mcs8",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-08",
         "status": "AI verified",
@@ -62903,10 +62945,10 @@
       "parent": null,
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBeM",
-        "path": "ai_hw_engineer/design/intel_8086",
+        "path": "ai_hw_engineer/design/intel_8086_8088/intel_8086",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-08",
-        "status": "AI verified",
+        "status": "Human verified",
         "title": "[Chip] Intel 8086 — Intel 8086 / 8088 family — distinct external-bus profiles member",
         "workstream": "Chips"
       }
@@ -63165,7 +63207,7 @@
         "path": "ai_hw_engineer/design/intel_8086_8088/intel_8088",
         "repository": "https://github.com/hevangel/ai_engineer",
         "start date": "2026-10-14",
-        "status": "Building",
+        "status": "Human verified",
         "title": "[Chip] Intel 8088",
         "workstream": "Chips"
       }
@@ -65122,6 +65164,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBx0",
+        "path": "ai_hw_engineer/design/ricoh_2a03",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] Ricoh 2A03 — NES/Famicom Ricoh CPU, PPU, APU and cartridge support member",
@@ -65558,6 +65601,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVBzw",
+        "path": "ai_hw_engineer/design/ricoh_2c02",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] Ricoh 2C02 — NES/Famicom Ricoh CPU, PPU, APU and cartridge support member",
@@ -66002,6 +66046,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVB2o",
+        "path": "ai_hw_engineer/design/ricoh_5a22",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] Ricoh 5A22 — Super Nintendo CPU, PPU, audio and support devices member",
@@ -66220,6 +66265,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDVB3I",
+        "path": "ai_hw_engineer/design/sony_spc700",
         "repository": "https://github.com/hevangel/ai_engineer",
         "status": "Planned",
         "title": "[Chip] Sony SPC700 — Super Nintendo CPU, PPU, audio and support devices member",
@@ -92055,7 +92101,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
@@ -92113,8 +92159,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/58"
         ],
+        "path": "ai_hw_engineer/design/intel_mcs4",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "Fable review 4004"
       }
     },
@@ -92295,7 +92342,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
@@ -92353,8 +92400,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/61"
         ],
+        "path": "ai_hw_engineer/design/intel_mcs8",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "Fable review 8008 and Micral"
       }
     },
@@ -92676,7 +92724,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
@@ -92919,8 +92967,9 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhFBhgY",
+        "path": "ai_hw_engineer/design/mos_6502_family",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "Fable review 6502 and Apple II"
       }
     },
@@ -108216,7 +108265,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
@@ -108333,7 +108382,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
@@ -108829,7 +108878,7 @@
           "title": "Sprint 1"
         },
         "start date": "2026-10-23",
-        "status": "Building",
+        "status": "AI verified",
         "title": "[Chip] intel 80286",
         "workstream": "Chips"
       }
@@ -110148,7 +110197,7 @@
         "path": "ai_hw_engineer/design/amd_am9512",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "start date": "2026-11-11",
-        "status": "Building",
+        "status": "AI verified",
         "title": "[Chip] AMD Am9512",
         "workstream": "Chips"
       }
@@ -112396,8 +112445,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/267"
         ],
+        "path": "ai_hw_engineer/design/amd_am27xx",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "[Chip] AMD Am27xx series",
         "workstream": "Chips"
       }
@@ -115530,7 +115580,7 @@
             "external_url": "https://antigravity.google",
             "html_url": "https://github.com/apps/antigravity-for-github",
             "created_at": "2026-09-26T00:12:42Z",
-            "updated_at": "2026-10-02T01:31:41Z",
+            "updated_at": "2026-12-10T23:06:26Z",
             "permissions": {
               "actions": "write",
               "actions_variables": "write",
@@ -115577,7 +115627,7 @@
         "path": "ai_hw_engineer/design/amd_am29xxx/members/am29000",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "start date": "2026-11-28",
-        "status": "Building",
+        "status": "AI verified",
         "title": "[Chip] AMD Am29000",
         "workstream": "Chips"
       }
@@ -119300,7 +119350,7 @@
             "external_url": "https://antigravity.google",
             "html_url": "https://github.com/apps/antigravity-for-github",
             "created_at": "2026-09-26T00:12:42Z",
-            "updated_at": "2026-10-02T01:31:41Z",
+            "updated_at": "2026-12-10T23:06:26Z",
             "permissions": {
               "actions": "write",
               "actions_variables": "write",
@@ -119335,8 +119385,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/316"
         ],
+        "path": "ai_hw_engineer/design/amd_am29xxx/members/am29c325",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "[Chip] AMD Am29C325",
         "workstream": "Chips"
       }
@@ -119522,7 +119573,7 @@
             "external_url": "https://antigravity.google",
             "html_url": "https://github.com/apps/antigravity-for-github",
             "created_at": "2026-09-26T00:12:42Z",
-            "updated_at": "2026-10-02T01:31:41Z",
+            "updated_at": "2026-12-10T23:06:26Z",
             "permissions": {
               "actions": "write",
               "actions_variables": "write",
@@ -119557,8 +119608,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/316"
         ],
+        "path": "ai_hw_engineer/design/amd_am29xxx/members/am29c327",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "[Chip] AMD Am29C327",
         "workstream": "Chips"
       }
@@ -119844,7 +119896,7 @@
             "external_url": "https://antigravity.google",
             "html_url": "https://github.com/apps/antigravity-for-github",
             "created_at": "2026-09-26T00:12:42Z",
-            "updated_at": "2026-10-02T01:31:41Z",
+            "updated_at": "2026-12-10T23:06:26Z",
             "permissions": {
               "actions": "write",
               "actions_variables": "write",
@@ -119879,8 +119931,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/316"
         ],
+        "path": "ai_hw_engineer/design/amd_am29xxx/members/am29c332",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "[Chip] AMD Am29C332",
         "workstream": "Chips"
       }
@@ -120066,7 +120119,7 @@
             "external_url": "https://antigravity.google",
             "html_url": "https://github.com/apps/antigravity-for-github",
             "created_at": "2026-09-26T00:12:42Z",
-            "updated_at": "2026-10-02T01:31:41Z",
+            "updated_at": "2026-12-10T23:06:26Z",
             "permissions": {
               "actions": "write",
               "actions_variables": "write",
@@ -120101,8 +120154,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/316"
         ],
+        "path": "ai_hw_engineer/design/amd_am29xxx/members/am29c334",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "[Chip] AMD Am29C334",
         "workstream": "Chips"
       }
@@ -128813,7 +128867,7 @@
         "path": "ai_hw_engineer/design/amd_am9517",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "start date": "2026-11-13",
-        "status": "Building",
+        "status": "AI verified",
         "title": "[Chip] AMD Am9517A",
         "workstream": "Chips"
       }
@@ -132263,7 +132317,7 @@
         "path": "ai_hw_engineer/design/intel_80286",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "start date": "2026-11-18",
-        "status": "Building",
+        "status": "AI verified",
         "title": "Fable review Intel 80286 implementation review: protected-mode fault rules"
       }
     },
@@ -133831,8 +133885,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/321"
         ],
+        "path": "ai_hw_engineer/design/intel_8086_8088",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "Human verified",
         "title": "[Intel 8086/8088] Eliminate unnecessary BIU IDLE bubbles; verify safe back-to-back bus cycles"
       }
     },
@@ -134000,8 +134055,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/324"
         ],
+        "path": "ai_hw_engineer/design/intel_8086_8088",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "Human verified",
         "title": "[Intel 8086/8088] EU request handshake: allow direct T4->T1 for back-to-back EU bus cycles"
       }
     },
@@ -134119,6 +134175,7 @@
       "parent": null,
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhNVJ_c",
+        "path": "ai_hw_engineer/design/xilinx_xc2000",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Xilinx XC2000 FPGA family — XC2064 and XC2018",
@@ -136267,7 +136324,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
@@ -136384,7 +136441,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
@@ -136501,7 +136558,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
@@ -136618,7 +136675,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
@@ -136676,8 +136733,9 @@
         "linked pull requests": [
           "https://github.com/hevangel/ai_hw_engineer/pull/367"
         ],
+        "path": "ai_hw_engineer/design/xilinx_xc2000",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
-        "status": "Planned",
+        "status": "Human verified",
         "title": "[Chip] Xilinx XC2064 — family member",
         "workstream": "Chips"
       }
@@ -137961,6 +138019,7 @@
       "parent": null,
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOvx_o",
+        "path": "ai_hw_engineer/design/intel_i486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel i486 family",
@@ -138080,6 +138139,7 @@
       "parent": null,
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOvyDM",
+        "path": "ai_hw_engineer/design/amd_am486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] AMD Am486 family",
@@ -140151,6 +140211,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOyScQ",
+        "path": "ai_hw_engineer/design/intel_i486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel i486DX — family member",
@@ -140255,6 +140316,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOySdg",
+        "path": "ai_hw_engineer/design/intel_i486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel i486SX — family member",
@@ -140359,6 +140421,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOySeM",
+        "path": "ai_hw_engineer/design/intel_i486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel i486DX2 — family member",
@@ -140463,6 +140526,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOySfU",
+        "path": "ai_hw_engineer/design/intel_i486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel i486DX4 — family member",
@@ -140567,6 +140631,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOySgQ",
+        "path": "ai_hw_engineer/design/intel_i486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel i486SL — family member",
@@ -140671,6 +140736,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOyShk",
+        "path": "ai_hw_engineer/design/amd_am486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] AMD Am486DX — family member",
@@ -140775,6 +140841,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOySxE",
+        "path": "ai_hw_engineer/design/amd_am486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] AMD Am486DX2 — family member",
@@ -140879,6 +140946,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOySyY",
+        "path": "ai_hw_engineer/design/amd_am486",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] AMD Am486DX4 — family member",
@@ -143895,6 +143963,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOyUSw",
+        "path": "ai_hw_engineer/design/intel_80386",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel 80386SL — family member",
@@ -143999,6 +144068,7 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhOyU1M",
+        "path": "ai_hw_engineer/design/intel_80386",
         "repository": "https://github.com/hevangel/ai_hw_engineer",
         "status": "Planned",
         "title": "[Chip] Intel 80386EX — family member",
@@ -144041,7 +144111,7 @@
           "site_admin": false
         },
         "labels": [],
-        "state": "open",
+        "state": "closed",
         "locked": false,
         "assignees": [],
         "milestone": null,
@@ -144086,27 +144156,12 @@
         },
         "timeline_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/445/timeline",
         "performed_via_github_app": null,
-        "state_reason": null,
+        "state_reason": "not_planned",
         "pinned_comment": null
       },
       "comments": [],
       "blockedBy": [],
-      "blocking": [
-        {
-          "repository": "hevangel/ai_hw_engineer",
-          "number": 446,
-          "title": "[System] Datapoint 2200 — discrete TTL processor, SV simulation and terminal frontend",
-          "state": "open",
-          "url": "https://github.com/hevangel/ai_hw_engineer/issues/446"
-        },
-        {
-          "repository": "hevangel/ai_engineer",
-          "number": 499,
-          "title": "[Program] Early Intel computer reconstruction — fill the historical gaps from Datapoint 2200 to Intel 8080",
-          "state": "open",
-          "url": "https://github.com/hevangel/ai_engineer/issues/499"
-        }
-      ],
+      "blocking": [],
       "subIssues": [],
       "parent": null,
       "projectItem": {
@@ -144183,7 +144238,7 @@
           "blocking": 1,
           "total_blocking": 1
         },
-        "body": "## Scope\n\nPriority P0 (1970, discrete TTL processor). Build the whole-machine Datapoint 2200 reconstruction in `ai_hw_engineer/system/datapoint_2200/` (planned; does not yet exist) on the reconstructed Datapoint 2200 processor — not on the Intel 8008.\n\nImplement the documented original configuration: Datapoint processor, main memory, character display memory, CRT text display controller and character generator, keyboard controller, cassette storage interface, boot/program-loading mechanism, and other peripherals required by original software. Confirm the commonly documented 80-column × 12-row display against the selected hardware revision. Generate display output from the reconstructed RTL video subsystem, not entirely in JavaScript.\n\nResearch (record provenance/license/completeness/reliability; SHA-256 for archived files; no redistribution of copyrighted material without rights): technical/maintenance manuals, schematics, instruction set, memory organization, video/keyboard/cassette circuitry, original software listings and binary images, existing emulators, hardware demonstrations/bus traces, Version I vs II differences. Starting points: Bitsavers, Internet Archive, Computer History Museum, Datapoint archives, Ken Shirriff's articles.\n\nSoftware recovery: locate original bootstraps, system software, diagnostics, terminal applications, cassette images and example programs. If no complete original image is available, recover from documented listings where possible and write historically compatible diagnostics, clearly distinguishing recovered original software from newly written replacements and documenting gaps. Classify every hardware feature VERIFIED / CORROBORATED / INFERRED / APPROXIMATED / UNKNOWN.\n\nRepository structure: follow existing system conventions/templates (README, assets, src, tb, formal, spec/spec.md + reference, plans, scripts run_all/run_sim/run_formal/run_synth/run_system, host simulator/server/web, report/final_report.md), adapted to the existing templates rather than imposing new conventions.\n\n## Acceptance\n\n- [ ] Sourced specification (assumption ledger, hardware revision, memory map, I/O decoding) with primary-source verification of dates and specifications\n- [ ] Whole-system SV integration: CPU, memory, display generated in RTL, keyboard, cassette read/write, boot and program execution\n- [ ] Verification: every documented instruction encoding, arithmetic/flags, branches/subroutines, memory addressing, processor timing, keyboard, display, cassette; unit/system/directed/randomized tests, formal safety+cover, lint, synthesis, mutation/differential testing where applicable; original software execution compared against an independent emulator or hardware where available\n- [ ] Datapoint 2200 vs Intel 8008 comparison report (encoding, registers, datapath, addressing, control flow, I/O, memory, timing) — do not assume identical instruction sets\n- [ ] Browser interface driving the RTL through the existing simulation infrastructure (following Micral N / SCELBI-8B architecture): historical terminal appearance, keyboard, CRT text, cassette insert/remove, power/reset, program loading, single-step, register/memory inspection, speed control; JS handles presentation/input only, never CPU/peripheral logic. Provide historical and engineering/debug modes; identify modern conveniences. Frontend delivered functional-first, UI/UX polish as a separate blocked-by stage per spec/project_manager.md\n- [ ] report/final_report.md with exact commands/results, fidelity levels achieved, known limitations; progress matrix (research/spec/CPU/memory/peripherals/unit/system/formal/synthesis/original software/browser/timing/documentation) reported by verified milestones, not lines of code\n\nDefinition of done: sourced docs; processor/peripherals in RTL; reproducible build; tests/lint/synthesis/formal pass; historical software runs where available; browser operates the RTL simulation; limitations explicit; existing regressions pass. Missing evidence/software marks the affected milestone incomplete — a newly written Hello World does not make a system historically accurate.\n\n## History and existing evidence\n\nNo implementation exists locally or on upstream `main` as of the 2026-12-12 audit, and no prior tracking issue was found in hevangel/ai_engineer or hevangel/ai_hw_engineer. Inspect and reuse: `design/intel_mcs8/intel_8008`, `system/micral_n`, `system/scelbi_8b`, `system/altair_8800`, `system/space_invaders`, `design/intel_8086_8088`; read the root AGENTS.md, system templates and verification methodology first. Do not duplicate existing RTL/infrastructure unnecessarily.\n\n## Related tracks\n\n- Processor: https://github.com/hevangel/ai_hw_engineer/issues/445\n- Intel MCS-8 family (architectural descendant): https://github.com/hevangel/ai_engineer/issues/18\n\n## Native completion prerequisites\n\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/445\n\nCompletion gates are not a ban on research.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. Planned backlog: no Agent, Sprint or Start date until work actually begins. When starting, set Path to `ai_hw_engineer/system/datapoint_2200`, record the first Start date, move Status to Researching/Building and register the working Agent. Do not fabricate specifications, results or software images.\n",
+        "body": "## Scope\n\nPriority P0 (1970, discrete TTL processor). Build the whole-machine Datapoint 2200 reconstruction in `ai_hw_engineer/system/datapoint_2200/` (planned; does not yet exist) on the reconstructed Datapoint 2200 processor — not on the Intel 8008.\n\nImplement the documented original configuration: Datapoint processor, main memory, character display memory, CRT text display controller and character generator, keyboard controller, cassette storage interface, boot/program-loading mechanism, and other peripherals required by original software. Confirm the commonly documented 80-column × 12-row display against the selected hardware revision. Generate display output from the reconstructed RTL video subsystem, not entirely in JavaScript.\n\nResearch (record provenance/license/completeness/reliability; SHA-256 for archived files; no redistribution of copyrighted material without rights): technical/maintenance manuals, schematics, instruction set, memory organization, video/keyboard/cassette circuitry, original software listings and binary images, existing emulators, hardware demonstrations/bus traces, Version I vs II differences. Starting points: Bitsavers, Internet Archive, Computer History Museum, Datapoint archives, Ken Shirriff's articles.\n\nSoftware recovery: locate original bootstraps, system software, diagnostics, terminal applications, cassette images and example programs. If no complete original image is available, recover from documented listings where possible and write historically compatible diagnostics, clearly distinguishing recovered original software from newly written replacements and documenting gaps. Classify every hardware feature VERIFIED / CORROBORATED / INFERRED / APPROXIMATED / UNKNOWN.\n\nRepository structure: follow existing system conventions/templates (README, assets, src, tb, formal, spec/spec.md + reference, plans, scripts run_all/run_sim/run_formal/run_synth/run_system, host simulator/server/web, report/final_report.md), adapted to the existing templates rather than imposing new conventions.\n\n### Discrete-TTL processor reconstruction (consolidated from #445)\n\nReconstruct the discrete-TTL CPU (Version I initial target) from original TTL functional blocks rather than substituting design/intel_mcs8/intel_8008 or translating the ISA into a modern single-cycle CPU. Investigate register architecture, arithmetic/logic operations, instruction decoder and sequencing, program counter/control flow, call/return mechanism, memory/I/O interfaces, serial vs parallel datapath organization, and clock/timing behavior.\n\nSeparate and document four fidelity levels: (1) instruction-set compatibility, (2) architectural compatibility, (3) cycle/signal timing compatibility, (4) original TTL logic topology compatibility — stating which levels are achieved and which remain incomplete.\n\n## Acceptance\n\n- [ ] Sourced specification (assumption ledger, hardware revision, memory map, I/O decoding) with primary-source verification of dates and specifications\n- [ ] Whole-system SV integration: CPU, memory, display generated in RTL, keyboard, cassette read/write, boot and program execution\n- [ ] Verification: every documented instruction encoding, arithmetic/flags, branches/subroutines, memory addressing, processor timing, keyboard, display, cassette; unit/system/directed/randomized tests, formal safety+cover, lint, synthesis, mutation/differential testing where applicable; original software execution compared against an independent emulator or hardware where available\n- [ ] Datapoint 2200 vs Intel 8008 comparison report (encoding, registers, datapath, addressing, control flow, I/O, memory, timing) — do not assume identical instruction sets\n- [ ] Browser interface driving the RTL through the existing simulation infrastructure (following Micral N / SCELBI-8B architecture): historical terminal appearance, keyboard, CRT text, cassette insert/remove, power/reset, program loading, single-step, register/memory inspection, speed control; JS handles presentation/input only, never CPU/peripheral logic. Provide historical and engineering/debug modes; identify modern conveniences. Frontend delivered functional-first, UI/UX polish as a separate blocked-by stage per spec/project_manager.md\n- [ ] report/final_report.md with exact commands/results, fidelity levels achieved, known limitations; progress matrix (research/spec/CPU/memory/peripherals/unit/system/formal/synthesis/original software/browser/timing/documentation) reported by verified milestones, not lines of code\n\nDefinition of done: sourced docs; processor/peripherals in RTL; reproducible build; tests/lint/synthesis/formal pass; historical software runs where available; browser operates the RTL simulation; limitations explicit; existing regressions pass. Missing evidence/software marks the affected milestone incomplete — a newly written Hello World does not make a system historically accurate.\n\n## History and existing evidence\n\nNo implementation exists locally or on upstream `main` as of the 2026-12-12 audit, and no prior tracking issue was found in hevangel/ai_engineer or hevangel/ai_hw_engineer. Inspect and reuse: `design/intel_mcs8/intel_8008`, `system/micral_n`, `system/scelbi_8b`, `system/altair_8800`, `system/space_invaders`, `design/intel_8086_8088`; read the root AGENTS.md, system templates and verification methodology first. Do not duplicate existing RTL/infrastructure unnecessarily.\n\n## Related tracks\n\n- Intel MCS-8 family (architectural descendant): https://github.com/hevangel/ai_engineer/issues/18\n- Intel 8008 cycle-accuracy gaps: https://github.com/hevangel/ai_hw_engineer/issues/318\n\n## Native completion prerequisites\n\nNone. The discrete-TTL CPU is reconstructed as part of this system.\n\nCompletion gates are not a ban on research.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. Planned backlog: no Agent, Sprint or Start date until work actually begins. When starting, set Path to `ai_hw_engineer/system/datapoint_2200`, record the first Start date, move Status to Researching/Building and register the working Agent. Do not fabricate specifications, results or software images.\n",
         "closed_by": null,
         "reactions": {
           "url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/446/reactions",
@@ -144203,15 +144258,7 @@
         "pinned_comment": null
       },
       "comments": [],
-      "blockedBy": [
-        {
-          "repository": "hevangel/ai_hw_engineer",
-          "number": 445,
-          "title": "[Chip] Datapoint 2200 processor — discrete TTL reconstruction in SystemVerilog",
-          "state": "open",
-          "url": "https://github.com/hevangel/ai_hw_engineer/issues/445"
-        }
-      ],
+      "blockedBy": [],
       "blocking": [
         {
           "repository": "hevangel/ai_engineer",
@@ -144919,7 +144966,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
@@ -144974,8 +145021,9 @@
       },
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhFBhkA",
+        "path": "ai_sw_engineer/system/busicom_141pf",
         "repository": "https://github.com/hevangel/ai_sw_engineer",
-        "status": "Planned",
+        "status": "AI verified",
         "title": "Fable code review"
       }
     },
@@ -154014,7 +154062,7 @@
       "parent": null,
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDbqy4",
-        "path": "ai_sw_engineer/system/ibm_pc_xt_5160/rust",
+        "path": "ai_sw_engineer/system/ibm_pc_xt_5160",
         "repository": "https://github.com/hevangel/ai_sw_engineer",
         "status": "AI verified",
         "title": "[Toolchain] IBM PC XT 5160 — Rust compiler configuration, runtime and linker profile",
@@ -154406,6 +154454,7 @@
       "parent": null,
       "projectItem": {
         "id": "PVTI_lAHOALQ9dM4BoWAFzhDbq7A",
+        "path": "ai_sw_engineer/system/ibm_ps2_model30",
         "repository": "https://github.com/hevangel/ai_sw_engineer",
         "status": "AI verified",
         "title": "[Toolchain] IBM PS/2 Model 30 — Rust compiler configuration, runtime and linker profile",
