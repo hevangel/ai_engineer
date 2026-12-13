@@ -257,7 +257,9 @@
     "viewHardware": "Hardware",
     "viewSoftware": "Software",
     "viewHistory": "Discrete era",
-    "viewHistoryTitle": "Show the discrete-logic machines that came before 74-series logic"
+    "viewHistoryTitle": "Show the discrete-logic machines that came before 74-series logic",
+    "viewEmbedded": "Embedded",
+    "viewEmbeddedTitle": "Show microcontrollers, XC2064 and other non-PC/server embedded chips"
   },
   "language": "en",
   "themeColor": "#f6f5f0",
@@ -329,9 +331,62 @@
     ]
   },
   "history": {
-    "description": "Eras hidden until the discrete-era toggle is on; the timeline starts at the first 74-series logic card.",
+    "description": "Eras and discrete-logic chips hidden until the discrete-era toggle is on.",
     "eras": [
       "18"
+    ],
+    "ids": [
+      "ttl_74_series",
+      "amd_am9300",
+      "amd_am2501",
+      "amd_am3101",
+      "amd_am9102",
+      "amd_am29xx",
+      "amd_am27xx",
+      "amd_am28xx"
     ]
-  }
+  },
+  "hidden": {
+    "description": "Catalog entry IDs hidden from the timeline display (FPGA reconstruction candidates and excluded programmable logic).",
+    "ids": [
+      "chip_xilinx_xc3000_fpga_family",
+      "chip_actel_a10xx_antifuse_fpga_family",
+      "chip_xilinx_xc4000_fpga_family",
+      "chip_quicklogic_pasic_1_antifuse_fpga",
+      "chip_altera_flex_8000_fpga_family",
+      "chip_atmel_at6000_dynamically_reconfigurable_fpga",
+      "chip_at_and_t_orca_fpga_family",
+      "chip_xilinx_xc5200_fpga_family",
+      "chip_xilinx_xc6200_fpga_family",
+      "chip_altera_flex_10k_fpga_family",
+      "chip_intersil_im5200_field_programmable_logic_array",
+      "chip_plessey_era60100_reconfigurable_logic",
+      "chip_algotronix_cal1024_dynamically_reconfigurable_logic",
+      "chip_concurrent_logic_cfa6006_fine_grained_logic_array",
+      "chip_mmi_pal16l8_programmable_array_logic"
+    ]
+  },
+  "embedded": {
+    "description": "Microcontrollers and non-PC/server chips hidden until the Embedded toggle is on.",
+    "ids": [
+      "chip_intel_8051",
+      "chip_xilinx_xc2000_fpga_family",
+      "chip_intel_8048",
+      "chip_motorola_68hc11",
+      "chip_zilog_z8",
+      "chip_rca_1802",
+      "chip_fairchild_f8",
+      "amd_80186",
+      "chip_altera_ep300_uv_erasable_programmable_logic_device",
+      "chip_altera_ep600_uv_erasable_programmable_logic_device",
+      "chip_lattice_gal16v8_electrically_reprogrammable_logic"
+    ]
+  },
+  "lineageLinks": [
+    {
+      "source": "chip_nexgen_nx587_floating_point_coprocessor",
+      "target": "chip_amd_k6_processor_family",
+      "company": "amd"
+    }
+  ]
 }

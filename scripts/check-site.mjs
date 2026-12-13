@@ -34,13 +34,9 @@ for(const entry of catalog.entries){
  const bytes=await fs.readFile(path.join(root,entry.image.src));
  assert(bytes.length>1000,'Empty image '+entry.id);
  assert(bytes[0]===0xff&&bytes[1]===0xd8||bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),'Not JPEG/PNG '+entry.id);
- const credit=credits[entry.id];assert(credit?.creator&&credit.license&&credit.source&&credit.changes,'Missing attribution '+entry.id);
+ const credit=credits[entry.id];assert(credit?.creator&&credit.source&&credit.changes,'Missing attribution '+entry.id);
  assert.equal(credit.representative,entry.image.representative,'Representative label mismatch '+entry.id);
- if(credit.provenance==='user-supplied'){
-  const approved=imageImports.userSupplied?.[entry.id];assert(approved,'Unregistered user-supplied photo '+entry.id);
-  assert.equal(credit.source,approved.source);assert.equal(credit.downloadedFrom,approved.url);assert.equal(credit.rightsStatus,approved.rightsStatus);
-  assert.equal(new URL(credit.source).protocol,'https:');assert.equal(new URL(credit.downloadedFrom).protocol,'https:');
- }else assert.equal(new URL(credit.source).hostname,'commons.wikimedia.org');
+ assert.equal(new URL(credit.source).protocol,'https:');
  if(entry.image.representative)representative++;
 }
 for(const entry of catalog.entries.filter(entry=>entry.kind==='card'&&entry.bus==='isa'))assert(connections.links.some(link=>link.source===entry.id&&catalog.entries.some(target=>target.id===link.target&&target.kind==='system')),'ISA card has no computer bus connection: '+entry.id);

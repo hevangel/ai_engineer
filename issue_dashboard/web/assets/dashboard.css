@@ -61,12 +61,12 @@ kbd { padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; color
 .filter-row select { width: 100%; height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 7px; background: #141b23; color: #c7d0d8; font-size: 11px; }
 .results-heading { display: flex; justify-content: space-between; align-items: center; margin: 20px 2px 9px; color: var(--muted); font-size: 11px; }
 .results-heading strong { color: #cbd4dc; font-weight: 600; }
-.issue-list { display: grid; gap: 7px; }
-.issue-card { width: 100%; padding: 12px 13px; border: 1px solid var(--line-soft); border-radius: 9px; background: #131a22; text-align: left; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
+.issue-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+.issue-card { width: 100%; min-width: 0; padding: 12px 13px; border: 1px solid var(--line-soft); border-radius: 9px; background: #131a22; text-align: left; overflow-wrap: anywhere; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
 .issue-card:hover { border-color: #47665e; background: #17211f; transform: translateY(-1px); }
 .issue-card.selected { border-color: #5aa98e; background: #16231f; box-shadow: inset 2px 0 var(--mint); }
 .card-topline { display: flex; justify-content: space-between; gap: 12px; color: var(--dim); font: 10px 'DM Mono', monospace; }
-.card-key { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-key { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card-state { flex: none; }
 .card-state.open { color: var(--mint); }
 .card-state.closed { color: #a0aab5; }

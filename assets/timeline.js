@@ -6,11 +6,14 @@ import {minimumBoardWidth,preferredColumns} from './timeline-layout.js';
 import {groupCompatibleConnections} from './compatible-layout.js';
 import {createSoftwareView} from './software-view.js';
 import {groupExpansionBuses,allocateBusLanes,groupBusRowRuns,busTapPoints} from './bus-layout.js';
-const $=id=>document.getElementById(id);let catalog,snapshot,vocabulary,credits,relationships,compatible,ui,softwareData,softwareView;let kind='all';let showHistory=false;let visible=[];let drawFrame=0;
+const $=id=>document.getElementById(id);let catalog,snapshot,vocabulary,credits,relationships,compatible,ui,softwareData,softwareView;let kind='all';let showHistory=false;let showEmbedded=false;let visible=[];let drawFrame=0;
 // Interface wording lives in data/ui.json; {name} placeholders take their values from vars.
 const text=(path,vars={})=>formatText(ui,path,vars);
 // Eras listed in data/ui.json stay hidden until the discrete-era toggle is on, so the timeline opens at 74-series logic.
-const inPool=entry=>showHistory||!ui.history.eras.includes(entry.era);
+const isHidden=entry=>Boolean(ui.hidden?.ids?.includes(entry.id));
+const isEmbedded=entry=>Boolean(ui.embedded?.ids?.includes(entry.id));
+const isHistory=entry=>ui.history.eras.includes(entry.era)||Boolean(ui.history.ids?.includes(entry.id));
+const inPool=entry=>!isHidden(entry)&&(showEmbedded||!isEmbedded(entry))&&(showHistory||!isHistory(entry));
 const element=(tag,className,text)=>{const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;};
 const link=(text,url)=>{const a=element('a','',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
 async function read(url){const r=await fetch(url);if(!r.ok)throw Error(url+' returned HTTP '+r.status);return r.json();}
@@ -105,7 +108,7 @@ function render(){
 function scheduleDraw(){cancelAnimationFrame(drawFrame);drawFrame=requestAnimationFrame(drawConnections);}
 // The trace button toggles: choosing the traced computer again returns to the overview, keeping that card in view.
 function focusComputer(id,anchor=id){
- if(id!=='all'&&!inPool(catalog.entries.find(entry=>entry.id===id)))setHistory(true,{draw:false});
+ if(id!=='all'){const target=catalog.entries.find(entry=>entry.id===id);if(target&&!isHidden(target)){if(isEmbedded(target)&&!showEmbedded)setEmbedded(true,{draw:false});if(!inPool(target))setHistory(true,{draw:false});}}
  $('computer').value=id;
  // Start a focused trace with computer links only; returning restores the maker overview.
  $('show-makers').checked=id==='all';$('show-systems').checked=id!=='all';
@@ -200,6 +203,9 @@ function drawConnectionPass(layout,columns){
   for(const [company,brand]of Object.entries(catalog.companies)){
    const members=[...nodes.values()].filter(node=>node.dataset.kind==='chip'&&node.dataset.company===company);
    for(let i=1;i<members.length;i++)edges.push({source:members[i-1].dataset.id,target:members[i].dataset.id,type:'maker',side:'right',color:brand.color});
+  }
+  for(const item of ui.lineageLinks||[]){
+   if(nodes.has(item.source)&&nodes.has(item.target))edges.push({source:item.source,target:item.target,type:'maker',side:'right',color:catalog.companies[item.company]?.color||catalog.companies[entryById.get(item.target).company].color});
   }
  }
  const computerLinks=$('show-systems').checked?relationships.links:[];
@@ -409,6 +415,10 @@ function setHistory(on,{draw=true}={}){
  showHistory=on;$('view-history').setAttribute('aria-pressed',String(on));buildYearRail();
  if(draw){render();scrollTo({top:document.querySelector('.archive-layout').offsetTop,behavior:'instant'});}
 }
+function setEmbedded(on,{draw=true}={}){
+ showEmbedded=on;$('view-embedded').setAttribute('aria-pressed',String(on));buildYearRail();
+ if(draw){render();updateYear();}
+}
 function updateYear(){let selected=null;for(const group of document.querySelectorAll('.year-block[data-year]')){if(group.getBoundingClientRect().top<220)selected=group.dataset.year;else if(selected===null)selected=group.dataset.year;else break;}if(selected&&selected!=='undated'){$('current-year').textContent=selected;$('year-scrubber').value=selected;}else if(selected==='undated')$('current-year').textContent=text('card.unknownSymbol');}
 function goYear(year){const groups=[...document.querySelectorAll('.year-block')].filter(g=>g.dataset.year!=='undated');let group=groups.find(g=>Number(g.dataset.year)>=year)||groups.at(-1);group?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}
 // The filter tabs, wire legend and legend footnote are data, so they are built from data/ui.json.
@@ -429,10 +439,11 @@ function setView(view,{remember=true}={}){
 }
 function setupViews(){
  $('view-history').addEventListener('click',()=>setHistory(!showHistory));
+ $('view-embedded').addEventListener('click',()=>setEmbedded(!showEmbedded));
  $('view-hardware').addEventListener('click',()=>setView('hardware'));$('view-software').addEventListener('click',()=>setView('software'));
  $('view-hardware').classList.add('selected');
  if(location.hash==='#software')setView('software',{remember:false});
  addEventListener('hashchange',()=>{if(location.hash==='#software'&&!document.body.classList.contains('view-software'))setView('software',{remember:false});});
 }
-function setup(){hydrate();for(const entry of catalog.entries.filter(e=>e.kind==='system')){const option=element('option','',entry.title);option.value=entry.id;$('computer').append(option);}$('computer').addEventListener('change',event=>focusComputer(event.target.value));for(const id of ['show-makers','show-systems'])$(id).addEventListener('change',scheduleDraw);for(const [id,company]of Object.entries(catalog.companies)){if(!catalog.entries.some(e=>e.company===id))continue;const option=element('option','',company.name);option.value=id;$('company').append(option);const button=element('button','maker-button');button.dataset.company=id;button.style.setProperty('--company',company.color);button.append(element('i'),document.createTextNode(company.name));button.addEventListener('click',()=>{$('company').value=$('company').value===id?'all':id;render();});$('maker-key').append(button);}buildYearRail();$('year-scrubber').addEventListener('input',e=>goYear(Number(e.target.value)));for(const button of document.querySelectorAll('[data-kind]')){if(button.tagName!=='BUTTON')continue;button.addEventListener('click',()=>{kind=button.dataset.kind;document.querySelectorAll('.view-tabs button').forEach(b=>{b.classList.toggle('selected',b===button);b.setAttribute('aria-pressed',String(b===button));});render();});}for(const id of ['company','stage'])$(id).addEventListener('change',render);$('search').addEventListener('input',render);$('reset').addEventListener('click',()=>{$('company').value='all';$('stage').value='all';$('search').value='';$('computer').value='all';$('show-makers').checked=true;$('show-systems').checked=false;kind='all';document.querySelector('[data-kind="all"]').click();});$('entry-count').textContent=catalog.entries.length;$('company-count').textContent=new Set(catalog.entries.map(e=>e.company)).size;const stamp=new Date(snapshot.syncedAt);$('sync-label').textContent=text('load.snapshot',{when:Number.isNaN(stamp.valueOf())?text('load.notSynced'):stamp.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})});const toggle=open=>{$('legend').hidden=!open;$('legend-toggle').setAttribute('aria-expanded',String(open));};$('legend-toggle').addEventListener('click',()=>toggle($('legend').hidden));$('legend-close').addEventListener('click',()=>{toggle(false);$('legend-toggle').focus();});$('bus-close').addEventListener('click',()=>$('bus-dialog').close());$('bus-dialog').addEventListener('click',event=>{if(event.target===$('bus-dialog'))$('bus-dialog').close();});$('info-close').addEventListener('click',()=>$('info-dialog').close());$('info-dialog').addEventListener('click',e=>{if(e.target===$('info-dialog'))$('info-dialog').close();});addEventListener('scroll',updateYear,{passive:true});addEventListener('resize',scheduleDraw);document.addEventListener('keydown',navigateCard);new ResizeObserver(scheduleDraw).observe($('eras'));}
+function setup(){hydrate();const activeEntries=catalog.entries.filter(e=>!isHidden(e));for(const entry of activeEntries.filter(e=>e.kind==='system')){const option=element('option','',entry.title);option.value=entry.id;$('computer').append(option);}$('computer').addEventListener('change',event=>focusComputer(event.target.value));for(const id of ['show-makers','show-systems'])$(id).addEventListener('change',scheduleDraw);for(const [id,company]of Object.entries(catalog.companies)){if(!activeEntries.some(e=>e.company===id))continue;const option=element('option','',company.name);option.value=id;$('company').append(option);const button=element('button','maker-button');button.dataset.company=id;button.style.setProperty('--company',company.color);button.append(element('i'),document.createTextNode(company.name));button.addEventListener('click',()=>{$('company').value=$('company').value===id?'all':id;render();});$('maker-key').append(button);}buildYearRail();$('year-scrubber').addEventListener('input',e=>goYear(Number(e.target.value)));for(const button of document.querySelectorAll('[data-kind]')){if(button.tagName!=='BUTTON')continue;button.addEventListener('click',()=>{kind=button.dataset.kind;document.querySelectorAll('.view-tabs button').forEach(b=>{b.classList.toggle('selected',b===button);b.setAttribute('aria-pressed',String(b===button));});render();});}for(const id of ['company','stage'])$(id).addEventListener('change',render);$('search').addEventListener('input',render);$('reset').addEventListener('click',()=>{$('company').value='all';$('stage').value='all';$('search').value='';$('computer').value='all';$('show-makers').checked=true;$('show-systems').checked=false;kind='all';document.querySelector('[data-kind="all"]').click();});$('entry-count').textContent=activeEntries.length;$('company-count').textContent=new Set(activeEntries.map(e=>e.company)).size;const stamp=new Date(snapshot.syncedAt);$('sync-label').textContent=text('load.snapshot',{when:Number.isNaN(stamp.valueOf())?text('load.notSynced'):stamp.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})});const toggle=open=>{$('legend').hidden=!open;$('legend-toggle').setAttribute('aria-expanded',String(open));};$('legend-toggle').addEventListener('click',()=>toggle($('legend').hidden));$('legend-close').addEventListener('click',()=>{toggle(false);$('legend-toggle').focus();});$('bus-close').addEventListener('click',()=>$('bus-dialog').close());$('bus-dialog').addEventListener('click',event=>{if(event.target===$('bus-dialog'))$('bus-dialog').close();});$('info-close').addEventListener('click',()=>$('info-dialog').close());$('info-dialog').addEventListener('click',e=>{if(e.target===$('info-dialog'))$('info-dialog').close();});addEventListener('scroll',updateYear,{passive:true});addEventListener('resize',scheduleDraw);document.addEventListener('keydown',navigateCard);new ResizeObserver(scheduleDraw).observe($('eras'));}
 try{[catalog,snapshot,vocabulary,credits,relationships,compatible,ui,softwareData]=await Promise.all([read('data/catalog.json'),read('data/status.json'),read('data/stages.json'),read('data/photo-credits.json'),read('data/connections.json'),read('data/compatible-chips.json'),read('data/ui.json'),read('data/software.json')]);legend();setup();render();setupViews();}catch(error){$('error').hidden=false;$('error').textContent=$('error').dataset.loadErrorPrefix+error.message;$('eras').replaceChildren();$('sync-label').textContent=$('sync-label').dataset.unavailable;console.error(error);}
