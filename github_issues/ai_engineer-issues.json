@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T14:15:21.280Z",
+  "generatedAt": "2026-12-13T00:35:56.980Z",
   "sync": {
-    "hevangel/ai_engineer": "2026-12-07T14:15:21.280Z",
-    "hevangel/ai_hw_engineer": "2026-12-07T14:15:21.280Z",
-    "hevangel/ai_sw_engineer": "2026-12-07T14:15:21.280Z",
-    "hevangel/e1647-rs": "2026-12-07T14:15:21.280Z"
+    "hevangel/ai_engineer": "2026-12-13T00:35:56.980Z",
+    "hevangel/ai_hw_engineer": "2026-12-13T00:35:56.980Z",
+    "hevangel/ai_sw_engineer": "2026-12-13T00:35:56.980Z",
+    "hevangel/e1647-rs": "2026-12-13T00:35:56.980Z"
   },
   "source": {
     "issues": "gh api repos/{owner}/{repo}/issues (+ events, comments, dependencies, sub_issues, parent)",
@@ -18,33 +18,33 @@
     "hevangel/e1647-rs"
   ],
   "counts": {
-    "issues": 927,
-    "pullRequestsExcluded": 435,
-    "projectItems": 793,
-    "projectIssuesMatched": 793
+    "issues": 934,
+    "pullRequestsExcluded": 452,
+    "projectItems": 800,
+    "projectIssuesMatched": 800
   },
   "stats": {
     "hevangel/ai_engineer": {
       "mode": "incremental",
       "listedSince": null,
-      "refreshed": 0,
-      "carried": 424,
+      "refreshed": 3,
+      "carried": 422,
       "removed": 0,
-      "pullRequestsExcluded": 46
+      "pullRequestsExcluded": 51
     },
     "hevangel/ai_hw_engineer": {
       "mode": "incremental",
       "listedSince": null,
-      "refreshed": 0,
-      "carried": 252,
+      "refreshed": 10,
+      "carried": 248,
       "removed": 0,
-      "pullRequestsExcluded": 185
+      "pullRequestsExcluded": 191
     },
     "hevangel/ai_sw_engineer": {
       "mode": "incremental",
       "listedSince": null,
-      "refreshed": 0,
-      "carried": 250,
+      "refreshed": 1,
+      "carried": 249,
       "removed": 0,
       "pullRequestsExcluded": 54
     },
@@ -54,13 +54,13 @@
       "refreshed": 0,
       "carried": 1,
       "removed": 0,
-      "pullRequestsExcluded": 150
+      "pullRequestsExcluded": 156
     }
   },
   "project": {
     "owner": "hevangel",
     "number": 1,
-    "fetchedAt": "2026-12-07T14:15:39.308Z",
+    "fetchedAt": "2026-12-13T00:36:11.732Z",
     "fields": [
       {
         "id": "PVTF_lAHOALQ9dM4BoWAFzhm2jRI",
@@ -264,7 +264,7 @@
         "type": "ProjectV2Field"
       }
     ],
-    "totalCount": 793,
+    "totalCount": 800,
     "items": [
       {
         "content": {
@@ -12984,6 +12984,117 @@
         "status": "Planned",
         "title": "[Chip] Intel 80386EX — family member",
         "workstream": "Chips"
+      },
+      {
+        "content": {
+          "body": "## Scope\n\nPriority P0. Reconstruct the original Datapoint 2200 processor (Version I as the initial target, subject to documentation availability) in synthesizable SystemVerilog under `ai_hw_engineer/design/datapoint_2200/` (planned; does not yet exist).\n\nThe original Datapoint 2200 processor was constructed from discrete TTL logic and its instruction architecture was the predecessor of the Intel 8008 and an important ancestor of the Intel x86. Do not substitute the existing Intel 8008 CPU (`design/intel_mcs8/intel_8008`) and claim an authentic Datapoint 2200 reconstruction.\n\nInvestigate from the original schematics: register architecture, arithmetic/logic operations, instruction decoder and sequencing, program counter/control flow, call/return mechanism, memory and I/O interfaces, serial vs parallel datapath organization, and clock/timing behavior. Preserve original architectural timing wherever evidence permits; if sufficient documentation is available, reconstruct the processor from its original TTL functional blocks rather than translating the documented instruction set into a modern single-cycle CPU.\n\nSeparate and document four fidelity levels: (1) instruction-set compatibility, (2) architectural compatibility, (3) cycle/signal timing compatibility, (4) original TTL logic topology compatibility. State which levels are achieved and which remain incomplete.\n\n## Research\n\nLocate and archive legally accessible sources, recording provenance, license, completeness and reliability for each (title, author/organization, date, URL, relevant pages, hardware revision, redistribution restrictions, SHA-256 for locally archived files). Do not commit copyrighted manuals/ROMs without redistribution rights; where prohibited, provide acquisition scripts/instructions instead.\n\n- Original Datapoint 2200 technical and maintenance manuals; processor logic schematics\n- Instruction set and programming documentation; memory organization\n- Video display, keyboard and cassette circuitry documentation\n- Original software listings/binary images; existing emulators/simulators\n- Surviving hardware demonstrations and bus traces; Version I vs Version II differences\n- Starting points: Bitsavers, Internet Archive, Computer History Museum, Datapoint historical archives, Ken Shirriff's processor reverse-engineering articles\n\n## Acceptance\n\n- [ ] Sourced specification with an assumption ledger; every feature classified VERIFIED / CORROBORATED / INFERRED / APPROXIMATED / UNKNOWN, with unsupported or undocumented behavior listed explicitly\n- [ ] Every documented instruction encoding verified: arithmetic/flags, register transfers, branches/subroutines, memory addressing, processor timing\n- [ ] Comparison against an independent emulator or historical hardware where available; cycle accuracy not claimed from final register/memory values alone\n- [ ] Comparison report vs Intel 8008: encoding, registers, datapath, addressing, control flow, I/O, memory, timing, instructions added/removed/modified (do not assume identical ISAs)\n- [ ] Synthesizable SystemVerilog (explicit reset, documented clock domains), lint/formal/synthesis per repository workflow; newly discovered CPU defects reported as separate issues with regression tests\n- [ ] Fidelity levels above documented honestly; known limitations listed\n\n## History and existing evidence\n\nNo implementation exists locally or on upstream `main` as of the 2026-12-12 audit (`design/datapoint_2200/` and `system/datapoint_2200/` absent; no prior tracking issue found in hevangel/ai_engineer or hevangel/ai_hw_engineer). Existing related work to inspect and reuse where appropriate: `design/intel_mcs8/intel_8008`, `system/micral_n`, `system/scelbi_8b`, `system/altair_8800`, `system/space_invaders`, `design/intel_8086_8088`. Historical dates/specifications (2200, 1970) must be verified against primary sources before implementation.\n\n## Related tracks\n\n- Datapoint 2200 system: created as a separate system issue in this repository, blocked by this processor issue\n- Intel MCS-8 family: https://github.com/hevangel/ai_engineer/issues/18 (architectural descendant; related, not a prerequisite)\n- Intel 8008 cycle-accuracy gaps: https://github.com/hevangel/ai_hw_engineer/issues/318\n\n## Native completion prerequisites\n\nNone. This discrete-TTL predecessor stands alone; it is not blocked by the Intel 8008/MCS-8 family.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. Planned backlog: no Agent, Sprint or Start date until work actually begins. When starting, set Path to `ai_hw_engineer/design/datapoint_2200`, record the first Start date, move Status to Researching/Building and register the working Agent. Do not fabricate historical specifications, test results or software images.\n",
+          "number": 445,
+          "repository": "hevangel/ai_hw_engineer",
+          "title": "[Chip] Datapoint 2200 processor — discrete TTL reconstruction in SystemVerilog",
+          "type": "Issue",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/445"
+        },
+        "id": "PVTI_lAHOALQ9dM4BoWAFzhQ8tjM",
+        "path": "ai_hw_engineer/design/datapoint_2200",
+        "repository": "https://github.com/hevangel/ai_hw_engineer",
+        "status": "Planned",
+        "title": "[Chip] Datapoint 2200 processor — discrete TTL reconstruction in SystemVerilog",
+        "workstream": "Chips"
+      },
+      {
+        "content": {
+          "body": "## Scope\n\nPriority P0 (1970, discrete TTL processor). Build the whole-machine Datapoint 2200 reconstruction in `ai_hw_engineer/system/datapoint_2200/` (planned; does not yet exist) on the reconstructed Datapoint 2200 processor — not on the Intel 8008.\n\nImplement the documented original configuration: Datapoint processor, main memory, character display memory, CRT text display controller and character generator, keyboard controller, cassette storage interface, boot/program-loading mechanism, and other peripherals required by original software. Confirm the commonly documented 80-column × 12-row display against the selected hardware revision. Generate display output from the reconstructed RTL video subsystem, not entirely in JavaScript.\n\nResearch (record provenance/license/completeness/reliability; SHA-256 for archived files; no redistribution of copyrighted material without rights): technical/maintenance manuals, schematics, instruction set, memory organization, video/keyboard/cassette circuitry, original software listings and binary images, existing emulators, hardware demonstrations/bus traces, Version I vs II differences. Starting points: Bitsavers, Internet Archive, Computer History Museum, Datapoint archives, Ken Shirriff's articles.\n\nSoftware recovery: locate original bootstraps, system software, diagnostics, terminal applications, cassette images and example programs. If no complete original image is available, recover from documented listings where possible and write historically compatible diagnostics, clearly distinguishing recovered original software from newly written replacements and documenting gaps. Classify every hardware feature VERIFIED / CORROBORATED / INFERRED / APPROXIMATED / UNKNOWN.\n\nRepository structure: follow existing system conventions/templates (README, assets, src, tb, formal, spec/spec.md + reference, plans, scripts run_all/run_sim/run_formal/run_synth/run_system, host simulator/server/web, report/final_report.md), adapted to the existing templates rather than imposing new conventions.\n\n## Acceptance\n\n- [ ] Sourced specification (assumption ledger, hardware revision, memory map, I/O decoding) with primary-source verification of dates and specifications\n- [ ] Whole-system SV integration: CPU, memory, display generated in RTL, keyboard, cassette read/write, boot and program execution\n- [ ] Verification: every documented instruction encoding, arithmetic/flags, branches/subroutines, memory addressing, processor timing, keyboard, display, cassette; unit/system/directed/randomized tests, formal safety+cover, lint, synthesis, mutation/differential testing where applicable; original software execution compared against an independent emulator or hardware where available\n- [ ] Datapoint 2200 vs Intel 8008 comparison report (encoding, registers, datapath, addressing, control flow, I/O, memory, timing) — do not assume identical instruction sets\n- [ ] Browser interface driving the RTL through the existing simulation infrastructure (following Micral N / SCELBI-8B architecture): historical terminal appearance, keyboard, CRT text, cassette insert/remove, power/reset, program loading, single-step, register/memory inspection, speed control; JS handles presentation/input only, never CPU/peripheral logic. Provide historical and engineering/debug modes; identify modern conveniences. Frontend delivered functional-first, UI/UX polish as a separate blocked-by stage per spec/project_manager.md\n- [ ] report/final_report.md with exact commands/results, fidelity levels achieved, known limitations; progress matrix (research/spec/CPU/memory/peripherals/unit/system/formal/synthesis/original software/browser/timing/documentation) reported by verified milestones, not lines of code\n\nDefinition of done: sourced docs; processor/peripherals in RTL; reproducible build; tests/lint/synthesis/formal pass; historical software runs where available; browser operates the RTL simulation; limitations explicit; existing regressions pass. Missing evidence/software marks the affected milestone incomplete — a newly written Hello World does not make a system historically accurate.\n\n## History and existing evidence\n\nNo implementation exists locally or on upstream `main` as of the 2026-12-12 audit, and no prior tracking issue was found in hevangel/ai_engineer or hevangel/ai_hw_engineer. Inspect and reuse: `design/intel_mcs8/intel_8008`, `system/micral_n`, `system/scelbi_8b`, `system/altair_8800`, `system/space_invaders`, `design/intel_8086_8088`; read the root AGENTS.md, system templates and verification methodology first. Do not duplicate existing RTL/infrastructure unnecessarily.\n\n## Related tracks\n\n- Processor: https://github.com/hevangel/ai_hw_engineer/issues/445\n- Intel MCS-8 family (architectural descendant): https://github.com/hevangel/ai_engineer/issues/18\n\n## Native completion prerequisites\n\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/445\n\nCompletion gates are not a ban on research.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. Planned backlog: no Agent, Sprint or Start date until work actually begins. When starting, set Path to `ai_hw_engineer/system/datapoint_2200`, record the first Start date, move Status to Researching/Building and register the working Agent. Do not fabricate specifications, results or software images.\n",
+          "number": 446,
+          "repository": "hevangel/ai_hw_engineer",
+          "title": "[System] Datapoint 2200 — discrete TTL processor, SV simulation and terminal frontend",
+          "type": "Issue",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/446"
+        },
+        "id": "PVTI_lAHOALQ9dM4BoWAFzhQ8uo4",
+        "path": "ai_hw_engineer/system/datapoint_2200",
+        "repository": "https://github.com/hevangel/ai_hw_engineer",
+        "status": "Planned",
+        "title": "[System] Datapoint 2200 — discrete TTL processor, SV simulation and terminal frontend",
+        "workstream": "Systems"
+      },
+      {
+        "content": {
+          "body": "## Scope\n\nPriority P1 (1973, Intel 8008). Build the MCM/70 whole-machine reconstruction in `ai_hw_engineer/system/mcm_70/` (planned; does not yet exist), reusing the existing Intel 8008 SystemVerilog CPU (`design/intel_mcs8/intel_8008`).\n\nImplement: original ROM/RAM organization, memory decoding and any documented bank-switching, keyboard interface with APL-specific character input, plasma display controller with original character encoding/rendering, cassette storage controllers, boot/reset behavior, original I/O port decoding, and additional documented system control logic. Confirm memory configuration, display dimensions (commonly documented 32-character plasma display) and supported hardware revisions against primary sources before implementation.\n\nResearch (record provenance/license restrictions; respect all firmware licensing; no redistribution without rights): technical manuals, schematics, memory maps, ROM dumps, original APL interpreter images, keyboard and plasma display documentation, cassette documentation, user manuals, existing emulators, historical software examples. Investigate the York University / Zbigniew Stachniak MCM/70 reconstruction and preservation work and whether existing emulator projects contain usable ROM images, peripheral specifications or test cases.\n\nAPL acceptance target: the original MCM/70 APL interpreter running on the reconstructed 8008 CPU — scalar/vector arithmetic, array creation/indexing, reduction, reshape, matrix operations, user-defined functions, workspace management, cassette save/restore — in the original syntax/character encodings, compared where practical with an independent MCM/70 emulator and a modern APL implementation. A modern APL interpreter on the host does not satisfy this criterion. If original firmware cannot be recovered, report that limitation and distinguish peripheral verification from authentic software compatibility.\n\nClassify every hardware feature VERIFIED / CORROBORATED / INFERRED / APPROXIMATED / UNKNOWN. Follow existing system repository conventions/templates; reuse shared modules rather than duplicating RTL.\n\n## Acceptance\n\n- [ ] Sourced specification (assumption ledger, revision, memory map, I/O decoding); dates/specifications verified against primary sources\n- [ ] Whole-system SV integration reusing tested 8008 RTL; newly discovered CPU defects reported as separate issues with regressions — do not silently modify the CPU\n- [ ] Verification: CPU integration, memory mapping, ROM execution, keyboard scanning, APL character input, display ordering/timing, cassette operations, interpreter startup, APL evaluation, long interactive sessions; unit/system/formal/lint/synthesis as applicable\n- [ ] Browser interface reproducing the original enclosure, APL keyboard, plasma display, cassette controls, power/reset, program loading/workspace management; Unicode APL entry converted to the original keyboard encoding; optional developer view (registers, memory, I/O trace, instruction trace, display, cassette). RTL simulation drives the machine; JS must not replace CPU/memory/peripheral logic. Frontend delivered functional-first, UI/UX polish as a separate blocked-by stage per spec/project_manager.md\n- [ ] report/final_report.md with exact commands/results and known limitations; progress reported by verified milestones\n\nA system is complete only with documented sources, RTL processor/peripherals, reproducible build, passing tests/lint/synthesis/formal, historical software execution where available, working browser-over-RTL interface, and explicit limitations. Unavailable evidence/software marks the affected milestone incomplete.\n\n## History and existing evidence\n\nNo implementation exists locally or on upstream `main` as of the 2026-12-12 audit, and no prior tracking issue was found in hevangel/ai_engineer or hevangel/ai_hw_engineer. Inspect/reuse: `design/intel_mcs8/intel_8008`, `system/micral_n`, `system/scelbi_8b`, `system/altair_8800`, `system/space_invaders`; read root AGENTS.md, system templates and verification methodology first.\n\n## Related tracks\n\n- Intel MCS-8 family / 8008: https://github.com/hevangel/ai_engineer/issues/18\n- 8008 cycle-accuracy gaps: https://github.com/hevangel/ai_hw_engineer/issues/318\n\n## Native completion prerequisites\n\n- Blocked by https://github.com/hevangel/ai_engineer/issues/18\n\nCompletion gates are not a ban on research.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. Planned backlog: no Agent, Sprint or Start date until work actually begins. When starting, set Path to `ai_hw_engineer/system/mcm_70`, record the first Start date, move Status to Researching/Building and register the working Agent. Do not fabricate specifications, results or firmware images.\n",
+          "number": 447,
+          "repository": "hevangel/ai_hw_engineer",
+          "title": "[System] MCM/70 — Intel 8008 SV simulation, APL interpreter and plasma display frontend",
+          "type": "Issue",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/447"
+        },
+        "id": "PVTI_lAHOALQ9dM4BoWAFzhQ8ups",
+        "path": "ai_hw_engineer/system/mcm_70",
+        "repository": "https://github.com/hevangel/ai_hw_engineer",
+        "status": "Planned",
+        "title": "[System] MCM/70 — Intel 8008 SV simulation, APL interpreter and plasma display frontend",
+        "workstream": "Systems"
+      },
+      {
+        "content": {
+          "body": "## Scope\n\nPriority P2 (1972, Intel 8008). Reconstruct Intel's early 8008 development system in `ai_hw_engineer/system/intel_sim8_01/` (planned; does not yet exist), reusing the existing Intel 8008 SystemVerilog CPU (`design/intel_mcs8/intel_8008`).\n\nRecover the original SIM8-01 documentation, schematics, memory maps and example programs (record provenance/license; no redistribution without rights). Implement the documented: CPU subsystem, memory subsystem, address decoding, clock generation, reset circuitry, I/O interfaces, expansion interfaces, PROM/ROM loading mechanisms, and terminal interface where applicable. Distinguish the base SIM8-01 board from optional expansion hardware and complete Intel development systems; do not invent undocumented peripherals merely for convenience.\n\nClassify every hardware feature VERIFIED / CORROBORATED / INFERRED / APPROXIMATED / UNKNOWN, with unsupported behavior listed. Follow existing system repository conventions/templates; reuse shared modules rather than duplicating RTL.\n\n## Acceptance\n\n- [ ] Sourced specification (assumption ledger, exact board/revision scope, memory map, I/O decoding); dates/specifications verified against primary sources\n- [ ] Whole-system SV integration reusing tested 8008 RTL; newly discovered CPU defects reported as separate issues with regressions — do not silently modify the CPU\n- [ ] Run original Intel example programs, instruction/memory diagnostics and I/O tests, plus available historical development software; unit/system/formal/lint/synthesis as applicable\n- [ ] Browser interface for operating the board in its documented peripheral configuration, driving the RTL simulation (JS presentation/input only, never CPU/peripheral logic); historical and engineering/debug modes, modern conveniences identified. Frontend delivered functional-first, UI/UX polish as a separate blocked-by stage per spec/project_manager.md\n- [ ] report/final_report.md with exact commands/results and known limitations; progress reported by verified milestones\n\nA system is complete only with documented sources, RTL implementation, reproducible build, passing verification, historical software execution where available, working browser-over-RTL interface, and explicit limitations. Unavailable evidence/software marks the affected milestone incomplete.\n\n## History and existing evidence\n\nNo implementation exists locally or on upstream `main` as of the 2026-12-12 audit, and no prior tracking issue was found in hevangel/ai_engineer or hevangel/ai_hw_engineer. Inspect/reuse: `design/intel_mcs8/intel_8008`, `system/micral_n`, `system/scelbi_8b`, `system/altair_8800`, `system/space_invaders`; read root AGENTS.md, system templates and verification methodology first.\n\n## Related tracks\n\n- Intel MCS-8 family / 8008: https://github.com/hevangel/ai_engineer/issues/18\n- 8008 cycle-accuracy gaps: https://github.com/hevangel/ai_hw_engineer/issues/318\n- Micral N (existing 8008 system): https://github.com/hevangel/ai_engineer/issues/68\n\n## Native completion prerequisites\n\n- Blocked by https://github.com/hevangel/ai_engineer/issues/18\n\nCompletion gates are not a ban on research.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. Planned backlog: no Agent, Sprint or Start date until work actually begins. When starting, set Path to `ai_hw_engineer/system/intel_sim8_01`, record the first Start date, move Status to Researching/Building and register the working Agent. Do not fabricate specifications or results.\n",
+          "number": 448,
+          "repository": "hevangel/ai_hw_engineer",
+          "title": "[System] Intel SIM8-01 — 8008 development system SV simulation and frontend",
+          "type": "Issue",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/448"
+        },
+        "id": "PVTI_lAHOALQ9dM4BoWAFzhQ8uqk",
+        "path": "ai_hw_engineer/system/intel_sim8_01",
+        "repository": "https://github.com/hevangel/ai_hw_engineer",
+        "status": "Planned",
+        "title": "[System] Intel SIM8-01 — 8008 development system SV simulation and frontend",
+        "workstream": "Systems"
+      },
+      {
+        "content": {
+          "body": "## Scope\n\nPriority P3 (1974, Intel 8008). Reconstruct the Mark-8 computer from the original 1974 Radio-Electronics construction articles in `ai_hw_engineer/system/mark_8/` (planned; does not yet exist), reusing the existing Intel 8008 SystemVerilog CPU (`design/intel_mcs8/intel_8008`).\n\nResearch (record provenance/license; no redistribution without rights): original Radio-Electronics articles, construction booklets, board schematics, memory expansion documentation, original example programs, optional terminal interface documentation, surviving hardware photographs/demonstrations. Verify dates/specifications against primary sources.\n\nImplement: original CPU board logic, clock/reset circuits, memory boards with original address decoding, front-panel switches and LEDs, manual memory examination/modification, documented I/O interfaces, and optional historically documented expansion hardware only.\n\nClassify every hardware feature VERIFIED / CORROBORATED / INFERRED / APPROXIMATED / UNKNOWN, with unsupported behavior listed. Follow existing system repository conventions/templates; reuse shared modules rather than duplicating RTL.\n\n## Acceptance\n\n- [ ] Sourced specification (assumption ledger, board revisions, memory map, I/O decoding)\n- [ ] Whole-system SV integration reusing tested 8008 RTL; newly discovered CPU defects reported as separate issues with regressions — do not silently modify the CPU\n- [ ] Verification: front-panel memory loading/examination, single-stepping where the original configuration supports it, program execution, reset, I/O operations, original sample programs; unit/system/formal/lint/synthesis as applicable\n- [ ] Historically styled browser front panel with interactive switches/LEDs driving the RTL simulation (JS presentation/input only, never CPU/peripheral logic); modern conveniences identified. Frontend delivered functional-first, UI/UX polish as a separate blocked-by stage per spec/project_manager.md\n- [ ] report/final_report.md with exact commands/results and known limitations; progress reported by verified milestones\n\nA system is complete only with documented sources, RTL implementation, reproducible build, passing verification, historical software execution where available, working browser-over-RTL interface, and explicit limitations. Unavailable evidence/software marks the affected milestone incomplete.\n\n## History and existing evidence\n\nNo implementation exists locally or on upstream `main` as of the 2026-12-12 audit, and no prior tracking issue was found in hevangel/ai_engineer or hevangel/ai_hw_engineer. Inspect/reuse: `design/intel_mcs8/intel_8008`, `system/micral_n`, `system/scelbi_8b`, `system/altair_8800`, `system/space_invaders`; read root AGENTS.md, system templates and verification methodology first.\n\n## Related tracks\n\n- Intel MCS-8 family / 8008: https://github.com/hevangel/ai_engineer/issues/18\n- 8008 cycle-accuracy gaps: https://github.com/hevangel/ai_hw_engineer/issues/318\n\n## Native completion prerequisites\n\n- Blocked by https://github.com/hevangel/ai_engineer/issues/18\n\nCompletion gates are not a ban on research.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. Planned backlog: no Agent, Sprint or Start date until work actually begins. When starting, set Path to `ai_hw_engineer/system/mark_8`, record the first Start date, move Status to Researching/Building and register the working Agent. Do not fabricate specifications or results.\n",
+          "number": 449,
+          "repository": "hevangel/ai_hw_engineer",
+          "title": "[System] Mark-8 — 8008 SV simulation and front-panel frontend",
+          "type": "Issue",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/449"
+        },
+        "id": "PVTI_lAHOALQ9dM4BoWAFzhQ8urE",
+        "path": "ai_hw_engineer/system/mark_8",
+        "repository": "https://github.com/hevangel/ai_hw_engineer",
+        "status": "Planned",
+        "title": "[System] Mark-8 — 8008 SV simulation and front-panel frontend",
+        "workstream": "Systems"
+      },
+      {
+        "content": {
+          "body": "## Scope\n\nPriority P4 (1974, Intel 8008). Extend the existing SCELBI-8B reconstruction (`ai_hw_engineer/system/scelbi_8b/`) to support the earlier SCELBI-8H configuration — via `ai_hw_engineer/system/scelbi_8h/` (planned; does not yet exist) or a shared SCELBI implementation with separate historically accurate configuration targets. Do not create a completely duplicated implementation if differences can be represented through configuration parameters or shared modules. Preserve backward compatibility with existing SCELBI-8B tests, software and browser interface.\n\nResearch against original SCELBI documentation (record provenance/license; no redistribution without rights): exact 8H vs 8B differences in memory capacity/boards, address decoding, I/O interfaces, front-panel behavior, supported peripherals, software compatibility and expansion configurations. Note the 8B is the approximately 1975, 16 KiB profile; do not substitute the 1974 8H. Classify every feature VERIFIED / CORROBORATED / INFERRED / APPROXIMATED / UNKNOWN.\n\n## Acceptance\n\n- [ ] Sourced 8H-vs-8B difference specification (assumption ledger, memory map, I/O decoding); shared-vs-configured implementation choice recorded with rationale\n- [ ] 8H configuration implemented without exposing hardware available only on the 8B; existing 8B tests/software/browser interface still pass (run 8008/SCELBI regressions after shared changes)\n- [ ] Run original SCELBI-8H example programs and diagnostics; document software that runs on both systems vs software requiring the expanded 8B configuration\n- [ ] Browser interface for the 8H configuration driving the RTL simulation (JS presentation/input only, never CPU/peripheral logic); modern conveniences identified. Frontend delivered functional-first, UI/UX polish as a separate blocked-by stage per spec/project_manager.md\n- [ ] report/final_report.md (or scoped update) with exact commands/results and known limitations; progress reported by verified milestones\n\nA system is complete only with documented sources, RTL implementation, reproducible build, passing verification, historical software execution where available, working browser-over-RTL interface, explicit limitations, and no 8B regressions. Unavailable evidence/software marks the affected milestone incomplete.\n\n## History and existing evidence\n\nExisting implementation: https://github.com/hevangel/ai_hw_engineer/issues/86 (system/scelbi_8b; Intel 8008, 16 KiB RAM, bit-banger console, Verilator/C++ HTTP backend, browser teletype/front panel; recorded LET hang, missing paper tape, supplements, waveform/screenshot gaps remain open there). Immutable evidence: https://github.com/hevangel/ai_hw_engineer/blob/49c1bf6e7e4f4b423b26bd14ec20b0147428e09e/system/scelbi_8b/report/final_report.md. No 8H implementation or prior 8H tracking issue exists locally/on upstream `main` as of the 2026-12-12 audit. Inspect `system/scelbi_8b/` and the system templates before starting.\n\n## Related tracks\n\n- SCELBI 8B hardware: https://github.com/hevangel/ai_hw_engineer/issues/86\n- SCELBI 8B software: https://github.com/hevangel/ai_engineer/issues/343\n- SCELBI 8B FPGA: https://github.com/hevangel/ai_engineer/issues/344\n- Intel MCS-8 family / 8008: https://github.com/hevangel/ai_engineer/issues/18\n\n## Native completion prerequisites\n\n- Blocked by https://github.com/hevangel/ai_engineer/issues/18\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/86\n\nCompletion gates are not a ban on research; the 8B gate records the shared-implementation/no-regression prerequisite.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. Planned backlog: no Agent, Sprint or Start date until work actually begins. When starting, set Path to the chosen `ai_hw_engineer/system/scelbi_8h` or shared SCELBI path, record the first Start date, move Status to Researching/Building and register the working Agent. Do not fabricate specifications or results.\n",
+          "number": 450,
+          "repository": "hevangel/ai_hw_engineer",
+          "title": "[System] SCELBI-8H — 8008 SV simulation, console and 8B-compatible configuration",
+          "type": "Issue",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/450"
+        },
+        "id": "PVTI_lAHOALQ9dM4BoWAFzhQ8uro",
+        "path": "ai_hw_engineer/system/scelbi_8h",
+        "repository": "https://github.com/hevangel/ai_hw_engineer",
+        "status": "Planned",
+        "title": "[System] SCELBI-8H — 8008 SV simulation, console and 8B-compatible configuration",
+        "workstream": "Systems"
+      },
+      {
+        "content": {
+          "body": "## Scope\n\nUmbrella coordination for expanding ai_hw_engineer to cover the missing early computer systems in the historical evolution from the Datapoint 2200 to the Intel 8008 and Intel 8080: reconstruct original hardware in synthesizable SystemVerilog, run authentic historical software wherever available, and provide interactive browser-based interfaces consistent with existing system reconstructions. The objective is historical hardware reconstruction, not merely functional software emulation.\n\n| Priority | System | Year | Processor |\n| --- | --- | --- | --- |\n| P0 | Datapoint 2200 | 1970 | Discrete TTL |\n| P1 | MCM/70 | 1973 | Intel 8008 |\n| P2 | Intel SIM8-01 | 1972 | Intel 8008 |\n| P3 | Mark-8 | 1974 | Intel 8008 |\n| P4 | SCELBI-8H | 1974 | Intel 8008 |\n\nDates/specifications must be verified against primary sources during research; do not present the table as verified fact until recorded. One tracking issue per system (below); the Datapoint 2200 processor is tracked separately as a chip issue.\n\nCross-system deliverable: historical processor evolution report (suggested `report/early_intel_computer_evolution.md` in ai_hw_engineer) documenting Datapoint 2200 → Intel 8008 (SIM8-01, Micral N, MCM/70, Mark-8, SCELBI-8H/8B) → Intel 8080 (Altair 8800, Space Invaders) → Intel 8086/8088 (IBM PC), noting architectural lineage does not imply binary compatibility. Compare instruction sets/encoding, registers, datapath width and serial-vs-parallel organization, address space, clock, bus protocol, fetch/prefetch, interrupts, memory/display/storage technology, operating software, RTL complexity, synthesized area on consistent targets, and measured throughput — separating original hardware clock from maximum synthesized RTL clock.\n\nCommon requirements (see each system issue): sourced specifications with VERIFIED/CORROBORATED/INFERRED/APPROXIMATED/UNKNOWN classification; reference provenance/license/SHA-256 with no unlicensed ROM/manual redistribution; synthesizable SystemVerilog reusing tested CPU cores without host-language CPU execution; verification by unit/system/directed/randomized/formal/lint/synthesis/mutation/differential tests and original-software execution against independent oracles (hardware measurements preferred, then schematics/timing, manufacturer diagnostics, independent emulators, documented software behavior, specification-based tests); browser interfaces driving RTL simulation with functional-first delivery and separate UI/UX polish stages.\n\n## Acceptance\n\n- [ ] Phase 1 audit: existing implementations inspected/reused (`design/intel_mcs8/intel_8008`, `system/micral_n`, `system/scelbi_8b`, `system/altair_8800`, `system/space_invaders`, `design/intel_8086_8088`), missing systems tracked, primary documentation/software located, evidence-availability matrix and per-system implementation plans produced\n- [ ] Phase 2: Intel 8008 systems (SIM8-01, Mark-8, SCELBI-8H, MCM/70) implemented, shared peripherals reused where historically appropriate, 8008 regressions rerun after shared CPU changes\n- [ ] Phase 3: Datapoint 2200 processor specified and reconstructed (TTL functional blocks where evidence permits), verified and compared against the 8008 — may proceed in parallel with Phase 2\n- [ ] Phase 4: Datapoint 2200 system integrated with terminal display, keyboard, cassette, historical software and browser interface\n- [ ] Phase 5/6: full verification, documentation/integration (README, system inventory, navigation, screenshots, diagrams, published results, tracking issues)\n- [ ] Historical processor evolution report completed without conflating lineage with binary compatibility\n- [ ] Per-system progress reported by verified milestones (research, specification, CPU RTL, memory, peripherals, unit/system/formal verification, synthesis, original software, browser interface, historical timing, documentation), not lines of code; per-commit reports state system, milestones, percentage, verification, defects, blockers, next task\n\nDefinition of done (per system): documented sources; processor/peripherals in RTL; reproducible build; tests/lint/synthesis/formal pass; historical software runs where available; browser operates RTL simulation; limitations explicit; existing regressions pass. Missing evidence/software leaves the affected milestone incomplete.\n\n## History and existing evidence\n\n2026-12-12 audit: no Datapoint 2200, MCM/70, SIM8-01, Mark-8 or SCELBI-8H implementation exists locally or on upstream ai_hw_engineer `main`, and no prior tracking issue existed in hevangel/ai_engineer or hevangel/ai_hw_engineer. Existing foundations: Intel 8008 RTL under the MCS-8 family, Micral N and SCELBI-8B 8008 systems, Altair 8800/Space Invaders 8080 systems, Intel 8086/8088 design. SCELBI-8B is implemented (https://github.com/hevangel/ai_hw_engineer/issues/86); 8H is a distinct earlier configuration to be distinguished from it.\n\n## Related tracks\n\n- Datapoint 2200 processor: https://github.com/hevangel/ai_hw_engineer/issues/445\n- Datapoint 2200 system: https://github.com/hevangel/ai_hw_engineer/issues/446\n- MCM/70 system: https://github.com/hevangel/ai_hw_engineer/issues/447\n- Intel SIM8-01 system: https://github.com/hevangel/ai_hw_engineer/issues/448\n- Mark-8 system: https://github.com/hevangel/ai_hw_engineer/issues/449\n- SCELBI-8H system: https://github.com/hevangel/ai_hw_engineer/issues/450\n- Intel MCS-8 family: https://github.com/hevangel/ai_engineer/issues/18\n- Micral N system: https://github.com/hevangel/ai_engineer/issues/68\n- SCELBI 8B system: https://github.com/hevangel/ai_hw_engineer/issues/86\n- Altair 8800 system: https://github.com/hevangel/ai_engineer/issues/71\n- Space Invaders system: https://github.com/hevangel/ai_engineer/issues/89\n- Intel 8086: https://github.com/hevangel/ai_engineer/issues/22\n\n## Native completion prerequisites\n\nThis program completes when every system below satisfies its own definition of done:\n\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/445\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/446\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/447\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/448\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/449\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/450\n\nCompletion gates are not a ban on research; phases/systems proceed in parallel where resources permit.\n\n## Lifecycle\n\nFollow ai_engineer/spec/github_issues.md and spec/project_manager.md plus each owning repository's AGENTS.md. This umbrella stays in hevangel/ai_engineer; implementation lives in the linked ai_hw_engineer issues. Planned backlog: no Agent, Sprint or Start date until coordination work actually begins. Do not fabricate specifications, results or software images.\n",
+          "number": 499,
+          "repository": "hevangel/ai_engineer",
+          "title": "[Program] Early Intel computer reconstruction — fill the historical gaps from Datapoint 2200 to Intel 8080",
+          "type": "Issue",
+          "url": "https://github.com/hevangel/ai_engineer/issues/499"
+        },
+        "id": "PVTI_lAHOALQ9dM4BoWAFzhQ8we8",
+        "repository": "https://github.com/hevangel/ai_engineer",
+        "status": "Planned",
+        "title": "[Program] Early Intel computer reconstruction — fill the historical gaps from Datapoint 2200 to Intel 8080",
+        "workstream": "Systems"
       }
     ]
   },
@@ -17032,8 +17143,8 @@
         "issue_dependencies_summary": {
           "blocked_by": 0,
           "total_blocked_by": 0,
-          "blocking": 2,
-          "total_blocking": 2
+          "blocking": 6,
+          "total_blocking": 6
         },
         "body": "## Scope\n\n- [design/intel_3205](https://github.com/hevangel/ai_hw_engineer/tree/codex/chip-family-roadmap/design/intel_mcs8/intel_3205)\n- [design/intel_3404](https://github.com/hevangel/ai_hw_engineer/tree/codex/chip-family-roadmap/design/intel_mcs8/intel_3404)\n- [design/intel_8008](https://github.com/hevangel/ai_hw_engineer/tree/codex/chip-family-roadmap/design/intel_mcs8/intel_8008)\n\nLocal inventory includes work not yet indexed or committed upstream. Links may not exist at the pinned revision. Validate each member against its source reports; no completion is inferred from a directory.\n\nOwning implementation repository: ai_hw_engineer. This issue coordinates roadmap acceptance; it does not claim implementation is absent or complete.\n\n## Acceptance\n\n- [ ] Source-backed specification and assumption ledger for every member\n- [ ] Implementation plan and synthesizable SystemVerilog\n- [ ] Independent oracle; real historical software and exact PC checks for CPUs\n- [ ] Lint, simulation, formal proof plus reachable covers, synthesis, and honest result report\n- [ ] Native timing, analog approximations, and physical validation explicitly qualified\n\n## Project management\n\nFollow spec/project_manager.md and spec/initial_project_plan.md in ai_engineer. Inventory baseline 2026-10-23; review local-only work before declaring upstream availability. Native blockers and canonical issue links are added after inventory creation.\n\n## Dependencies\n\nNo initial completion blockers identified; refine during specification.\n\n## Full family inventory\n\nMaintain 8008 and the sourced MCS-8 support-device inventory together, starting with 3205 and 3404. Add any missing documented family requirements as member checklist entries.\n\n\n<!-- ai-engineer-managed-inventory:start -->\n## Audited implementation and member inventory\n\nHardware snapshot: tracked files in the `codex/chip-family-roadmap` PR branch, based on ai_hw_engineer main 4612e2c. Existing reports are prior evidence, not newly claimed verification; project status remains Planned.\n\n- [design/intel_mcs8/intel_3205](https://github.com/hevangel/ai_hw_engineer/tree/codex/chip-family-roadmap/design/intel_mcs8/intel_3205) — 1 RTL source files at audit; [README](https://github.com/hevangel/ai_hw_engineer/blob/codex/chip-family-roadmap/design/intel_mcs8/intel_3205/README.md).\n  - [final_report.md](https://github.com/hevangel/ai_hw_engineer/blob/codex/chip-family-roadmap/design/intel_mcs8/intel_3205/report/final_report.md)\n\n- [design/intel_mcs8/intel_3404](https://github.com/hevangel/ai_hw_engineer/tree/codex/chip-family-roadmap/design/intel_mcs8/intel_3404) — 1 RTL source files at audit; [README](https://github.com/hevangel/ai_hw_engineer/blob/codex/chip-family-roadmap/design/intel_mcs8/intel_3404/README.md).\n  - [final_report.md](https://github.com/hevangel/ai_hw_engineer/blob/codex/chip-family-roadmap/design/intel_mcs8/intel_3404/report/final_report.md)\n\n- [design/intel_mcs8/intel_8008](https://github.com/hevangel/ai_hw_engineer/tree/codex/chip-family-roadmap/design/intel_mcs8/intel_8008) — 1 RTL source files at audit; [README](https://github.com/hevangel/ai_hw_engineer/blob/codex/chip-family-roadmap/design/intel_mcs8/intel_8008/README.md).\n  - [coverage_report.md](https://github.com/hevangel/ai_hw_engineer/blob/codex/chip-family-roadmap/design/intel_mcs8/intel_8008/report/coverage_report.md)\n  - [final_report.md](https://github.com/hevangel/ai_hw_engineer/blob/codex/chip-family-roadmap/design/intel_mcs8/intel_8008/report/final_report.md)\n\nCanonical family path: `design/intel_mcs8/`.\n\nNative physical-chip sub-issues:\n- [ ] [8008](https://github.com/hevangel/ai_engineer/issues/264) — [design/intel_mcs8/intel_8008](https://github.com/hevangel/ai_hw_engineer/tree/codex/chip-family-roadmap/design/intel_mcs8/intel_8008).\n- [ ] [3205](https://github.com/hevangel/ai_engineer/issues/265) — [design/intel_mcs8/intel_3205](https://github.com/hevangel/ai_hw_engineer/tree/codex/chip-family-roadmap/design/intel_mcs8/intel_3205).\n- [ ] [3404](https://github.com/hevangel/ai_engineer/issues/266) — [design/intel_mcs8/intel_3404](https://github.com/hevangel/ai_hw_engineer/tree/codex/chip-family-roadmap/design/intel_mcs8/intel_3404).\n\nThe family remains one public card. Shared implementation variants do not create duplicate physical-chip issues. Additional unidentified peripheral/mapper parts remain an explicit research inventory gap.\n\n<!-- ai-engineer-managed-inventory:end -->\n\n```timeline-status\n{\n  \"stage\": \"ai_verified\",\n  \"verification\": {\n    \"ai\": {\n      \"evidence\": \"https://github.com/hevangel/ai_engineer/issues/18#issuecomment-6401565686\",\n      \"at\": \"2026-10-25T18:36:47Z\"\n    }\n  }\n}\n```\n\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
         "closed_by": {
@@ -17138,6 +17249,34 @@
           "title": "[System] SCELBI 8B — 8008 SV simulation, console and FPGA handoff",
           "state": "open",
           "url": "https://github.com/hevangel/ai_hw_engineer/issues/86"
+        },
+        {
+          "repository": "hevangel/ai_hw_engineer",
+          "number": 447,
+          "title": "[System] MCM/70 — Intel 8008 SV simulation, APL interpreter and plasma display frontend",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/447"
+        },
+        {
+          "repository": "hevangel/ai_hw_engineer",
+          "number": 448,
+          "title": "[System] Intel SIM8-01 — 8008 development system SV simulation and frontend",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/448"
+        },
+        {
+          "repository": "hevangel/ai_hw_engineer",
+          "number": 449,
+          "title": "[System] Mark-8 — 8008 SV simulation and front-panel frontend",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/449"
+        },
+        {
+          "repository": "hevangel/ai_hw_engineer",
+          "number": 450,
+          "title": "[System] SCELBI-8H — 8008 SV simulation, console and 8B-compatible configuration",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/450"
         }
       ],
       "subIssues": [
@@ -89288,9 +89427,9 @@
         "locked": false,
         "assignees": [],
         "milestone": null,
-        "comments": 0,
+        "comments": 1,
         "created_at": "2026-11-16T06:55:43Z",
-        "updated_at": "2026-11-16T06:55:43Z",
+        "updated_at": "2026-12-09T22:27:02Z",
         "closed_at": null,
         "assignee": null,
         "author_association": "OWNER",
@@ -89328,7 +89467,125 @@
         "state_reason": null,
         "pinned_comment": null
       },
-      "comments": [],
+      "comments": [
+        {
+          "url": "https://api.github.com/repos/hevangel/ai_engineer/issues/comments/7567883818",
+          "html_url": "https://github.com/hevangel/ai_engineer/issues/468#issuecomment-7567883818",
+          "issue_url": "https://api.github.com/repos/hevangel/ai_engineer/issues/468",
+          "id": 7567883818,
+          "node_id": "IC_kwDOVUYpy88AAAABwxS-Kg",
+          "user": {
+            "login": "git-hevangel",
+            "id": 63738099,
+            "node_id": "MDQ6VXNlcjYzNzM4MDk5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/63738099?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/git-hevangel",
+            "html_url": "https://github.com/git-hevangel",
+            "followers_url": "https://api.github.com/users/git-hevangel/followers",
+            "following_url": "https://api.github.com/users/git-hevangel/following{/other_user}",
+            "gists_url": "https://api.github.com/users/git-hevangel/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/git-hevangel/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/git-hevangel/subscriptions",
+            "organizations_url": "https://api.github.com/users/git-hevangel/orgs",
+            "repos_url": "https://api.github.com/users/git-hevangel/repos",
+            "events_url": "https://api.github.com/users/git-hevangel/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/git-hevangel/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "created_at": "2026-12-09T22:27:02Z",
+          "updated_at": "2026-12-09T22:27:02Z",
+          "body": "PDP-7 Am29xx reconstruction pushed to `hevangel/ai_hw_engineer` branch `claude/wonderful-davinci-fekxb4` (commit 3303b7b2), folder `system/pdp7_am29xx`.\n\n- 5× Am2901 + Am2910, 97-bit microcode: full instruction set, Type 177 EAE, extend mode (32K), program interrupt, teleprinter, paper tape reader/punch, clock.\n- Compared with SIMH PDP-7 instruction by instruction (PC/L/AC/MQ history, final registers, all memory, punched tape): 7 directed tests and 40 random programs × 2,000 operations, all identical.\n- Lint clean; Yosys 0.33 synthesis 8,929 cells (needed a fix to the shared Am2901 register-file read, which also unblocks PDP-1/PDP-8 synthesis).\n- Web front panel and FST capture.\n\nNot done yet: Type 647 printer, DECtape, drum, display; no real PDP-7 software run (UNIX needs the missing peripherals).\n\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+          "author_association": "COLLABORATOR",
+          "pin": null,
+          "reactions": {
+            "url": "https://api.github.com/repos/hevangel/ai_engineer/issues/comments/7567883818/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "performed_via_github_app": {
+            "id": 1236702,
+            "client_id": "Iv23liqTIFEtdIu6Vn1r",
+            "slug": "claude",
+            "node_id": "A_kwHOBIuudM4AEt7e",
+            "owner": {
+              "login": "anthropics",
+              "id": 76263028,
+              "node_id": "MDEyOk9yZ2FuaXphdGlvbjc2MjYzMDI4",
+              "avatar_url": "https://avatars.githubusercontent.com/u/76263028?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/anthropics",
+              "html_url": "https://github.com/anthropics",
+              "followers_url": "https://api.github.com/users/anthropics/followers",
+              "following_url": "https://api.github.com/users/anthropics/following{/other_user}",
+              "gists_url": "https://api.github.com/users/anthropics/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/anthropics/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/anthropics/subscriptions",
+              "organizations_url": "https://api.github.com/users/anthropics/orgs",
+              "repos_url": "https://api.github.com/users/anthropics/repos",
+              "events_url": "https://api.github.com/users/anthropics/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/anthropics/received_events",
+              "type": "Organization",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "name": "Claude",
+            "description": "Run Claude Code from your GitHub Pull Requests and Issues to respond to reviewer feedback, fix CI errors, or modify code, turning it into a virtual teammate that works alongside your development pipelines.\r\n\r\nThis is built on the publicly available Claude Code SDK.",
+            "external_url": "https://anthropic.com/claude-code",
+            "html_url": "https://github.com/apps/claude",
+            "created_at": "2025-04-30T17:54:24Z",
+            "updated_at": "2026-12-07T20:28:10Z",
+            "permissions": {
+              "actions": "write",
+              "administration": "read",
+              "checks": "write",
+              "contents": "write",
+              "discussions": "write",
+              "issues": "write",
+              "members": "read",
+              "merge_queues": "read",
+              "metadata": "read",
+              "pull_requests": "write",
+              "repository_creation": "write",
+              "repository_hooks": "write",
+              "statuses": "read",
+              "vulnerability_alerts": "read",
+              "workflows": "write"
+            },
+            "events": [
+              "branch_protection_rule",
+              "check_run",
+              "check_suite",
+              "commit_comment",
+              "discussion",
+              "discussion_comment",
+              "issues",
+              "issue_comment",
+              "merge_group",
+              "merge_queue_entry",
+              "pull_request",
+              "pull_request_review",
+              "pull_request_review_comment",
+              "pull_request_review_thread",
+              "push",
+              "release",
+              "repository_ruleset",
+              "status",
+              "sub_issues"
+            ]
+          },
+          "minimized": null
+        }
+      ],
       "blockedBy": [
         {
           "repository": "hevangel/ai_engineer",
@@ -91386,6 +91643,146 @@
       "subIssues": [],
       "parent": null,
       "projectItem": null
+    },
+    {
+      "repository": "hevangel/ai_engineer",
+      "number": 499,
+      "issue": {
+        "url": "https://api.github.com/repos/hevangel/ai_engineer/issues/499",
+        "repository_url": "https://api.github.com/repos/hevangel/ai_engineer",
+        "labels_url": "https://api.github.com/repos/hevangel/ai_engineer/issues/499/labels{/name}",
+        "comments_url": "https://api.github.com/repos/hevangel/ai_engineer/issues/499/comments",
+        "events_url": "https://api.github.com/repos/hevangel/ai_engineer/issues/499/events",
+        "html_url": "https://github.com/hevangel/ai_engineer/issues/499",
+        "id": 6972931131,
+        "node_id": "I_kwDOVUYpy88AAAABn558Ow",
+        "number": 499,
+        "title": "[Program] Early Intel computer reconstruction — fill the historical gaps from Datapoint 2200 to Intel 8080",
+        "user": {
+          "login": "hevangel",
+          "id": 11812212,
+          "node_id": "MDQ6VXNlcjExODEyMjEy",
+          "avatar_url": "https://avatars.githubusercontent.com/u/11812212?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/hevangel",
+          "html_url": "https://github.com/hevangel",
+          "followers_url": "https://api.github.com/users/hevangel/followers",
+          "following_url": "https://api.github.com/users/hevangel/following{/other_user}",
+          "gists_url": "https://api.github.com/users/hevangel/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/hevangel/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/hevangel/subscriptions",
+          "organizations_url": "https://api.github.com/users/hevangel/orgs",
+          "repos_url": "https://api.github.com/users/hevangel/repos",
+          "events_url": "https://api.github.com/users/hevangel/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/hevangel/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2026-12-12T23:50:00Z",
+        "updated_at": "2026-12-12T23:50:00Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "status": {
+          "id": 2,
+          "name": "Backlog",
+          "category": "backlog"
+        },
+        "active_lock_reason": null,
+        "sub_issues_summary": {
+          "total": 0,
+          "completed": 0,
+          "percent_completed": 0
+        },
+        "issue_dependencies_summary": {
+          "blocked_by": 6,
+          "total_blocked_by": 6,
+          "blocking": 0,
+          "total_blocking": 0
+        },
+        "body": "## Scope\n\nUmbrella coordination for expanding ai_hw_engineer to cover the missing early computer systems in the historical evolution from the Datapoint 2200 to the Intel 8008 and Intel 8080: reconstruct original hardware in synthesizable SystemVerilog, run authentic historical software wherever available, and provide interactive browser-based interfaces consistent with existing system reconstructions. The objective is historical hardware reconstruction, not merely functional software emulation.\n\n| Priority | System | Year | Processor |\n| --- | --- | --- | --- |\n| P0 | Datapoint 2200 | 1970 | Discrete TTL |\n| P1 | MCM/70 | 1973 | Intel 8008 |\n| P2 | Intel SIM8-01 | 1972 | Intel 8008 |\n| P3 | Mark-8 | 1974 | Intel 8008 |\n| P4 | SCELBI-8H | 1974 | Intel 8008 |\n\nDates/specifications must be verified against primary sources during research; do not present the table as verified fact until recorded. One tracking issue per system (below); the Datapoint 2200 processor is tracked separately as a chip issue.\n\nCross-system deliverable: historical processor evolution report (suggested `report/early_intel_computer_evolution.md` in ai_hw_engineer) documenting Datapoint 2200 → Intel 8008 (SIM8-01, Micral N, MCM/70, Mark-8, SCELBI-8H/8B) → Intel 8080 (Altair 8800, Space Invaders) → Intel 8086/8088 (IBM PC), noting architectural lineage does not imply binary compatibility. Compare instruction sets/encoding, registers, datapath width and serial-vs-parallel organization, address space, clock, bus protocol, fetch/prefetch, interrupts, memory/display/storage technology, operating software, RTL complexity, synthesized area on consistent targets, and measured throughput — separating original hardware clock from maximum synthesized RTL clock.\n\nCommon requirements (see each system issue): sourced specifications with VERIFIED/CORROBORATED/INFERRED/APPROXIMATED/UNKNOWN classification; reference provenance/license/SHA-256 with no unlicensed ROM/manual redistribution; synthesizable SystemVerilog reusing tested CPU cores without host-language CPU execution; verification by unit/system/directed/randomized/formal/lint/synthesis/mutation/differential tests and original-software execution against independent oracles (hardware measurements preferred, then schematics/timing, manufacturer diagnostics, independent emulators, documented software behavior, specification-based tests); browser interfaces driving RTL simulation with functional-first delivery and separate UI/UX polish stages.\n\n## Acceptance\n\n- [ ] Phase 1 audit: existing implementations inspected/reused (`design/intel_mcs8/intel_8008`, `system/micral_n`, `system/scelbi_8b`, `system/altair_8800`, `system/space_invaders`, `design/intel_8086_8088`), missing systems tracked, primary documentation/software located, evidence-availability matrix and per-system implementation plans produced\n- [ ] Phase 2: Intel 8008 systems (SIM8-01, Mark-8, SCELBI-8H, MCM/70) implemented, shared peripherals reused where historically appropriate, 8008 regressions rerun after shared CPU changes\n- [ ] Phase 3: Datapoint 2200 processor specified and reconstructed (TTL functional blocks where evidence permits), verified and compared against the 8008 — may proceed in parallel with Phase 2\n- [ ] Phase 4: Datapoint 2200 system integrated with terminal display, keyboard, cassette, historical software and browser interface\n- [ ] Phase 5/6: full verification, documentation/integration (README, system inventory, navigation, screenshots, diagrams, published results, tracking issues)\n- [ ] Historical processor evolution report completed without conflating lineage with binary compatibility\n- [ ] Per-system progress reported by verified milestones (research, specification, CPU RTL, memory, peripherals, unit/system/formal verification, synthesis, original software, browser interface, historical timing, documentation), not lines of code; per-commit reports state system, milestones, percentage, verification, defects, blockers, next task\n\nDefinition of done (per system): documented sources; processor/peripherals in RTL; reproducible build; tests/lint/synthesis/formal pass; historical software runs where available; browser operates RTL simulation; limitations explicit; existing regressions pass. Missing evidence/software leaves the affected milestone incomplete.\n\n## History and existing evidence\n\n2026-12-12 audit: no Datapoint 2200, MCM/70, SIM8-01, Mark-8 or SCELBI-8H implementation exists locally or on upstream ai_hw_engineer `main`, and no prior tracking issue existed in hevangel/ai_engineer or hevangel/ai_hw_engineer. Existing foundations: Intel 8008 RTL under the MCS-8 family, Micral N and SCELBI-8B 8008 systems, Altair 8800/Space Invaders 8080 systems, Intel 8086/8088 design. SCELBI-8B is implemented (https://github.com/hevangel/ai_hw_engineer/issues/86); 8H is a distinct earlier configuration to be distinguished from it.\n\n## Related tracks\n\n- Datapoint 2200 processor: https://github.com/hevangel/ai_hw_engineer/issues/445\n- Datapoint 2200 system: https://github.com/hevangel/ai_hw_engineer/issues/446\n- MCM/70 system: https://github.com/hevangel/ai_hw_engineer/issues/447\n- Intel SIM8-01 system: https://github.com/hevangel/ai_hw_engineer/issues/448\n- Mark-8 system: https://github.com/hevangel/ai_hw_engineer/issues/449\n- SCELBI-8H system: https://github.com/hevangel/ai_hw_engineer/issues/450\n- Intel MCS-8 family: https://github.com/hevangel/ai_engineer/issues/18\n- Micral N system: https://github.com/hevangel/ai_engineer/issues/68\n- SCELBI 8B system: https://github.com/hevangel/ai_hw_engineer/issues/86\n- Altair 8800 system: https://github.com/hevangel/ai_engineer/issues/71\n- Space Invaders system: https://github.com/hevangel/ai_engineer/issues/89\n- Intel 8086: https://github.com/hevangel/ai_engineer/issues/22\n\n## Native completion prerequisites\n\nThis program completes when every system below satisfies its own definition of done:\n\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/445\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/446\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/447\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/448\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/449\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/450\n\nCompletion gates are not a ban on research; phases/systems proceed in parallel where resources permit.\n\n## Lifecycle\n\nFollow ai_engineer/spec/github_issues.md and spec/project_manager.md plus each owning repository's AGENTS.md. This umbrella stays in hevangel/ai_engineer; implementation lives in the linked ai_hw_engineer issues. Planned backlog: no Agent, Sprint or Start date until coordination work actually begins. Do not fabricate specifications, results or software images.\n",
+        "closed_by": null,
+        "reactions": {
+          "url": "https://api.github.com/repos/hevangel/ai_engineer/issues/499/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/hevangel/ai_engineer/issues/499/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "pinned_comment": null
+      },
+      "comments": [],
+      "blockedBy": [
+        {
+          "repository": "hevangel/ai_hw_engineer",
+          "number": 445,
+          "title": "[Chip] Datapoint 2200 processor — discrete TTL reconstruction in SystemVerilog",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/445"
+        },
+        {
+          "repository": "hevangel/ai_hw_engineer",
+          "number": 446,
+          "title": "[System] Datapoint 2200 — discrete TTL processor, SV simulation and terminal frontend",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/446"
+        },
+        {
+          "repository": "hevangel/ai_hw_engineer",
+          "number": 447,
+          "title": "[System] MCM/70 — Intel 8008 SV simulation, APL interpreter and plasma display frontend",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/447"
+        },
+        {
+          "repository": "hevangel/ai_hw_engineer",
+          "number": 448,
+          "title": "[System] Intel SIM8-01 — 8008 development system SV simulation and frontend",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/448"
+        },
+        {
+          "repository": "hevangel/ai_hw_engineer",
+          "number": 449,
+          "title": "[System] Mark-8 — 8008 SV simulation and front-panel frontend",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/449"
+        },
+        {
+          "repository": "hevangel/ai_hw_engineer",
+          "number": 450,
+          "title": "[System] SCELBI-8H — 8008 SV simulation, console and 8B-compatible configuration",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/450"
+        }
+      ],
+      "blocking": [],
+      "subIssues": [],
+      "parent": null,
+      "projectItem": {
+        "id": "PVTI_lAHOALQ9dM4BoWAFzhQ8we8",
+        "repository": "https://github.com/hevangel/ai_engineer",
+        "status": "Planned",
+        "title": "[Program] Early Intel computer reconstruction — fill the historical gaps from Datapoint 2200 to Intel 8080",
+        "workstream": "Systems"
+      }
     },
     {
       "repository": "hevangel/ai_hw_engineer",
@@ -109037,8 +109434,8 @@
         "issue_dependencies_summary": {
           "blocked_by": 0,
           "total_blocked_by": 1,
-          "blocking": 4,
-          "total_blocking": 4
+          "blocking": 5,
+          "total_blocking": 5
         },
         "body": "## Scope\n\nReuse existing unmerged implementation in PR #65: Intel 8008, 16 KiB RAM, bit-banger console, Verilator/C++ HTTP backend and browser teletype/front panel. Recorded report claims lint, calculator, 130.3M-instruction Shooting Stars and HTTP tests passed. These results were inspected, not rerun for this roadmap addition. No complete-system verification is inferred.\n\n## Acceptance\n\nResolve the documented LET hang against an independent reference; preserve failing reproducer. Qualify paper-tape reader or explicitly limit profile; supplements remain unsupported. Add real screenshots and waveform capture, reproducible firmware provenance/acquisition and independent system checks. Record formal/synthesis scope and handoff limits. No physical FPGA or Rust emulator implementation is claimed.\n\n## History and existing evidence\n\nSCELBI 8B is the approximately 1975, 16 KiB profile; do not substitute the 1974 8H. SIMH reference: https://github.com/simh/simh/blob/master/Intel-Systems/scelbi/scelbi.txt\n\n- Existing implementation PR: https://github.com/hevangel/ai_hw_engineer/pull/65\n- Immutable implementation and README: https://github.com/hevangel/ai_hw_engineer/blob/49c1bf6e7e4f4b423b26bd14ec20b0147428e09e/system/scelbi_8b\n- Recorded verification and limits: https://github.com/hevangel/ai_hw_engineer/blob/49c1bf6e7e4f4b423b26bd14ec20b0147428e09e/system/scelbi_8b/report/final_report.md\n\nThe implementation is on system/scelbi-8b, not main. Recorded historical results were not rerun for this issue creation. The LET hang, missing paper tape, supplemental modules, waveform capture and screenshots remain explicit system gaps.\n\n## Related tracks\n\n- https://github.com/hevangel/ai_engineer/issues/343\n- https://github.com/hevangel/ai_sw_engineer/issues/118\n- https://github.com/hevangel/ai_sw_engineer/issues/119\n- https://github.com/hevangel/ai_sw_engineer/issues/120\n- https://github.com/hevangel/ai_engineer/issues/344\n- Shared MCS-8 hardware: https://github.com/hevangel/ai_engineer/issues/18\n- Shared i8008 compiler: https://github.com/hevangel/ai_engineer/issues/57\n- Shared Workbench adapter: https://github.com/hevangel/ai_engineer/issues/55\n\n## Native completion prerequisites\n\n- Blocked by https://github.com/hevangel/ai_engineer/issues/18\n\nCompletion gates are not a ban on research. Software requires a qualified compiler profile; existing emulators in other languages may be used, with no dependency on our Rust emulator or frontend.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. No active agent or Sprint is assigned. Record actual work paths and first-start evidence; do not invent dates or verification. Software/FPGA catalogs remain umbrella coordination until implementation begins, then transfer to the owning repository.\n\nFirst recorded work: https://github.com/hevangel/ai_hw_engineer/commit/f0b0d485f898a427b30f275f7c334421d3fa73e6 (committer date converted to America/Vancouver: 2026-10-24; first-commit proxy). Actual branch path: ai_hw_engineer/system/scelbi_8b. Status Building; no AI/human verification claim.\n\n```timeline-status\n{\"stage\":\"building\",\"build\":{\"status\":\"unknown\"}}\n```\n",
         "closed_by": null,
@@ -109135,7 +109532,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
@@ -109403,6 +109800,13 @@
           "title": "[Frontend functional] SCELBI 8B — working Rust/WASM and Xezim controls",
           "state": "open",
           "url": "https://github.com/hevangel/ai_sw_engineer/issues/199"
+        },
+        {
+          "repository": "hevangel/ai_hw_engineer",
+          "number": 450,
+          "title": "[System] SCELBI-8H — 8008 SV simulation, console and 8B-compatible configuration",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/450"
         }
       ],
       "subIssues": [],
@@ -143602,6 +144006,696 @@
       }
     },
     {
+      "repository": "hevangel/ai_hw_engineer",
+      "number": 445,
+      "issue": {
+        "url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/445",
+        "repository_url": "https://api.github.com/repos/hevangel/ai_hw_engineer",
+        "labels_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/445/labels{/name}",
+        "comments_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/445/comments",
+        "events_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/445/events",
+        "html_url": "https://github.com/hevangel/ai_hw_engineer/issues/445",
+        "id": 6972898567,
+        "node_id": "I_kwDOUDSvDc8AAAABn539Bw",
+        "number": 445,
+        "title": "[Chip] Datapoint 2200 processor — discrete TTL reconstruction in SystemVerilog",
+        "user": {
+          "login": "hevangel",
+          "id": 11812212,
+          "node_id": "MDQ6VXNlcjExODEyMjEy",
+          "avatar_url": "https://avatars.githubusercontent.com/u/11812212?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/hevangel",
+          "html_url": "https://github.com/hevangel",
+          "followers_url": "https://api.github.com/users/hevangel/followers",
+          "following_url": "https://api.github.com/users/hevangel/following{/other_user}",
+          "gists_url": "https://api.github.com/users/hevangel/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/hevangel/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/hevangel/subscriptions",
+          "organizations_url": "https://api.github.com/users/hevangel/orgs",
+          "repos_url": "https://api.github.com/users/hevangel/repos",
+          "events_url": "https://api.github.com/users/hevangel/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/hevangel/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2026-12-12T23:46:48Z",
+        "updated_at": "2026-12-12T23:46:48Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "status": {
+          "id": 2,
+          "name": "Backlog",
+          "category": "backlog"
+        },
+        "active_lock_reason": null,
+        "sub_issues_summary": {
+          "total": 0,
+          "completed": 0,
+          "percent_completed": 0
+        },
+        "issue_dependencies_summary": {
+          "blocked_by": 0,
+          "total_blocked_by": 0,
+          "blocking": 2,
+          "total_blocking": 2
+        },
+        "body": "## Scope\n\nPriority P0. Reconstruct the original Datapoint 2200 processor (Version I as the initial target, subject to documentation availability) in synthesizable SystemVerilog under `ai_hw_engineer/design/datapoint_2200/` (planned; does not yet exist).\n\nThe original Datapoint 2200 processor was constructed from discrete TTL logic and its instruction architecture was the predecessor of the Intel 8008 and an important ancestor of the Intel x86. Do not substitute the existing Intel 8008 CPU (`design/intel_mcs8/intel_8008`) and claim an authentic Datapoint 2200 reconstruction.\n\nInvestigate from the original schematics: register architecture, arithmetic/logic operations, instruction decoder and sequencing, program counter/control flow, call/return mechanism, memory and I/O interfaces, serial vs parallel datapath organization, and clock/timing behavior. Preserve original architectural timing wherever evidence permits; if sufficient documentation is available, reconstruct the processor from its original TTL functional blocks rather than translating the documented instruction set into a modern single-cycle CPU.\n\nSeparate and document four fidelity levels: (1) instruction-set compatibility, (2) architectural compatibility, (3) cycle/signal timing compatibility, (4) original TTL logic topology compatibility. State which levels are achieved and which remain incomplete.\n\n## Research\n\nLocate and archive legally accessible sources, recording provenance, license, completeness and reliability for each (title, author/organization, date, URL, relevant pages, hardware revision, redistribution restrictions, SHA-256 for locally archived files). Do not commit copyrighted manuals/ROMs without redistribution rights; where prohibited, provide acquisition scripts/instructions instead.\n\n- Original Datapoint 2200 technical and maintenance manuals; processor logic schematics\n- Instruction set and programming documentation; memory organization\n- Video display, keyboard and cassette circuitry documentation\n- Original software listings/binary images; existing emulators/simulators\n- Surviving hardware demonstrations and bus traces; Version I vs Version II differences\n- Starting points: Bitsavers, Internet Archive, Computer History Museum, Datapoint historical archives, Ken Shirriff's processor reverse-engineering articles\n\n## Acceptance\n\n- [ ] Sourced specification with an assumption ledger; every feature classified VERIFIED / CORROBORATED / INFERRED / APPROXIMATED / UNKNOWN, with unsupported or undocumented behavior listed explicitly\n- [ ] Every documented instruction encoding verified: arithmetic/flags, register transfers, branches/subroutines, memory addressing, processor timing\n- [ ] Comparison against an independent emulator or historical hardware where available; cycle accuracy not claimed from final register/memory values alone\n- [ ] Comparison report vs Intel 8008: encoding, registers, datapath, addressing, control flow, I/O, memory, timing, instructions added/removed/modified (do not assume identical ISAs)\n- [ ] Synthesizable SystemVerilog (explicit reset, documented clock domains), lint/formal/synthesis per repository workflow; newly discovered CPU defects reported as separate issues with regression tests\n- [ ] Fidelity levels above documented honestly; known limitations listed\n\n## History and existing evidence\n\nNo implementation exists locally or on upstream `main` as of the 2026-12-12 audit (`design/datapoint_2200/` and `system/datapoint_2200/` absent; no prior tracking issue found in hevangel/ai_engineer or hevangel/ai_hw_engineer). Existing related work to inspect and reuse where appropriate: `design/intel_mcs8/intel_8008`, `system/micral_n`, `system/scelbi_8b`, `system/altair_8800`, `system/space_invaders`, `design/intel_8086_8088`. Historical dates/specifications (2200, 1970) must be verified against primary sources before implementation.\n\n## Related tracks\n\n- Datapoint 2200 system: created as a separate system issue in this repository, blocked by this processor issue\n- Intel MCS-8 family: https://github.com/hevangel/ai_engineer/issues/18 (architectural descendant; related, not a prerequisite)\n- Intel 8008 cycle-accuracy gaps: https://github.com/hevangel/ai_hw_engineer/issues/318\n\n## Native completion prerequisites\n\nNone. This discrete-TTL predecessor stands alone; it is not blocked by the Intel 8008/MCS-8 family.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. Planned backlog: no Agent, Sprint or Start date until work actually begins. When starting, set Path to `ai_hw_engineer/design/datapoint_2200`, record the first Start date, move Status to Researching/Building and register the working Agent. Do not fabricate historical specifications, test results or software images.\n",
+        "closed_by": null,
+        "reactions": {
+          "url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/445/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/445/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "pinned_comment": null
+      },
+      "comments": [],
+      "blockedBy": [],
+      "blocking": [
+        {
+          "repository": "hevangel/ai_hw_engineer",
+          "number": 446,
+          "title": "[System] Datapoint 2200 — discrete TTL processor, SV simulation and terminal frontend",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/446"
+        },
+        {
+          "repository": "hevangel/ai_engineer",
+          "number": 499,
+          "title": "[Program] Early Intel computer reconstruction — fill the historical gaps from Datapoint 2200 to Intel 8080",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_engineer/issues/499"
+        }
+      ],
+      "subIssues": [],
+      "parent": null,
+      "projectItem": {
+        "id": "PVTI_lAHOALQ9dM4BoWAFzhQ8tjM",
+        "path": "ai_hw_engineer/design/datapoint_2200",
+        "repository": "https://github.com/hevangel/ai_hw_engineer",
+        "status": "Planned",
+        "title": "[Chip] Datapoint 2200 processor — discrete TTL reconstruction in SystemVerilog",
+        "workstream": "Chips"
+      }
+    },
+    {
+      "repository": "hevangel/ai_hw_engineer",
+      "number": 446,
+      "issue": {
+        "url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/446",
+        "repository_url": "https://api.github.com/repos/hevangel/ai_hw_engineer",
+        "labels_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/446/labels{/name}",
+        "comments_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/446/comments",
+        "events_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/446/events",
+        "html_url": "https://github.com/hevangel/ai_hw_engineer/issues/446",
+        "id": 6972916415,
+        "node_id": "I_kwDOUDSvDc8AAAABn55Cvw",
+        "number": 446,
+        "title": "[System] Datapoint 2200 — discrete TTL processor, SV simulation and terminal frontend",
+        "user": {
+          "login": "hevangel",
+          "id": 11812212,
+          "node_id": "MDQ6VXNlcjExODEyMjEy",
+          "avatar_url": "https://avatars.githubusercontent.com/u/11812212?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/hevangel",
+          "html_url": "https://github.com/hevangel",
+          "followers_url": "https://api.github.com/users/hevangel/followers",
+          "following_url": "https://api.github.com/users/hevangel/following{/other_user}",
+          "gists_url": "https://api.github.com/users/hevangel/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/hevangel/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/hevangel/subscriptions",
+          "organizations_url": "https://api.github.com/users/hevangel/orgs",
+          "repos_url": "https://api.github.com/users/hevangel/repos",
+          "events_url": "https://api.github.com/users/hevangel/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/hevangel/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2026-12-12T23:48:28Z",
+        "updated_at": "2026-12-12T23:48:28Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "status": {
+          "id": 2,
+          "name": "Backlog",
+          "category": "backlog"
+        },
+        "active_lock_reason": null,
+        "sub_issues_summary": {
+          "total": 0,
+          "completed": 0,
+          "percent_completed": 0
+        },
+        "issue_dependencies_summary": {
+          "blocked_by": 1,
+          "total_blocked_by": 1,
+          "blocking": 1,
+          "total_blocking": 1
+        },
+        "body": "## Scope\n\nPriority P0 (1970, discrete TTL processor). Build the whole-machine Datapoint 2200 reconstruction in `ai_hw_engineer/system/datapoint_2200/` (planned; does not yet exist) on the reconstructed Datapoint 2200 processor — not on the Intel 8008.\n\nImplement the documented original configuration: Datapoint processor, main memory, character display memory, CRT text display controller and character generator, keyboard controller, cassette storage interface, boot/program-loading mechanism, and other peripherals required by original software. Confirm the commonly documented 80-column × 12-row display against the selected hardware revision. Generate display output from the reconstructed RTL video subsystem, not entirely in JavaScript.\n\nResearch (record provenance/license/completeness/reliability; SHA-256 for archived files; no redistribution of copyrighted material without rights): technical/maintenance manuals, schematics, instruction set, memory organization, video/keyboard/cassette circuitry, original software listings and binary images, existing emulators, hardware demonstrations/bus traces, Version I vs II differences. Starting points: Bitsavers, Internet Archive, Computer History Museum, Datapoint archives, Ken Shirriff's articles.\n\nSoftware recovery: locate original bootstraps, system software, diagnostics, terminal applications, cassette images and example programs. If no complete original image is available, recover from documented listings where possible and write historically compatible diagnostics, clearly distinguishing recovered original software from newly written replacements and documenting gaps. Classify every hardware feature VERIFIED / CORROBORATED / INFERRED / APPROXIMATED / UNKNOWN.\n\nRepository structure: follow existing system conventions/templates (README, assets, src, tb, formal, spec/spec.md + reference, plans, scripts run_all/run_sim/run_formal/run_synth/run_system, host simulator/server/web, report/final_report.md), adapted to the existing templates rather than imposing new conventions.\n\n## Acceptance\n\n- [ ] Sourced specification (assumption ledger, hardware revision, memory map, I/O decoding) with primary-source verification of dates and specifications\n- [ ] Whole-system SV integration: CPU, memory, display generated in RTL, keyboard, cassette read/write, boot and program execution\n- [ ] Verification: every documented instruction encoding, arithmetic/flags, branches/subroutines, memory addressing, processor timing, keyboard, display, cassette; unit/system/directed/randomized tests, formal safety+cover, lint, synthesis, mutation/differential testing where applicable; original software execution compared against an independent emulator or hardware where available\n- [ ] Datapoint 2200 vs Intel 8008 comparison report (encoding, registers, datapath, addressing, control flow, I/O, memory, timing) — do not assume identical instruction sets\n- [ ] Browser interface driving the RTL through the existing simulation infrastructure (following Micral N / SCELBI-8B architecture): historical terminal appearance, keyboard, CRT text, cassette insert/remove, power/reset, program loading, single-step, register/memory inspection, speed control; JS handles presentation/input only, never CPU/peripheral logic. Provide historical and engineering/debug modes; identify modern conveniences. Frontend delivered functional-first, UI/UX polish as a separate blocked-by stage per spec/project_manager.md\n- [ ] report/final_report.md with exact commands/results, fidelity levels achieved, known limitations; progress matrix (research/spec/CPU/memory/peripherals/unit/system/formal/synthesis/original software/browser/timing/documentation) reported by verified milestones, not lines of code\n\nDefinition of done: sourced docs; processor/peripherals in RTL; reproducible build; tests/lint/synthesis/formal pass; historical software runs where available; browser operates the RTL simulation; limitations explicit; existing regressions pass. Missing evidence/software marks the affected milestone incomplete — a newly written Hello World does not make a system historically accurate.\n\n## History and existing evidence\n\nNo implementation exists locally or on upstream `main` as of the 2026-12-12 audit, and no prior tracking issue was found in hevangel/ai_engineer or hevangel/ai_hw_engineer. Inspect and reuse: `design/intel_mcs8/intel_8008`, `system/micral_n`, `system/scelbi_8b`, `system/altair_8800`, `system/space_invaders`, `design/intel_8086_8088`; read the root AGENTS.md, system templates and verification methodology first. Do not duplicate existing RTL/infrastructure unnecessarily.\n\n## Related tracks\n\n- Processor: https://github.com/hevangel/ai_hw_engineer/issues/445\n- Intel MCS-8 family (architectural descendant): https://github.com/hevangel/ai_engineer/issues/18\n\n## Native completion prerequisites\n\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/445\n\nCompletion gates are not a ban on research.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. Planned backlog: no Agent, Sprint or Start date until work actually begins. When starting, set Path to `ai_hw_engineer/system/datapoint_2200`, record the first Start date, move Status to Researching/Building and register the working Agent. Do not fabricate specifications, results or software images.\n",
+        "closed_by": null,
+        "reactions": {
+          "url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/446/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/446/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "pinned_comment": null
+      },
+      "comments": [],
+      "blockedBy": [
+        {
+          "repository": "hevangel/ai_hw_engineer",
+          "number": 445,
+          "title": "[Chip] Datapoint 2200 processor — discrete TTL reconstruction in SystemVerilog",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/445"
+        }
+      ],
+      "blocking": [
+        {
+          "repository": "hevangel/ai_engineer",
+          "number": 499,
+          "title": "[Program] Early Intel computer reconstruction — fill the historical gaps from Datapoint 2200 to Intel 8080",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_engineer/issues/499"
+        }
+      ],
+      "subIssues": [],
+      "parent": null,
+      "projectItem": {
+        "id": "PVTI_lAHOALQ9dM4BoWAFzhQ8uo4",
+        "path": "ai_hw_engineer/system/datapoint_2200",
+        "repository": "https://github.com/hevangel/ai_hw_engineer",
+        "status": "Planned",
+        "title": "[System] Datapoint 2200 — discrete TTL processor, SV simulation and terminal frontend",
+        "workstream": "Systems"
+      }
+    },
+    {
+      "repository": "hevangel/ai_hw_engineer",
+      "number": 447,
+      "issue": {
+        "url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/447",
+        "repository_url": "https://api.github.com/repos/hevangel/ai_hw_engineer",
+        "labels_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/447/labels{/name}",
+        "comments_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/447/comments",
+        "events_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/447/events",
+        "html_url": "https://github.com/hevangel/ai_hw_engineer/issues/447",
+        "id": 6972916636,
+        "node_id": "I_kwDOUDSvDc8AAAABn55DnA",
+        "number": 447,
+        "title": "[System] MCM/70 — Intel 8008 SV simulation, APL interpreter and plasma display frontend",
+        "user": {
+          "login": "hevangel",
+          "id": 11812212,
+          "node_id": "MDQ6VXNlcjExODEyMjEy",
+          "avatar_url": "https://avatars.githubusercontent.com/u/11812212?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/hevangel",
+          "html_url": "https://github.com/hevangel",
+          "followers_url": "https://api.github.com/users/hevangel/followers",
+          "following_url": "https://api.github.com/users/hevangel/following{/other_user}",
+          "gists_url": "https://api.github.com/users/hevangel/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/hevangel/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/hevangel/subscriptions",
+          "organizations_url": "https://api.github.com/users/hevangel/orgs",
+          "repos_url": "https://api.github.com/users/hevangel/repos",
+          "events_url": "https://api.github.com/users/hevangel/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/hevangel/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2026-12-12T23:48:30Z",
+        "updated_at": "2026-12-12T23:48:30Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "status": {
+          "id": 2,
+          "name": "Backlog",
+          "category": "backlog"
+        },
+        "active_lock_reason": null,
+        "sub_issues_summary": {
+          "total": 0,
+          "completed": 0,
+          "percent_completed": 0
+        },
+        "issue_dependencies_summary": {
+          "blocked_by": 0,
+          "total_blocked_by": 1,
+          "blocking": 1,
+          "total_blocking": 1
+        },
+        "body": "## Scope\n\nPriority P1 (1973, Intel 8008). Build the MCM/70 whole-machine reconstruction in `ai_hw_engineer/system/mcm_70/` (planned; does not yet exist), reusing the existing Intel 8008 SystemVerilog CPU (`design/intel_mcs8/intel_8008`).\n\nImplement: original ROM/RAM organization, memory decoding and any documented bank-switching, keyboard interface with APL-specific character input, plasma display controller with original character encoding/rendering, cassette storage controllers, boot/reset behavior, original I/O port decoding, and additional documented system control logic. Confirm memory configuration, display dimensions (commonly documented 32-character plasma display) and supported hardware revisions against primary sources before implementation.\n\nResearch (record provenance/license restrictions; respect all firmware licensing; no redistribution without rights): technical manuals, schematics, memory maps, ROM dumps, original APL interpreter images, keyboard and plasma display documentation, cassette documentation, user manuals, existing emulators, historical software examples. Investigate the York University / Zbigniew Stachniak MCM/70 reconstruction and preservation work and whether existing emulator projects contain usable ROM images, peripheral specifications or test cases.\n\nAPL acceptance target: the original MCM/70 APL interpreter running on the reconstructed 8008 CPU — scalar/vector arithmetic, array creation/indexing, reduction, reshape, matrix operations, user-defined functions, workspace management, cassette save/restore — in the original syntax/character encodings, compared where practical with an independent MCM/70 emulator and a modern APL implementation. A modern APL interpreter on the host does not satisfy this criterion. If original firmware cannot be recovered, report that limitation and distinguish peripheral verification from authentic software compatibility.\n\nClassify every hardware feature VERIFIED / CORROBORATED / INFERRED / APPROXIMATED / UNKNOWN. Follow existing system repository conventions/templates; reuse shared modules rather than duplicating RTL.\n\n## Acceptance\n\n- [ ] Sourced specification (assumption ledger, revision, memory map, I/O decoding); dates/specifications verified against primary sources\n- [ ] Whole-system SV integration reusing tested 8008 RTL; newly discovered CPU defects reported as separate issues with regressions — do not silently modify the CPU\n- [ ] Verification: CPU integration, memory mapping, ROM execution, keyboard scanning, APL character input, display ordering/timing, cassette operations, interpreter startup, APL evaluation, long interactive sessions; unit/system/formal/lint/synthesis as applicable\n- [ ] Browser interface reproducing the original enclosure, APL keyboard, plasma display, cassette controls, power/reset, program loading/workspace management; Unicode APL entry converted to the original keyboard encoding; optional developer view (registers, memory, I/O trace, instruction trace, display, cassette). RTL simulation drives the machine; JS must not replace CPU/memory/peripheral logic. Frontend delivered functional-first, UI/UX polish as a separate blocked-by stage per spec/project_manager.md\n- [ ] report/final_report.md with exact commands/results and known limitations; progress reported by verified milestones\n\nA system is complete only with documented sources, RTL processor/peripherals, reproducible build, passing tests/lint/synthesis/formal, historical software execution where available, working browser-over-RTL interface, and explicit limitations. Unavailable evidence/software marks the affected milestone incomplete.\n\n## History and existing evidence\n\nNo implementation exists locally or on upstream `main` as of the 2026-12-12 audit, and no prior tracking issue was found in hevangel/ai_engineer or hevangel/ai_hw_engineer. Inspect/reuse: `design/intel_mcs8/intel_8008`, `system/micral_n`, `system/scelbi_8b`, `system/altair_8800`, `system/space_invaders`; read root AGENTS.md, system templates and verification methodology first.\n\n## Related tracks\n\n- Intel MCS-8 family / 8008: https://github.com/hevangel/ai_engineer/issues/18\n- 8008 cycle-accuracy gaps: https://github.com/hevangel/ai_hw_engineer/issues/318\n\n## Native completion prerequisites\n\n- Blocked by https://github.com/hevangel/ai_engineer/issues/18\n\nCompletion gates are not a ban on research.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. Planned backlog: no Agent, Sprint or Start date until work actually begins. When starting, set Path to `ai_hw_engineer/system/mcm_70`, record the first Start date, move Status to Researching/Building and register the working Agent. Do not fabricate specifications, results or firmware images.\n",
+        "closed_by": null,
+        "reactions": {
+          "url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/447/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/447/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "pinned_comment": null
+      },
+      "comments": [],
+      "blockedBy": [
+        {
+          "repository": "hevangel/ai_engineer",
+          "number": 18,
+          "title": "[Chip] Intel MCS-8 family",
+          "state": "closed",
+          "url": "https://github.com/hevangel/ai_engineer/issues/18"
+        }
+      ],
+      "blocking": [
+        {
+          "repository": "hevangel/ai_engineer",
+          "number": 499,
+          "title": "[Program] Early Intel computer reconstruction — fill the historical gaps from Datapoint 2200 to Intel 8080",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_engineer/issues/499"
+        }
+      ],
+      "subIssues": [],
+      "parent": null,
+      "projectItem": {
+        "id": "PVTI_lAHOALQ9dM4BoWAFzhQ8ups",
+        "path": "ai_hw_engineer/system/mcm_70",
+        "repository": "https://github.com/hevangel/ai_hw_engineer",
+        "status": "Planned",
+        "title": "[System] MCM/70 — Intel 8008 SV simulation, APL interpreter and plasma display frontend",
+        "workstream": "Systems"
+      }
+    },
+    {
+      "repository": "hevangel/ai_hw_engineer",
+      "number": 448,
+      "issue": {
+        "url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/448",
+        "repository_url": "https://api.github.com/repos/hevangel/ai_hw_engineer",
+        "labels_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/448/labels{/name}",
+        "comments_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/448/comments",
+        "events_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/448/events",
+        "html_url": "https://github.com/hevangel/ai_hw_engineer/issues/448",
+        "id": 6972916822,
+        "node_id": "I_kwDOUDSvDc8AAAABn55EVg",
+        "number": 448,
+        "title": "[System] Intel SIM8-01 — 8008 development system SV simulation and frontend",
+        "user": {
+          "login": "hevangel",
+          "id": 11812212,
+          "node_id": "MDQ6VXNlcjExODEyMjEy",
+          "avatar_url": "https://avatars.githubusercontent.com/u/11812212?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/hevangel",
+          "html_url": "https://github.com/hevangel",
+          "followers_url": "https://api.github.com/users/hevangel/followers",
+          "following_url": "https://api.github.com/users/hevangel/following{/other_user}",
+          "gists_url": "https://api.github.com/users/hevangel/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/hevangel/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/hevangel/subscriptions",
+          "organizations_url": "https://api.github.com/users/hevangel/orgs",
+          "repos_url": "https://api.github.com/users/hevangel/repos",
+          "events_url": "https://api.github.com/users/hevangel/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/hevangel/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2026-12-12T23:48:31Z",
+        "updated_at": "2026-12-12T23:48:31Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "status": {
+          "id": 2,
+          "name": "Backlog",
+          "category": "backlog"
+        },
+        "active_lock_reason": null,
+        "sub_issues_summary": {
+          "total": 0,
+          "completed": 0,
+          "percent_completed": 0
+        },
+        "issue_dependencies_summary": {
+          "blocked_by": 0,
+          "total_blocked_by": 1,
+          "blocking": 1,
+          "total_blocking": 1
+        },
+        "body": "## Scope\n\nPriority P2 (1972, Intel 8008). Reconstruct Intel's early 8008 development system in `ai_hw_engineer/system/intel_sim8_01/` (planned; does not yet exist), reusing the existing Intel 8008 SystemVerilog CPU (`design/intel_mcs8/intel_8008`).\n\nRecover the original SIM8-01 documentation, schematics, memory maps and example programs (record provenance/license; no redistribution without rights). Implement the documented: CPU subsystem, memory subsystem, address decoding, clock generation, reset circuitry, I/O interfaces, expansion interfaces, PROM/ROM loading mechanisms, and terminal interface where applicable. Distinguish the base SIM8-01 board from optional expansion hardware and complete Intel development systems; do not invent undocumented peripherals merely for convenience.\n\nClassify every hardware feature VERIFIED / CORROBORATED / INFERRED / APPROXIMATED / UNKNOWN, with unsupported behavior listed. Follow existing system repository conventions/templates; reuse shared modules rather than duplicating RTL.\n\n## Acceptance\n\n- [ ] Sourced specification (assumption ledger, exact board/revision scope, memory map, I/O decoding); dates/specifications verified against primary sources\n- [ ] Whole-system SV integration reusing tested 8008 RTL; newly discovered CPU defects reported as separate issues with regressions — do not silently modify the CPU\n- [ ] Run original Intel example programs, instruction/memory diagnostics and I/O tests, plus available historical development software; unit/system/formal/lint/synthesis as applicable\n- [ ] Browser interface for operating the board in its documented peripheral configuration, driving the RTL simulation (JS presentation/input only, never CPU/peripheral logic); historical and engineering/debug modes, modern conveniences identified. Frontend delivered functional-first, UI/UX polish as a separate blocked-by stage per spec/project_manager.md\n- [ ] report/final_report.md with exact commands/results and known limitations; progress reported by verified milestones\n\nA system is complete only with documented sources, RTL implementation, reproducible build, passing verification, historical software execution where available, working browser-over-RTL interface, and explicit limitations. Unavailable evidence/software marks the affected milestone incomplete.\n\n## History and existing evidence\n\nNo implementation exists locally or on upstream `main` as of the 2026-12-12 audit, and no prior tracking issue was found in hevangel/ai_engineer or hevangel/ai_hw_engineer. Inspect/reuse: `design/intel_mcs8/intel_8008`, `system/micral_n`, `system/scelbi_8b`, `system/altair_8800`, `system/space_invaders`; read root AGENTS.md, system templates and verification methodology first.\n\n## Related tracks\n\n- Intel MCS-8 family / 8008: https://github.com/hevangel/ai_engineer/issues/18\n- 8008 cycle-accuracy gaps: https://github.com/hevangel/ai_hw_engineer/issues/318\n- Micral N (existing 8008 system): https://github.com/hevangel/ai_engineer/issues/68\n\n## Native completion prerequisites\n\n- Blocked by https://github.com/hevangel/ai_engineer/issues/18\n\nCompletion gates are not a ban on research.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. Planned backlog: no Agent, Sprint or Start date until work actually begins. When starting, set Path to `ai_hw_engineer/system/intel_sim8_01`, record the first Start date, move Status to Researching/Building and register the working Agent. Do not fabricate specifications or results.\n",
+        "closed_by": null,
+        "reactions": {
+          "url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/448/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/448/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "pinned_comment": null
+      },
+      "comments": [],
+      "blockedBy": [
+        {
+          "repository": "hevangel/ai_engineer",
+          "number": 18,
+          "title": "[Chip] Intel MCS-8 family",
+          "state": "closed",
+          "url": "https://github.com/hevangel/ai_engineer/issues/18"
+        }
+      ],
+      "blocking": [
+        {
+          "repository": "hevangel/ai_engineer",
+          "number": 499,
+          "title": "[Program] Early Intel computer reconstruction — fill the historical gaps from Datapoint 2200 to Intel 8080",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_engineer/issues/499"
+        }
+      ],
+      "subIssues": [],
+      "parent": null,
+      "projectItem": {
+        "id": "PVTI_lAHOALQ9dM4BoWAFzhQ8uqk",
+        "path": "ai_hw_engineer/system/intel_sim8_01",
+        "repository": "https://github.com/hevangel/ai_hw_engineer",
+        "status": "Planned",
+        "title": "[System] Intel SIM8-01 — 8008 development system SV simulation and frontend",
+        "workstream": "Systems"
+      }
+    },
+    {
+      "repository": "hevangel/ai_hw_engineer",
+      "number": 449,
+      "issue": {
+        "url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/449",
+        "repository_url": "https://api.github.com/repos/hevangel/ai_hw_engineer",
+        "labels_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/449/labels{/name}",
+        "comments_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/449/comments",
+        "events_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/449/events",
+        "html_url": "https://github.com/hevangel/ai_hw_engineer/issues/449",
+        "id": 6972916991,
+        "node_id": "I_kwDOUDSvDc8AAAABn55E_w",
+        "number": 449,
+        "title": "[System] Mark-8 — 8008 SV simulation and front-panel frontend",
+        "user": {
+          "login": "hevangel",
+          "id": 11812212,
+          "node_id": "MDQ6VXNlcjExODEyMjEy",
+          "avatar_url": "https://avatars.githubusercontent.com/u/11812212?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/hevangel",
+          "html_url": "https://github.com/hevangel",
+          "followers_url": "https://api.github.com/users/hevangel/followers",
+          "following_url": "https://api.github.com/users/hevangel/following{/other_user}",
+          "gists_url": "https://api.github.com/users/hevangel/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/hevangel/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/hevangel/subscriptions",
+          "organizations_url": "https://api.github.com/users/hevangel/orgs",
+          "repos_url": "https://api.github.com/users/hevangel/repos",
+          "events_url": "https://api.github.com/users/hevangel/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/hevangel/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2026-12-12T23:48:32Z",
+        "updated_at": "2026-12-12T23:48:32Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "status": {
+          "id": 2,
+          "name": "Backlog",
+          "category": "backlog"
+        },
+        "active_lock_reason": null,
+        "sub_issues_summary": {
+          "total": 0,
+          "completed": 0,
+          "percent_completed": 0
+        },
+        "issue_dependencies_summary": {
+          "blocked_by": 0,
+          "total_blocked_by": 1,
+          "blocking": 1,
+          "total_blocking": 1
+        },
+        "body": "## Scope\n\nPriority P3 (1974, Intel 8008). Reconstruct the Mark-8 computer from the original 1974 Radio-Electronics construction articles in `ai_hw_engineer/system/mark_8/` (planned; does not yet exist), reusing the existing Intel 8008 SystemVerilog CPU (`design/intel_mcs8/intel_8008`).\n\nResearch (record provenance/license; no redistribution without rights): original Radio-Electronics articles, construction booklets, board schematics, memory expansion documentation, original example programs, optional terminal interface documentation, surviving hardware photographs/demonstrations. Verify dates/specifications against primary sources.\n\nImplement: original CPU board logic, clock/reset circuits, memory boards with original address decoding, front-panel switches and LEDs, manual memory examination/modification, documented I/O interfaces, and optional historically documented expansion hardware only.\n\nClassify every hardware feature VERIFIED / CORROBORATED / INFERRED / APPROXIMATED / UNKNOWN, with unsupported behavior listed. Follow existing system repository conventions/templates; reuse shared modules rather than duplicating RTL.\n\n## Acceptance\n\n- [ ] Sourced specification (assumption ledger, board revisions, memory map, I/O decoding)\n- [ ] Whole-system SV integration reusing tested 8008 RTL; newly discovered CPU defects reported as separate issues with regressions — do not silently modify the CPU\n- [ ] Verification: front-panel memory loading/examination, single-stepping where the original configuration supports it, program execution, reset, I/O operations, original sample programs; unit/system/formal/lint/synthesis as applicable\n- [ ] Historically styled browser front panel with interactive switches/LEDs driving the RTL simulation (JS presentation/input only, never CPU/peripheral logic); modern conveniences identified. Frontend delivered functional-first, UI/UX polish as a separate blocked-by stage per spec/project_manager.md\n- [ ] report/final_report.md with exact commands/results and known limitations; progress reported by verified milestones\n\nA system is complete only with documented sources, RTL implementation, reproducible build, passing verification, historical software execution where available, working browser-over-RTL interface, and explicit limitations. Unavailable evidence/software marks the affected milestone incomplete.\n\n## History and existing evidence\n\nNo implementation exists locally or on upstream `main` as of the 2026-12-12 audit, and no prior tracking issue was found in hevangel/ai_engineer or hevangel/ai_hw_engineer. Inspect/reuse: `design/intel_mcs8/intel_8008`, `system/micral_n`, `system/scelbi_8b`, `system/altair_8800`, `system/space_invaders`; read root AGENTS.md, system templates and verification methodology first.\n\n## Related tracks\n\n- Intel MCS-8 family / 8008: https://github.com/hevangel/ai_engineer/issues/18\n- 8008 cycle-accuracy gaps: https://github.com/hevangel/ai_hw_engineer/issues/318\n\n## Native completion prerequisites\n\n- Blocked by https://github.com/hevangel/ai_engineer/issues/18\n\nCompletion gates are not a ban on research.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. Planned backlog: no Agent, Sprint or Start date until work actually begins. When starting, set Path to `ai_hw_engineer/system/mark_8`, record the first Start date, move Status to Researching/Building and register the working Agent. Do not fabricate specifications or results.\n",
+        "closed_by": null,
+        "reactions": {
+          "url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/449/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/449/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "pinned_comment": null
+      },
+      "comments": [],
+      "blockedBy": [
+        {
+          "repository": "hevangel/ai_engineer",
+          "number": 18,
+          "title": "[Chip] Intel MCS-8 family",
+          "state": "closed",
+          "url": "https://github.com/hevangel/ai_engineer/issues/18"
+        }
+      ],
+      "blocking": [
+        {
+          "repository": "hevangel/ai_engineer",
+          "number": 499,
+          "title": "[Program] Early Intel computer reconstruction — fill the historical gaps from Datapoint 2200 to Intel 8080",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_engineer/issues/499"
+        }
+      ],
+      "subIssues": [],
+      "parent": null,
+      "projectItem": {
+        "id": "PVTI_lAHOALQ9dM4BoWAFzhQ8urE",
+        "path": "ai_hw_engineer/system/mark_8",
+        "repository": "https://github.com/hevangel/ai_hw_engineer",
+        "status": "Planned",
+        "title": "[System] Mark-8 — 8008 SV simulation and front-panel frontend",
+        "workstream": "Systems"
+      }
+    },
+    {
+      "repository": "hevangel/ai_hw_engineer",
+      "number": 450,
+      "issue": {
+        "url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/450",
+        "repository_url": "https://api.github.com/repos/hevangel/ai_hw_engineer",
+        "labels_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/450/labels{/name}",
+        "comments_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/450/comments",
+        "events_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/450/events",
+        "html_url": "https://github.com/hevangel/ai_hw_engineer/issues/450",
+        "id": 6972917171,
+        "node_id": "I_kwDOUDSvDc8AAAABn55Fsw",
+        "number": 450,
+        "title": "[System] SCELBI-8H — 8008 SV simulation, console and 8B-compatible configuration",
+        "user": {
+          "login": "hevangel",
+          "id": 11812212,
+          "node_id": "MDQ6VXNlcjExODEyMjEy",
+          "avatar_url": "https://avatars.githubusercontent.com/u/11812212?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/hevangel",
+          "html_url": "https://github.com/hevangel",
+          "followers_url": "https://api.github.com/users/hevangel/followers",
+          "following_url": "https://api.github.com/users/hevangel/following{/other_user}",
+          "gists_url": "https://api.github.com/users/hevangel/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/hevangel/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/hevangel/subscriptions",
+          "organizations_url": "https://api.github.com/users/hevangel/orgs",
+          "repos_url": "https://api.github.com/users/hevangel/repos",
+          "events_url": "https://api.github.com/users/hevangel/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/hevangel/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2026-12-12T23:48:33Z",
+        "updated_at": "2026-12-12T23:48:33Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "status": {
+          "id": 2,
+          "name": "Backlog",
+          "category": "backlog"
+        },
+        "active_lock_reason": null,
+        "sub_issues_summary": {
+          "total": 0,
+          "completed": 0,
+          "percent_completed": 0
+        },
+        "issue_dependencies_summary": {
+          "blocked_by": 1,
+          "total_blocked_by": 2,
+          "blocking": 1,
+          "total_blocking": 1
+        },
+        "body": "## Scope\n\nPriority P4 (1974, Intel 8008). Extend the existing SCELBI-8B reconstruction (`ai_hw_engineer/system/scelbi_8b/`) to support the earlier SCELBI-8H configuration — via `ai_hw_engineer/system/scelbi_8h/` (planned; does not yet exist) or a shared SCELBI implementation with separate historically accurate configuration targets. Do not create a completely duplicated implementation if differences can be represented through configuration parameters or shared modules. Preserve backward compatibility with existing SCELBI-8B tests, software and browser interface.\n\nResearch against original SCELBI documentation (record provenance/license; no redistribution without rights): exact 8H vs 8B differences in memory capacity/boards, address decoding, I/O interfaces, front-panel behavior, supported peripherals, software compatibility and expansion configurations. Note the 8B is the approximately 1975, 16 KiB profile; do not substitute the 1974 8H. Classify every feature VERIFIED / CORROBORATED / INFERRED / APPROXIMATED / UNKNOWN.\n\n## Acceptance\n\n- [ ] Sourced 8H-vs-8B difference specification (assumption ledger, memory map, I/O decoding); shared-vs-configured implementation choice recorded with rationale\n- [ ] 8H configuration implemented without exposing hardware available only on the 8B; existing 8B tests/software/browser interface still pass (run 8008/SCELBI regressions after shared changes)\n- [ ] Run original SCELBI-8H example programs and diagnostics; document software that runs on both systems vs software requiring the expanded 8B configuration\n- [ ] Browser interface for the 8H configuration driving the RTL simulation (JS presentation/input only, never CPU/peripheral logic); modern conveniences identified. Frontend delivered functional-first, UI/UX polish as a separate blocked-by stage per spec/project_manager.md\n- [ ] report/final_report.md (or scoped update) with exact commands/results and known limitations; progress reported by verified milestones\n\nA system is complete only with documented sources, RTL implementation, reproducible build, passing verification, historical software execution where available, working browser-over-RTL interface, explicit limitations, and no 8B regressions. Unavailable evidence/software marks the affected milestone incomplete.\n\n## History and existing evidence\n\nExisting implementation: https://github.com/hevangel/ai_hw_engineer/issues/86 (system/scelbi_8b; Intel 8008, 16 KiB RAM, bit-banger console, Verilator/C++ HTTP backend, browser teletype/front panel; recorded LET hang, missing paper tape, supplements, waveform/screenshot gaps remain open there). Immutable evidence: https://github.com/hevangel/ai_hw_engineer/blob/49c1bf6e7e4f4b423b26bd14ec20b0147428e09e/system/scelbi_8b/report/final_report.md. No 8H implementation or prior 8H tracking issue exists locally/on upstream `main` as of the 2026-12-12 audit. Inspect `system/scelbi_8b/` and the system templates before starting.\n\n## Related tracks\n\n- SCELBI 8B hardware: https://github.com/hevangel/ai_hw_engineer/issues/86\n- SCELBI 8B software: https://github.com/hevangel/ai_engineer/issues/343\n- SCELBI 8B FPGA: https://github.com/hevangel/ai_engineer/issues/344\n- Intel MCS-8 family / 8008: https://github.com/hevangel/ai_engineer/issues/18\n\n## Native completion prerequisites\n\n- Blocked by https://github.com/hevangel/ai_engineer/issues/18\n- Blocked by https://github.com/hevangel/ai_hw_engineer/issues/86\n\nCompletion gates are not a ban on research; the 8B gate records the shared-implementation/no-regression prerequisite.\n\n## Lifecycle\n\nFollow the owning repository AGENTS.md and ai_engineer/spec/github_issues.md. Planned backlog: no Agent, Sprint or Start date until work actually begins. When starting, set Path to the chosen `ai_hw_engineer/system/scelbi_8h` or shared SCELBI path, record the first Start date, move Status to Researching/Building and register the working Agent. Do not fabricate specifications or results.\n",
+        "closed_by": null,
+        "reactions": {
+          "url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/450/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/hevangel/ai_hw_engineer/issues/450/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "pinned_comment": null
+      },
+      "comments": [],
+      "blockedBy": [
+        {
+          "repository": "hevangel/ai_engineer",
+          "number": 18,
+          "title": "[Chip] Intel MCS-8 family",
+          "state": "closed",
+          "url": "https://github.com/hevangel/ai_engineer/issues/18"
+        },
+        {
+          "repository": "hevangel/ai_hw_engineer",
+          "number": 86,
+          "title": "[System] SCELBI 8B — 8008 SV simulation, console and FPGA handoff",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_hw_engineer/issues/86"
+        }
+      ],
+      "blocking": [
+        {
+          "repository": "hevangel/ai_engineer",
+          "number": 499,
+          "title": "[Program] Early Intel computer reconstruction — fill the historical gaps from Datapoint 2200 to Intel 8080",
+          "state": "open",
+          "url": "https://github.com/hevangel/ai_engineer/issues/499"
+        }
+      ],
+      "subIssues": [],
+      "parent": null,
+      "projectItem": {
+        "id": "PVTI_lAHOALQ9dM4BoWAFzhQ8uro",
+        "path": "ai_hw_engineer/system/scelbi_8h",
+        "repository": "https://github.com/hevangel/ai_hw_engineer",
+        "status": "Planned",
+        "title": "[System] SCELBI-8H — 8008 SV simulation, console and 8B-compatible configuration",
+        "workstream": "Systems"
+      }
+    },
+    {
       "repository": "hevangel/ai_sw_engineer",
       "number": 18,
       "issue": {
@@ -145927,7 +147021,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
@@ -146044,7 +147138,7 @@
             "external_url": "https://anthropic.com/claude-code",
             "html_url": "https://github.com/apps/claude",
             "created_at": "2025-04-30T17:54:24Z",
-            "updated_at": "2026-11-16T20:40:53Z",
+            "updated_at": "2026-12-07T20:28:10Z",
             "permissions": {
               "actions": "write",
               "administration": "read",
