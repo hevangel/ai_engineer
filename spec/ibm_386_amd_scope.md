@@ -25,9 +25,9 @@ The owner added AMD x86 history within the existing 386-generation boundary. Lat
 
 | History entries | Date shown | Evidence and qualification | Canonical issue |
 | --- | --- | --- | --- |
-| AMD 8086 and AMD 8088 | Documented by 1983 | [AMD 1983 data book](https://bitsavers.org/components/amd/_dataBooks/1983_AMD_MOS_Microprocessors_and_Peripherals.pdf), printed 2-104 and 2-136; not Intel’s original launch dates | #189 |
+| AMD 8086 and AMD 8088 | 1982 · AMD second-source introduction | Intel/AMD February 1982 second-source licensing agreement; AMD shipped licensed Am8086/Am8088 starting in 1982 (also documented in the [AMD 1983 data book](https://bitsavers.org/components/amd/_dataBooks/1983_AMD_MOS_Microprocessors_and_Peripherals.pdf), printed 2-104 and 2-136) | #189 |
 | AMD 80186 / 80188 family | 1983 catalog preview | Same book, printed 2-1, 80186 **advance information**. This dates the earliest catalog profile, not all later 80188/CMOS/Am186 variants or AMD volume production. [1987 80188 sheet](https://bitsavers.org/components/amd/x86/_dataSheets/1987_80188.pdf) is separate variant evidence | #190 |
-| AMD 80286 / Am286 | 1983 catalog preview | Same book, printed 2-54, **advance information**. Do not promote this catalog date to confirmed Am286 shipment | #191 |
+| AMD 80286 / Am286 | 1984 · Am286 introduction | 1984 Intel/AMD agreement amendment and initial Am286 shipments in 1984 (earlier 1983 catalog sheet, printed 2-54, was **advance information**) | #191 |
 | AMD Am386DX | 1991 family introduction | [AMD annual-report exhibit](https://ir.amd.com/financial-information/sec-filings/content/0000891618-94-000068/EX-13.txt) explicitly dates introduction to 1991; later speed/package photos are qualified | #192 |
 | AMD Am386SX | Documented in 1991 | [AMD Rev A SX sheet](https://www.ardent-tool.com/CPU/docs/AMD/386/386SX/15022a.pdf), March 1991. SXL/SXLV are later variant profiles | #192 |
 

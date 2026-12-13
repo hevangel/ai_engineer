@@ -285,6 +285,31 @@
       }
     },
     {
+      "id": "system_pdp7",
+      "title": "DEC PDP-7 · Am29xx reconstruction",
+      "kind": "system",
+      "company": "dec",
+      "year": 1964,
+      "dateBasis": "introduced",
+      "dateLabel": "1964 · PDP-7 introduction",
+      "dateSource": "https://en.wikipedia.org/wiki/PDP-7",
+      "era": "18",
+      "query": "PDP-7",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 468,
+        "url": "https://github.com/hevangel/ai_engineer/issues/468"
+      },
+      "description": "System · 18-bit minicomputer (planned Am29xx bit-slice reconstruction)",
+      "summary": "18-bit DEC minicomputer (planned Am29xx bit-slice SystemVerilog reconstruction)",
+      "image": {
+        "src": "images/system_pdp7.jpg",
+        "alt": "Pdp-7-oslo-2004.jpeg",
+        "representative": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Pdp-7-oslo-2004.jpeg"
+      }
+    },
+    {
       "id": "system_pdp8",
       "title": "DEC PDP-8 · Am29xx reconstruction",
       "kind": "system",
@@ -334,6 +359,31 @@
       },
       "description": "Chip family · specification, RTL & independent verification",
       "summary": "Standard 7400-series TTL logic gates, flip-flops and counters"
+    },
+    {
+      "id": "system_pdp10",
+      "title": "DEC PDP-10 · Am29xx reconstruction",
+      "kind": "system",
+      "company": "dec",
+      "year": 1966,
+      "dateBasis": "introduced",
+      "dateLabel": "1966 · PDP-10 introduction",
+      "dateSource": "https://en.wikipedia.org/wiki/PDP-10",
+      "era": "4",
+      "query": "PDP-10",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 469,
+        "url": "https://github.com/hevangel/ai_engineer/issues/469"
+      },
+      "description": "System · 36-bit mainframe (planned Am29xx bit-slice reconstruction)",
+      "summary": "36-bit DEC mainframe family (planned Am29xx bit-slice SystemVerilog reconstruction)",
+      "image": {
+        "src": "images/system_pdp10.jpg",
+        "alt": "DEC PDP-10 (DECsystem 10) mainframe computer system at Living Computer Museum (strongly edited image).jpg",
+        "representative": false,
+        "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-10_(DECsystem_10)_mainframe_computer_system_at_Living_Computer_Museum_(strongly_edited_image).jpg"
+      }
     },
     {
       "id": "amd_am9300",
@@ -400,6 +450,56 @@
             "source": "https://github.com/hevangel/ai_hw_engineer/blob/main/design/README.md"
           }
         ]
+      }
+    },
+    {
+      "id": "system_datapoint_2200",
+      "title": "Datapoint 2200",
+      "kind": "system",
+      "company": "other",
+      "year": 1970,
+      "dateBasis": "introduced",
+      "dateLabel": "1970 · Datapoint 2200 introduction",
+      "dateSource": "https://en.wikipedia.org/wiki/Datapoint_2200",
+      "era": "4",
+      "query": "Datapoint 2200",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 446,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/446"
+      },
+      "description": "System · discrete TTL processor, SV simulation and terminal frontend",
+      "summary": "Programmable terminal and desktop computer built with a discrete TTL CPU",
+      "image": {
+        "src": "images/system_datapoint_2200.jpg",
+        "alt": "Datapoint-2200.jpg",
+        "representative": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Datapoint-2200.jpg"
+      }
+    },
+    {
+      "id": "system_pdp11",
+      "title": "DEC PDP-11 · Am29xx reconstruction",
+      "kind": "system",
+      "company": "dec",
+      "year": 1970,
+      "dateBasis": "introduced",
+      "dateLabel": "1970 · PDP-11 introduction",
+      "dateSource": "https://en.wikipedia.org/wiki/PDP-11",
+      "era": "4",
+      "query": "PDP-11",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 470,
+        "url": "https://github.com/hevangel/ai_engineer/issues/470"
+      },
+      "description": "System · 16-bit minicomputer (planned Am29xx bit-slice reconstruction)",
+      "summary": "16-bit DEC minicomputer (planned Am29xx bit-slice SystemVerilog reconstruction)",
+      "image": {
+        "src": "images/system_pdp11.jpg",
+        "alt": "DEC PDP-11-40 Minicomputer, 1973, Technisches Museum Wien (edited, white background).jpg",
+        "representative": false,
+        "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-11-40_Minicomputer,_1973,_Technisches_Museum_Wien_(edited,_white_background).jpg"
       }
     },
     {
@@ -498,6 +598,31 @@
       },
       "description": "Chip family · specification, RTL & independent verification",
       "summary": "Intel's 8-bit 8008 CPU and its support chips"
+    },
+    {
+      "id": "system_intel_sim8_01",
+      "title": "Intel SIM8-01",
+      "kind": "system",
+      "company": "intel",
+      "year": 1972,
+      "dateBasis": "introduced",
+      "dateLabel": "1972 · SIM8-01 introduction",
+      "dateSource": "https://en.wikipedia.org/wiki/Intel_8008",
+      "era": "4",
+      "query": "Intel SIM8-01",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 448,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/448"
+      },
+      "description": "System · 8008 development system SV simulation and frontend",
+      "summary": "Intel MCS-8 prototyping and development board built around the 8008",
+      "image": {
+        "src": "images/system_intel_sim8_01.jpg",
+        "alt": "Intel SIM8-01, Dated 1972.jpg",
+        "representative": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Intel_SIM8-01,_Dated_1972.jpg"
+      }
     },
     {
       "id": "system_micral_n",
@@ -769,6 +894,81 @@
       "description": "Chip · Multi-chip 8-bit microprocessor built around the 3850 CPU and scratchpad register file",
       "summary": "Multi-chip 8-bit microprocessor built around the 3850 CPU and scratchpad register file",
       "dateBasis": "introduced"
+    },
+    {
+      "id": "system_mark_8",
+      "title": "Mark-8",
+      "kind": "system",
+      "company": "other",
+      "year": 1974,
+      "dateBasis": "introduced",
+      "dateLabel": "1974 · Radio-Electronics Mark-8",
+      "dateSource": "https://en.wikipedia.org/wiki/Mark-8",
+      "era": "8",
+      "query": "Mark-8",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 449,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/449"
+      },
+      "description": "System · 8008 SV simulation and front-panel frontend",
+      "summary": "Jonathan Titus 8008 hobbyist minicomputer featured in Radio-Electronics (July 1974)",
+      "image": {
+        "src": "images/system_mark_8.jpg",
+        "alt": "Mark-8-Minicomputer--Museum-Enter-6094747.jpg",
+        "representative": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Mark-8-Minicomputer--Museum-Enter-6094747.jpg"
+      }
+    },
+    {
+      "id": "system_mcm_70",
+      "title": "MCM/70",
+      "kind": "system",
+      "company": "other",
+      "year": 1974,
+      "dateBasis": "introduced",
+      "dateLabel": "1974 · MCM/70 introduction",
+      "dateSource": "https://en.wikipedia.org/wiki/MCM/70",
+      "era": "8",
+      "query": "MCM/70",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 447,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/447"
+      },
+      "description": "System · Intel 8008 SV simulation, APL interpreter and plasma display frontend",
+      "summary": "Micro Computer Machines APL workstation powered by an Intel 8008",
+      "image": {
+        "src": "images/system_mcm_70.jpg",
+        "alt": "MCM Model 70 microcomputer 1974.jpg",
+        "representative": false,
+        "source": "https://commons.wikimedia.org/wiki/File:MCM_Model_70_microcomputer_1974.jpg"
+      }
+    },
+    {
+      "id": "system_scelbi_8h",
+      "title": "SCELBI-8H",
+      "kind": "system",
+      "company": "other",
+      "year": 1974,
+      "dateBasis": "introduced",
+      "dateLabel": "1974 · SCELBI-8H introduction",
+      "dateSource": "https://en.wikipedia.org/wiki/SCELBI",
+      "era": "8",
+      "query": "SCELBI-8H",
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 450,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/450"
+      },
+      "description": "System · 8008 SV simulation, console and 8B-compatible configuration",
+      "summary": "Early 8008 kit microcomputer preceding the SCELBI-8B",
+      "image": {
+        "src": "images/system_scelbi_8h.jpg",
+        "alt": "Scelbi 8H.jpg",
+        "representative": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Scelbi_8H.jpg"
+      }
     },
     {
       "id": "mos_6502_family",
@@ -1898,6 +2098,31 @@
       "summary": "Tandy's 1977 Z80 home computer with built-in keyboard and cassette interface"
     },
     {
+      "id": "system_intel_sdk_85",
+      "title": "Intel SDK-85",
+      "kind": "system",
+      "company": "intel",
+      "year": 1977,
+      "dateBasis": "introduced",
+      "dateLabel": "1977 · SDK-85 introduction",
+      "dateSource": "https://en.wikipedia.org/wiki/Intel_8085",
+      "era": "8",
+      "query": "Intel SDK-85",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 479,
+        "url": "https://github.com/hevangel/ai_engineer/issues/479"
+      },
+      "description": "System · 8085 SV simulation, web frontend and FPGA handoff",
+      "summary": "Intel 8085 System Design Kit single-board trainer with hex keypad and LED display",
+      "image": {
+        "src": "images/system_intel_sdk_85.jpg",
+        "alt": "Intel SDK-85 8085 System Design Kit single-board microcomputer",
+        "representative": false,
+        "source": "https://www.oldcomputermuseum.com/sdk-85/sdk-85.jpg"
+      }
+    },
+    {
       "id": "amd_am9517",
       "title": "AMD Am9517",
       "kind": "chip",
@@ -2715,6 +2940,58 @@
       }
     },
     {
+      "id": "amd_8086",
+      "title": "AMD 8086",
+      "kind": "chip",
+      "company": "amd",
+      "year": 1982,
+      "dateLabel": "1982 · AMD second-source introduction",
+      "dateSource": "https://en.wikipedia.org/wiki/Intel_8086",
+      "era": "16",
+      "query": "AMD 8086",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 189,
+        "url": "https://github.com/hevangel/ai_engineer/issues/189"
+      },
+      "description": "16-bit x86 · 16-bit external data bus",
+      "dateBasis": "introduced",
+      "dateNote": "AMD signed its second-source licensing agreement with Intel in February 1982 and began shipping licensed Am8086 processors in 1982.",
+      "image": {
+        "src": "images/amd_8086.jpg",
+        "alt": "Ic-photo-AMD--P8086-2--(8086-CPU).JPG",
+        "representative": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Ic-photo-AMD--P8086-2--(8086-CPU).JPG"
+      },
+      "summary": "AMD's version of the Intel 8086 16-bit CPU"
+    },
+    {
+      "id": "amd_8088",
+      "title": "AMD 8088",
+      "kind": "chip",
+      "company": "amd",
+      "year": 1982,
+      "dateLabel": "1982 · AMD second-source introduction",
+      "dateSource": "https://en.wikipedia.org/wiki/Intel_8088",
+      "era": "16",
+      "query": "AMD 8088",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 189,
+        "url": "https://github.com/hevangel/ai_engineer/issues/189"
+      },
+      "description": "16-bit x86 · 8-bit external data bus",
+      "dateBasis": "introduced",
+      "dateNote": "AMD signed its second-source licensing agreement with Intel in February 1982 and began shipping licensed Am8088 processors in 1982.",
+      "image": {
+        "src": "images/amd_8088.png",
+        "alt": "Ic-photo-AMD--P8088-2-(8088-CPU).png",
+        "representative": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Ic-photo-AMD--P8088-2-(8088-CPU).png"
+      },
+      "summary": "AMD's version of the Intel 8088 CPU"
+    },
+    {
       "id": "system_c64",
       "title": "Commodore 64",
       "kind": "system",
@@ -2787,84 +3064,6 @@
         "caption": "AMD R80186-6/B4, shown in its ceramic leadless package."
       },
       "summary": "AMD's 80186 and 80188 16-bit CPUs with built-in peripherals"
-    },
-    {
-      "id": "amd_80286",
-      "title": "AMD 80286 / Am286",
-      "kind": "chip",
-      "company": "amd",
-      "year": 1983,
-      "dateLabel": "1983 · AMD catalog preview",
-      "dateSource": "https://bitsavers.org/components/amd/_dataBooks/1983_AMD_MOS_Microprocessors_and_Peripherals.pdf",
-      "era": "16",
-      "query": "AMD 80286 / Am286",
-      "issue": {
-        "repo": "hevangel/ai_engineer",
-        "number": 191,
-        "url": "https://github.com/hevangel/ai_engineer/issues/191"
-      },
-      "description": "Protected-mode x86 · vendor and revision profiles",
-      "dateBasis": "preview",
-      "dateNote": "AMD’s 1983 catalog includes 80286 advance information at printed page 2-54. This is a catalog-preview date, not a confirmed production or shipment date for every Am286 revision.",
-      "image": {
-        "src": "images/amd_80286.jpg",
-        "alt": "AMD 80286 12S CPU.jpg",
-        "representative": false,
-        "source": "https://commons.wikimedia.org/wiki/File:AMD_80286_12S_CPU.jpg"
-      },
-      "summary": "AMD's version of Intel's 80286 16-bit CPU"
-    },
-    {
-      "id": "amd_8086",
-      "title": "AMD 8086",
-      "kind": "chip",
-      "company": "amd",
-      "year": 1983,
-      "dateLabel": "Documented by 1983",
-      "dateSource": "https://bitsavers.org/components/amd/_dataBooks/1983_AMD_MOS_Microprocessors_and_Peripherals.pdf",
-      "era": "16",
-      "query": "AMD 8086",
-      "issue": {
-        "repo": "hevangel/ai_engineer",
-        "number": 189,
-        "url": "https://github.com/hevangel/ai_engineer/issues/189"
-      },
-      "description": "16-bit x86 · 16-bit external data bus",
-      "dateBasis": "documented",
-      "dateNote": "AMD’s 1983 data book documents the 8086 at printed page 2-104. This is an availability/documentation bound, not Intel’s 1978 launch date or an exact AMD first shipment.",
-      "image": {
-        "src": "images/amd_8086.jpg",
-        "alt": "Ic-photo-AMD--P8086-2--(8086-CPU).JPG",
-        "representative": false,
-        "source": "https://commons.wikimedia.org/wiki/File:Ic-photo-AMD--P8086-2--(8086-CPU).JPG"
-      },
-      "summary": "AMD's version of the Intel 8086 16-bit CPU"
-    },
-    {
-      "id": "amd_8088",
-      "title": "AMD 8088",
-      "kind": "chip",
-      "company": "amd",
-      "year": 1983,
-      "dateLabel": "Documented by 1983",
-      "dateSource": "https://bitsavers.org/components/amd/_dataBooks/1983_AMD_MOS_Microprocessors_and_Peripherals.pdf",
-      "era": "16",
-      "query": "AMD 8088",
-      "issue": {
-        "repo": "hevangel/ai_engineer",
-        "number": 189,
-        "url": "https://github.com/hevangel/ai_engineer/issues/189"
-      },
-      "description": "16-bit x86 · 8-bit external data bus",
-      "dateBasis": "documented",
-      "dateNote": "AMD’s 1983 data book documents the 8088 at printed page 2-136. Keep the AMD-specific bound separate from Intel’s original introduction and from any factory IBM CPU claim.",
-      "image": {
-        "src": "images/amd_8088.png",
-        "alt": "Ic-photo-AMD--P8088-2-(8088-CPU).png",
-        "representative": false,
-        "source": "https://commons.wikimedia.org/wiki/File:Ic-photo-AMD--P8088-2-(8088-CPU).png"
-      },
-      "summary": "AMD's version of the Intel 8088 CPU"
     },
     {
       "id": "apple_iie_iou",
@@ -3089,6 +3288,32 @@
         "source": "https://commons.wikimedia.org/wiki/File:Nintendo_Entertainment_System_-_Mattel_Version_(42532353740).jpg"
       },
       "summary": "Nintendo's 8-bit console, sold as the Famicom in Japan"
+    },
+    {
+      "id": "amd_80286",
+      "title": "AMD 80286 / Am286",
+      "kind": "chip",
+      "company": "amd",
+      "year": 1984,
+      "dateLabel": "1984 · Am286 introduction",
+      "dateSource": "https://en.wikipedia.org/wiki/Intel_80286",
+      "era": "16",
+      "query": "AMD 80286 / Am286",
+      "issue": {
+        "repo": "hevangel/ai_engineer",
+        "number": 191,
+        "url": "https://github.com/hevangel/ai_engineer/issues/191"
+      },
+      "description": "Protected-mode x86 · vendor and revision profiles",
+      "dateBasis": "introduced",
+      "dateNote": "AMD and Intel amended their cross-licensing agreement in 1984 to cover the 80286, and AMD began shipping Am286 processors in 1984 (earlier 1983 catalog sheets were advance information).",
+      "image": {
+        "src": "images/amd_80286.jpg",
+        "alt": "AMD 80286 12S CPU.jpg",
+        "representative": false,
+        "source": "https://commons.wikimedia.org/wiki/File:AMD_80286_12S_CPU.jpg"
+      },
+      "summary": "AMD's version of Intel's 80286 16-bit CPU"
     },
     {
       "id": "pc_at_glue",

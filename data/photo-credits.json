@@ -2578,5 +2578,112 @@
     "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/3/37/Zilog_Z8_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
     "representative": false
+  },
+  "system_pdp7": {
+    "curated": true,
+    "title": "File:Pdp-7-oslo-2004.jpeg",
+    "creator": "No machine-readable author provided. Matiashf assumed (based on copyright claims).",
+    "credit": "No machine-readable source provided. Own work assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pdp-7-oslo-2004.jpeg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Pdp-7-oslo-2004.jpeg/960px-Pdp-7-oslo-2004.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": false
+  },
+  "system_pdp10": {
+    "curated": true,
+    "title": "File:DEC PDP-10 (DECsystem 10) mainframe computer system at Living Computer Museum (strongly edited image).jpg",
+    "creator": "Joe Mabel",
+    "credit": "Photo by Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-10_(DECsystem_10)_mainframe_computer_system_at_Living_Computer_Museum_(strongly_edited_image).jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/DEC_PDP-10_%28DECsystem_10%29_mainframe_computer_system_at_Living_Computer_Museum_%28strongly_edited_image%29.jpg/960px-DEC_PDP-10_%28DECsystem_10%29_mainframe_computer_system_at_Living_Computer_Museum_%28strongly_edited_image%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": false
+  },
+  "system_datapoint_2200": {
+    "curated": true,
+    "title": "File:Datapoint-2200.jpg",
+    "creator": "KenShirriff",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Datapoint-2200.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Datapoint-2200.jpg/960px-Datapoint-2200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": false
+  },
+  "system_pdp11": {
+    "curated": true,
+    "title": "File:DEC PDP-11-40 Minicomputer, 1973, Technisches Museum Wien (edited, white background).jpg",
+    "creator": "Jeff Keyzer",
+    "credit": "https://www.flickr.com/photos/mightyohm/3859667225/",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-11-40_Minicomputer,_1973,_Technisches_Museum_Wien_(edited,_white_background).jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/DEC_PDP-11-40_Minicomputer%2C_1973%2C_Technisches_Museum_Wien_%28edited%2C_white_background%29.jpg/960px-DEC_PDP-11-40_Minicomputer%2C_1973%2C_Technisches_Museum_Wien_%28edited%2C_white_background%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": false
+  },
+  "system_intel_sim8_01": {
+    "curated": true,
+    "title": "File:Intel SIM8-01, Dated 1972.jpg",
+    "creator": "James007Brown",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Intel_SIM8-01,_Dated_1972.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Intel_SIM8-01%2C_Dated_1972.jpg/960px-Intel_SIM8-01%2C_Dated_1972.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": false
+  },
+  "system_mark_8": {
+    "curated": true,
+    "title": "File:Mark-8-Minicomputer--Museum-Enter-6094747.jpg",
+    "creator": "Bobo11",
+    "credit": "Own work",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mark-8-Minicomputer--Museum-Enter-6094747.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Mark-8-Minicomputer--Museum-Enter-6094747.jpg/960px-Mark-8-Minicomputer--Museum-Enter-6094747.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": false
+  },
+  "system_mcm_70": {
+    "curated": true,
+    "title": "File:MCM Model 70 microcomputer 1974.jpg",
+    "creator": "Nash Gordon",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MCM_Model_70_microcomputer_1974.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/MCM_Model_70_microcomputer_1974.jpg/960px-MCM_Model_70_microcomputer_1974.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": false
+  },
+  "system_scelbi_8h": {
+    "curated": true,
+    "title": "File:Scelbi 8H.jpg",
+    "creator": "Unknown",
+    "credit": "",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Scelbi_8H.jpg",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/5/59/Scelbi_8H.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": false
+  },
+  "system_intel_sdk_85": {
+    "curated": true,
+    "title": "Intel SDK-85",
+    "creator": "Old Computer Museum",
+    "credit": "Old Computer Museum",
+    "license": "Unspecified (web reference)",
+    "source": "https://www.oldcomputermuseum.com/sdk-85/sdk-85.jpg",
+    "downloadedFrom": "https://www.oldcomputermuseum.com/sdk-85/sdk-85.jpg",
+    "changes": "Downloaded unmodified; displayed with contain sizing.",
+    "representative": false
   }
 }

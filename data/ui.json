@@ -343,7 +343,10 @@
       "amd_am9102",
       "amd_am29xx",
       "amd_am27xx",
-      "amd_am28xx"
+      "amd_am28xx",
+      "system_datapoint_2200",
+      "system_pdp11",
+      "system_pdp10"
     ]
   },
   "hidden": {

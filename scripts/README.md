@@ -7,6 +7,8 @@ All commands run from the repository root with Node.js 22 or newer. No packages 
 | `node scripts/render-site.mjs` | Generate the static HTML shell from `templates/index.html` and `data/ui.json`; `--check` detects a stale page. |
 | `node scripts/publish-pages.mjs --ref HEAD` | Preview the committed static snapshot; add `--publish` only for an authorized release to `gh-pages`. |
 | `node scripts/serve.mjs` | Serve only the website files on `127.0.0.1:4173`; set `PORT` to choose another port. |
+| `node scripts/check-submodules.mjs` | Report dirty or uninitialized submodule worktrees; exits nonzero if any are found. |
+| `node scripts/update-submodules.mjs` | Update every submodule checkout to its remote `main` tip. Requires every submodule initialized, all submodule worktrees clean and all remotes to have a `main` branch; prefetches all tips before changing checkouts. Does not stage the root repository's updated submodule pointers. |
 | `node scripts/sync-timeline.mjs` | Refresh status JSON from the local issue cache (`github_issues/ai_engineer-issues.json`), including project Status and Path. Makes no GitHub issue or project calls; refresh the cache first with `dump-github-issues.mjs`. The implementation-path check still calls the repository contents API. |
 | `node scripts/sync-timeline.mjs --project 1` | Refused: project fields come from the cache now. Refresh it with `dump-github-issues.mjs`. |
 | `node scripts/sync-timeline.mjs --paths-only` | Refresh only each entry's project Path (`implementationPath`/`implementationUrl`) from the cache; stages and timestamps stay unchanged. |
