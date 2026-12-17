@@ -352,3 +352,6 @@
 [submodule "reverse-distill-computer-textbooks-repos/computer_arithmetic"]
 	path = reverse-distill-computer-textbooks-repos/computer_arithmetic
 	url = https://github.com/reverse-distill-computer-textbooks/computer_arithmetic.git
+[submodule "x86_evolution"]
+	path = x86_evolution
+	url = https://github.com/hevangel/x86_evolution.git

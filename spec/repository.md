@@ -28,6 +28,7 @@ All changes to this repository are made by AI coding agents. Humans do not edit 
 | `ai_fpga_engineer/` | FPGA designs, implementation, and verification |
 | `hdl-workbench/` | Browser-based HDL workbench and its implementation |
 | `e1647-rs/` | Experimental IEEE 1647 e-language Rust tooling, tokenizer and future language/simulator integration |
+| `x86_evolution/` | Static guide to x86 pin, instruction, and feature changes; owned by that repository |
 | `learning/` | Pinned textbook study/reference repositories and their local index |
 | `spec/` | Repository governance, website maintenance, cross-project roadmap, project manager instructions and dependency inventory |
 | `.gitmodules` | Canonical submodule URLs; the root Git tree pins each submodule commit |
