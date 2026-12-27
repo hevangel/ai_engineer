@@ -1259,6 +1259,90 @@
       "target": "system_intel_sdk_85",
       "type": "required",
       "note": "Intel 8085 CPU"
+    },
+    {
+      "source": "card_ibm_mda",
+      "target": "system_ibm_pc",
+      "type": "bus",
+      "note": "Historical 8-bit ISA display adapter compatibility."
+    },
+    {
+      "source": "card_hercules_hgc",
+      "target": "system_ibm_pc",
+      "type": "bus",
+      "note": "Historical 8-bit ISA display adapter compatibility."
+    },
+    {
+      "source": "card_ibm_pgc",
+      "target": "system_ibm_pc_xt_5160",
+      "type": "bus",
+      "note": "Historical 8-bit ISA display adapter compatibility."
+    },
+    {
+      "source": "card_ati_graphics_solution",
+      "target": "system_ibm_pc_xt_5160",
+      "type": "bus",
+      "note": "Historical ISA display adapter compatibility."
+    },
+    {
+      "source": "card_ati_ega_wonder",
+      "target": "system_ibm_at_5170",
+      "type": "bus",
+      "note": "Historical ISA display adapter compatibility."
+    },
+    {
+      "source": "card_ati_vga_wonder",
+      "target": "system_ibm_at_5170",
+      "type": "bus",
+      "note": "Historical ISA display adapter compatibility."
+    },
+    {
+      "source": "card_ati_mach8",
+      "target": "system_deskpro_386",
+      "type": "bus",
+      "note": "Historical ISA display adapter compatibility."
+    },
+    {
+      "source": "card_roland_scc_1",
+      "target": "system_ibm_at_5170",
+      "evidence": "https://github.com/hevangel/ai_hw_engineer/issues/550",
+      "note": "Planned ISA expansion profile. Exact card revision, resource settings and software must be qualified; not a factory-installed part or a base-machine POST prerequisite.",
+      "type": "optional"
+    },
+    {
+      "source": "card_roland_scc_1",
+      "target": "system_deskpro_386",
+      "evidence": "https://github.com/hevangel/ai_hw_engineer/issues/550",
+      "note": "Planned ISA expansion profile. Exact card revision, resource settings and software must be qualified; not a factory-installed part or a base-machine POST prerequisite.",
+      "type": "optional"
+    },
+    {
+      "source": "card_adlib_gold",
+      "target": "system_ibm_at_5170",
+      "evidence": "https://github.com/hevangel/ai_hw_engineer/issues/548",
+      "note": "Planned ISA expansion profile. Exact card revision, resource settings and software must be qualified; not a factory-installed part or a base-machine POST prerequisite.",
+      "type": "optional"
+    },
+    {
+      "source": "card_adlib_gold",
+      "target": "system_deskpro_386",
+      "evidence": "https://github.com/hevangel/ai_hw_engineer/issues/548",
+      "note": "Planned ISA expansion profile. Exact card revision, resource settings and software must be qualified; not a factory-installed part or a base-machine POST prerequisite.",
+      "type": "optional"
+    },
+    {
+      "source": "card_gravis_ultrasound",
+      "target": "system_ibm_at_5170",
+      "evidence": "https://github.com/hevangel/ai_hw_engineer/issues/551",
+      "note": "Planned ISA expansion profile. Exact card revision, resource settings and software must be qualified; not a factory-installed part or a base-machine POST prerequisite.",
+      "type": "optional"
+    },
+    {
+      "source": "card_gravis_ultrasound",
+      "target": "system_deskpro_386",
+      "evidence": "https://github.com/hevangel/ai_hw_engineer/issues/551",
+      "note": "Planned ISA expansion profile. Exact card revision, resource settings and software must be qualified; not a factory-installed part or a base-machine POST prerequisite.",
+      "type": "optional"
     }
   ]
 }

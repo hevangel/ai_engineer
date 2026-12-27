@@ -1,6 +1,49 @@
 const PAGE_SIZE = 50;
+const THEME_STORAGE_KEY = 'ai-engineer-issue-dashboard-theme';
 const state = {offset: 0, total: 0, selected: null, rows: [], timer: null};
 const $ = (selector) => document.querySelector(selector);
+
+function getSavedTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    return saved === 'light' || saved === 'dark' ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function getPreferredTheme() {
+  const saved = getSavedTheme();
+  if (saved) return saved;
+  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
+
+function applyTheme(theme) {
+  const next = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) meta.setAttribute('content', next);
+  const toggle = $('#theme-toggle');
+  if (toggle) {
+    const isLight = next === 'light';
+    const label = isLight ? 'Switch to dark theme' : 'Switch to light theme';
+    toggle.textContent = isLight ? '☾' : '☀';
+    toggle.title = label;
+    toggle.setAttribute('aria-label', label);
+    toggle.setAttribute('aria-pressed', String(isLight));
+  }
+}
+
+function toggleTheme() {
+  const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  const next = current === 'light' ? 'dark' : 'light';
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, next);
+  } catch {
+    // Ignore storage errors in restricted browsing contexts.
+  }
+  applyTheme(next);
+}
 
 function escapeDate(value) {
   if (!value) return '—';
@@ -174,8 +217,23 @@ function renderRelationships(record) {
   let count = 0;
   for (const [label, items] of sections) {
     for (const item of items) {
-      const row = document.createElement('div');
-      row.className = 'relationship';
+      const canSelect = Boolean(item.repository && item.number);
+      const row = document.createElement(canSelect || item.url ? 'a' : 'div');
+      row.className = canSelect || item.url ? 'relationship relationship-link' : 'relationship';
+      if (row.tagName === 'A') {
+        row.href = item.url || '#';
+        if (item.url) {
+          row.target = '_blank';
+          row.rel = 'noreferrer';
+        }
+        if (canSelect) {
+          row.addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            event.preventDefault();
+            selectIssue(item.repository, item.number);
+          });
+        }
+      }
       const type = document.createElement('strong');
       type.textContent = `${label} · `;
       const text = document.createElement('span');
@@ -234,6 +292,7 @@ async function selectIssue(repository, number) {
     const issue = record.issue || {};
     $('#empty-detail').classList.add('hidden');
     $('#issue-detail').classList.remove('hidden');
+    $('#detail-panel').scrollTop = 0;
     $('#detail-key').textContent = `${repository}#${number} · ${issue.state || 'unknown'}`;
     $('#detail-title').textContent = issue.title || '(untitled issue)';
     const link = $('#github-link');
@@ -290,6 +349,10 @@ $('#next-page').addEventListener('click', () => {
   scheduleSearch(false);
 });
 $('#refresh-button').addEventListener('click', reloadAll);
+$('#theme-toggle')?.addEventListener('click', toggleTheme);
+window.matchMedia?.('(prefers-color-scheme: light)').addEventListener('change', event => {
+  if (!getSavedTheme()) applyTheme(event.matches ? 'light' : 'dark');
+});
 document.addEventListener('keydown', event => {
   if (event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
     event.preventDefault();
@@ -301,4 +364,5 @@ document.addEventListener('keydown', event => {
   }
 });
 
+applyTheme(getPreferredTheme());
 reloadAll();

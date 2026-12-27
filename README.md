@@ -65,6 +65,8 @@ The website reads a checked-in snapshot of GitHub issue/project metadata. It doe
 | [HDL Workbench](https://github.com/hevangel/hdl-workbench) | The working HDL development environment, integrating Xezim simulation and Surfer waveforms |
 | [e1647-rs](https://github.com/hevangel/e1647-rs) | Experimental Rust tooling for the IEEE 1647 e verification language; tokenizer and CLI starter, with parsing and execution planned |
 | [x86 evolution](https://github.com/hevangel/x86_evolution) ([site](https://hevangel.github.io/x86_evolution/)) | Static guide to x86 pin, instruction, and feature changes from the 8080 through current Intel and AMD chips |
+| [Bus evolution](https://github.com/hevangel/bus-evolution) ([site](https://hevangel.github.io/bus-evolution/)) | Interactive static page tracing computer bus architectures from 1960s mainframe I/O channels to modern coherent serial interconnects |
+| [Display evolution](https://github.com/hevangel/display-evolution) ([site](https://hevangel.github.io/display-evolution/)) | Interactive static tutorial on computer display hardware and signaling protocols from CRTs to OLED/MicroLED, DisplayPort and HDMI |
 
 AI Engineer is the umbrella website and shared roadmap. The existing projects keep their own repositories and histories and are included here as pinned Git submodules. The timeline presents the work; it does not run the chip simulators itself.
 

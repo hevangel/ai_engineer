@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <title>AI Engineer · Issue cache</title>
+  <script>try{const t=localStorage.getItem('ai-engineer-issue-dashboard-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch{}</script>
   <link rel="stylesheet" href="/assets/dashboard.css">
   <script src="/assets/dashboard.js" defer></script>
 </head>
@@ -17,6 +18,7 @@
       </a>
       <div class="topbar-meta">
         <span class="local-badge"><i aria-hidden="true"></i>Local snapshot</span>
+        <button class="icon-button" id="theme-toggle" type="button" title="Switch to light theme" aria-label="Switch to light theme" aria-pressed="false">☀</button>
         <button class="icon-button" id="refresh-button" type="button" title="Reload the cache view" aria-label="Reload the cache view">↻</button>
       </div>
     </header>

@@ -355,3 +355,27 @@
 [submodule "x86_evolution"]
 	path = x86_evolution
 	url = https://github.com/hevangel/x86_evolution.git
+[submodule "reverse-distill-computer-textbooks-repos/computer_networking_a_top_down_approach"]
+	path = reverse-distill-computer-textbooks-repos/computer_networking_a_top_down_approach
+	url = https://github.com/reverse-distill-computer-textbooks/computer_networking_a_top_down_approach.git
+[submodule "reverse-distill-computer-textbooks-repos/concrete_mathematics"]
+	path = reverse-distill-computer-textbooks-repos/concrete_mathematics
+	url = https://github.com/reverse-distill-computer-textbooks/concrete_mathematics.git
+[submodule "reverse-distill-computer-textbooks-repos/database_system_concepts"]
+	path = reverse-distill-computer-textbooks-repos/database_system_concepts
+	url = https://github.com/reverse-distill-computer-textbooks/database_system_concepts.git
+[submodule "reverse-distill-computer-textbooks-repos/modern_operating_systems"]
+	path = reverse-distill-computer-textbooks-repos/modern_operating_systems
+	url = https://github.com/reverse-distill-computer-textbooks/modern_operating_systems.git
+[submodule "reverse-distill-computer-textbooks-repos/operating_system_concepts"]
+	path = reverse-distill-computer-textbooks-repos/operating_system_concepts
+	url = https://github.com/reverse-distill-computer-textbooks/operating_system_concepts.git
+[submodule "reverse-distill-computer-textbooks-repos/reverse-distill-computer-textbooks.github.io"]
+	path = reverse-distill-computer-textbooks-repos/reverse-distill-computer-textbooks.github.io
+	url = https://github.com/reverse-distill-computer-textbooks/reverse-distill-computer-textbooks.github.io.git
+[submodule "bus-evolution"]
+	path = bus-evolution
+	url = https://github.com/hevangel/bus-evolution.git
+[submodule "display-evolution"]
+	path = display-evolution
+	url = https://github.com/hevangel/display-evolution.git

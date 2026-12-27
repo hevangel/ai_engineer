@@ -392,7 +392,8 @@
       "amd_80186",
       "chip_altera_ep300_uv_erasable_programmable_logic_device",
       "chip_altera_ep600_uv_erasable_programmable_logic_device",
-      "chip_lattice_gal16v8_electrically_reprogrammable_logic"
+      "chip_lattice_gal16v8_electrically_reprogrammable_logic",
+      "chip_intel_80186"
     ]
   },
   "lineageLinks": [
