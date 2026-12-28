@@ -11,7 +11,7 @@
   "siteLabel": "Read the tutorial",
   "repoLabel": "Source on GitHub",
   "ideasLabel": "See the list of tutorial ideas on GitHub",
-  "ideasUrl": "https://github.com/hevangel/ai_engineer/issues?q=is%3Aissue+%22Evolution+tutorials%3A+idea+list%22",
+  "ideasUrl": "https://github.com/hevangel/ai_engineer/issues/524",
   "tutorials": [
     {
       "title": "x86 evolution",
