@@ -379,3 +379,300 @@
 [submodule "display-evolution"]
 	path = display-evolution
 	url = https://github.com/hevangel/display-evolution.git
+[submodule "reverse-distill-computer-textbooks-repos/a_course_in_number_theory_and_cryptography"]
+	path = reverse-distill-computer-textbooks-repos/a_course_in_number_theory_and_cryptography
+	url = https://github.com/reverse-distill-computer-textbooks/a_course_in_number_theory_and_cryptography.git
+[submodule "reverse-distill-computer-textbooks-repos/a_first_course_in_abstract_algebra"]
+	path = reverse-distill-computer-textbooks-repos/a_first_course_in_abstract_algebra
+	url = https://github.com/reverse-distill-computer-textbooks/a_first_course_in_abstract_algebra.git
+[submodule "reverse-distill-computer-textbooks-repos/a_guide_to_expert_systems"]
+	path = reverse-distill-computer-textbooks-repos/a_guide_to_expert_systems
+	url = https://github.com/reverse-distill-computer-textbooks/a_guide_to_expert_systems.git
+[submodule "reverse-distill-computer-textbooks-repos/abstract_algebra_dummit_foote"]
+	path = reverse-distill-computer-textbooks-repos/abstract_algebra_dummit_foote
+	url = https://github.com/reverse-distill-computer-textbooks/abstract_algebra_dummit_foote.git
+[submodule "reverse-distill-computer-textbooks-repos/adaptation_in_natural_and_artificial_systems"]
+	path = reverse-distill-computer-textbooks-repos/adaptation_in_natural_and_artificial_systems
+	url = https://github.com/reverse-distill-computer-textbooks/adaptation_in_natural_and_artificial_systems.git
+[submodule "reverse-distill-computer-textbooks-repos/an_introduction_to_computational_learning_theory"]
+	path = reverse-distill-computer-textbooks-repos/an_introduction_to_computational_learning_theory
+	url = https://github.com/reverse-distill-computer-textbooks/an_introduction_to_computational_learning_theory.git
+[submodule "reverse-distill-computer-textbooks-repos/an_introduction_to_genetic_algorithms"]
+	path = reverse-distill-computer-textbooks-repos/an_introduction_to_genetic_algorithms
+	url = https://github.com/reverse-distill-computer-textbooks/an_introduction_to_genetic_algorithms.git
+[submodule "reverse-distill-computer-textbooks-repos/an_introduction_to_probability_theory_and_its_applications"]
+	path = reverse-distill-computer-textbooks-repos/an_introduction_to_probability_theory_and_its_applications
+	url = https://github.com/reverse-distill-computer-textbooks/an_introduction_to_probability_theory_and_its_applications.git
+[submodule "reverse-distill-computer-textbooks-repos/artificial_intelligence_a_new_synthesis"]
+	path = reverse-distill-computer-textbooks-repos/artificial_intelligence_a_new_synthesis
+	url = https://github.com/reverse-distill-computer-textbooks/artificial_intelligence_a_new_synthesis.git
+[submodule "reverse-distill-computer-textbooks-repos/artificial_intelligence_rich"]
+	path = reverse-distill-computer-textbooks-repos/artificial_intelligence_rich
+	url = https://github.com/reverse-distill-computer-textbooks/artificial_intelligence_rich.git
+[submodule "reverse-distill-computer-textbooks-repos/artificial_intelligence_winston"]
+	path = reverse-distill-computer-textbooks-repos/artificial_intelligence_winston
+	url = https://github.com/reverse-distill-computer-textbooks/artificial_intelligence_winston.git
+[submodule "reverse-distill-computer-textbooks-repos/automated_planning_and_acting"]
+	path = reverse-distill-computer-textbooks-repos/automated_planning_and_acting
+	url = https://github.com/reverse-distill-computer-textbooks/automated_planning_and_acting.git
+[submodule "reverse-distill-computer-textbooks-repos/automated_planning_theory_and_practice"]
+	path = reverse-distill-computer-textbooks-repos/automated_planning_theory_and_practice
+	url = https://github.com/reverse-distill-computer-textbooks/automated_planning_theory_and_practice.git
+[submodule "reverse-distill-computer-textbooks-repos/automated_reasoning_introduction_and_applications"]
+	path = reverse-distill-computer-textbooks-repos/automated_reasoning_introduction_and_applications
+	url = https://github.com/reverse-distill-computer-textbooks/automated_reasoning_introduction_and_applications.git
+[submodule "reverse-distill-computer-textbooks-repos/bayesian_networks_and_decision_graphs"]
+	path = reverse-distill-computer-textbooks-repos/bayesian_networks_and_decision_graphs
+	url = https://github.com/reverse-distill-computer-textbooks/bayesian_networks_and_decision_graphs.git
+[submodule "reverse-distill-computer-textbooks-repos/building_expert_systems"]
+	path = reverse-distill-computer-textbooks-repos/building_expert_systems
+	url = https://github.com/reverse-distill-computer-textbooks/building_expert_systems.git
+[submodule "reverse-distill-computer-textbooks-repos/c45_programs_for_machine_learning"]
+	path = reverse-distill-computer-textbooks-repos/c45_programs_for_machine_learning
+	url = https://github.com/reverse-distill-computer-textbooks/c45_programs_for_machine_learning.git
+[submodule "reverse-distill-computer-textbooks-repos/causality_models_reasoning_and_inference"]
+	path = reverse-distill-computer-textbooks-repos/causality_models_reasoning_and_inference
+	url = https://github.com/reverse-distill-computer-textbooks/causality_models_reasoning_and_inference.git
+[submodule "reverse-distill-computer-textbooks-repos/common_lisp_the_language"]
+	path = reverse-distill-computer-textbooks-repos/common_lisp_the_language
+	url = https://github.com/reverse-distill-computer-textbooks/common_lisp_the_language.git
+[submodule "reverse-distill-computer-textbooks-repos/communication_systems_haykin"]
+	path = reverse-distill-computer-textbooks-repos/communication_systems_haykin
+	url = https://github.com/reverse-distill-computer-textbooks/communication_systems_haykin.git
+[submodule "reverse-distill-computer-textbooks-repos/computational_intelligence_a_logical_approach"]
+	path = reverse-distill-computer-textbooks-repos/computational_intelligence_a_logical_approach
+	url = https://github.com/reverse-distill-computer-textbooks/computational_intelligence_a_logical_approach.git
+[submodule "reverse-distill-computer-textbooks-repos/computer_networks"]
+	path = reverse-distill-computer-textbooks-repos/computer_networks
+	url = https://github.com/reverse-distill-computer-textbooks/computer_networks.git
+[submodule "reverse-distill-computer-textbooks-repos/constraint_processing"]
+	path = reverse-distill-computer-textbooks-repos/constraint_processing
+	url = https://github.com/reverse-distill-computer-textbooks/constraint_processing.git
+[submodule "reverse-distill-computer-textbooks-repos/data_compression_the_complete_reference"]
+	path = reverse-distill-computer-textbooks-repos/data_compression_the_complete_reference
+	url = https://github.com/reverse-distill-computer-textbooks/data_compression_the_complete_reference.git
+[submodule "reverse-distill-computer-textbooks-repos/decision_procedures"]
+	path = reverse-distill-computer-textbooks-repos/decision_procedures
+	url = https://github.com/reverse-distill-computer-textbooks/decision_procedures.git
+[submodule "reverse-distill-computer-textbooks-repos/digital_communications_proakis"]
+	path = reverse-distill-computer-textbooks-repos/digital_communications_proakis
+	url = https://github.com/reverse-distill-computer-textbooks/digital_communications_proakis.git
+[submodule "reverse-distill-computer-textbooks-repos/digital_communications_sklar"]
+	path = reverse-distill-computer-textbooks-repos/digital_communications_sklar
+	url = https://github.com/reverse-distill-computer-textbooks/digital_communications_sklar.git
+[submodule "reverse-distill-computer-textbooks-repos/digital_integrated_circuits_2e"]
+	path = reverse-distill-computer-textbooks-repos/digital_integrated_circuits_2e
+	url = https://github.com/reverse-distill-computer-textbooks/digital_integrated_circuits_2e.git
+[submodule "reverse-distill-computer-textbooks-repos/digital_signal_processing_proakis_manolakis"]
+	path = reverse-distill-computer-textbooks-repos/digital_signal_processing_proakis_manolakis
+	url = https://github.com/reverse-distill-computer-textbooks/digital_signal_processing_proakis_manolakis.git
+[submodule "reverse-distill-computer-textbooks-repos/digital_systems_testing_and_testable_design"]
+	path = reverse-distill-computer-textbooks-repos/digital_systems_testing_and_testable_design
+	url = https://github.com/reverse-distill-computer-textbooks/digital_systems_testing_and_testable_design.git
+[submodule "reverse-distill-computer-textbooks-repos/error_control_coding"]
+	path = reverse-distill-computer-textbooks-repos/error_control_coding
+	url = https://github.com/reverse-distill-computer-textbooks/error_control_coding.git
+[submodule "reverse-distill-computer-textbooks-repos/error_correcting_codes_peterson"]
+	path = reverse-distill-computer-textbooks-repos/error_correcting_codes_peterson
+	url = https://github.com/reverse-distill-computer-textbooks/error_correcting_codes_peterson.git
+[submodule "reverse-distill-computer-textbooks-repos/essentials_of_electronic_testing"]
+	path = reverse-distill-computer-textbooks-repos/essentials_of_electronic_testing
+	url = https://github.com/reverse-distill-computer-textbooks/essentials_of_electronic_testing.git
+[submodule "reverse-distill-computer-textbooks-repos/expert_systems_principles_and_programming"]
+	path = reverse-distill-computer-textbooks-repos/expert_systems_principles_and_programming
+	url = https://github.com/reverse-distill-computer-textbooks/expert_systems_principles_and_programming.git
+[submodule "reverse-distill-computer-textbooks-repos/fault_tolerant_computer_system_design"]
+	path = reverse-distill-computer-textbooks-repos/fault_tolerant_computer_system_design
+	url = https://github.com/reverse-distill-computer-textbooks/fault_tolerant_computer_system_design.git
+[submodule "reverse-distill-computer-textbooks-repos/fault_tolerant_systems"]
+	path = reverse-distill-computer-textbooks-repos/fault_tolerant_systems
+	url = https://github.com/reverse-distill-computer-textbooks/fault_tolerant_systems.git
+[submodule "reverse-distill-computer-textbooks-repos/finite_fields"]
+	path = reverse-distill-computer-textbooks-repos/finite_fields
+	url = https://github.com/reverse-distill-computer-textbooks/finite_fields.git
+[submodule "reverse-distill-computer-textbooks-repos/foundations_of_logic_programming"]
+	path = reverse-distill-computer-textbooks-repos/foundations_of_logic_programming
+	url = https://github.com/reverse-distill-computer-textbooks/foundations_of_logic_programming.git
+[submodule "reverse-distill-computer-textbooks-repos/foundations_of_statistical_natural_language_processing"]
+	path = reverse-distill-computer-textbooks-repos/foundations_of_statistical_natural_language_processing
+	url = https://github.com/reverse-distill-computer-textbooks/foundations_of_statistical_natural_language_processing.git
+[submodule "reverse-distill-computer-textbooks-repos/fuzzy_logic_with_engineering_applications"]
+	path = reverse-distill-computer-textbooks-repos/fuzzy_logic_with_engineering_applications
+	url = https://github.com/reverse-distill-computer-textbooks/fuzzy_logic_with_engineering_applications.git
+[submodule "reverse-distill-computer-textbooks-repos/fuzzy_sets_and_fuzzy_logic"]
+	path = reverse-distill-computer-textbooks-repos/fuzzy_sets_and_fuzzy_logic
+	url = https://github.com/reverse-distill-computer-textbooks/fuzzy_sets_and_fuzzy_logic.git
+[submodule "reverse-distill-computer-textbooks-repos/genetic_algorithms_goldberg"]
+	path = reverse-distill-computer-textbooks-repos/genetic_algorithms_goldberg
+	url = https://github.com/reverse-distill-computer-textbooks/genetic_algorithms_goldberg.git
+[submodule "reverse-distill-computer-textbooks-repos/genetic_programming_koza"]
+	path = reverse-distill-computer-textbooks-repos/genetic_programming_koza
+	url = https://github.com/reverse-distill-computer-textbooks/genetic_programming_koza.git
+[submodule "reverse-distill-computer-textbooks-repos/handbook_of_automated_reasoning"]
+	path = reverse-distill-computer-textbooks-repos/handbook_of_automated_reasoning
+	url = https://github.com/reverse-distill-computer-textbooks/handbook_of_automated_reasoning.git
+[submodule "reverse-distill-computer-textbooks-repos/handbook_of_satisfiability"]
+	path = reverse-distill-computer-textbooks-repos/handbook_of_satisfiability
+	url = https://github.com/reverse-distill-computer-textbooks/handbook_of_satisfiability.git
+[submodule "reverse-distill-computer-textbooks-repos/heuristics_intelligent_search_strategies"]
+	path = reverse-distill-computer-textbooks-repos/heuristics_intelligent_search_strategies
+	url = https://github.com/reverse-distill-computer-textbooks/heuristics_intelligent_search_strategies.git
+[submodule "reverse-distill-computer-textbooks-repos/human_problem_solving"]
+	path = reverse-distill-computer-textbooks-repos/human_problem_solving
+	url = https://github.com/reverse-distill-computer-textbooks/human_problem_solving.git
+[submodule "reverse-distill-computer-textbooks-repos/inductive_logic_programming"]
+	path = reverse-distill-computer-textbooks-repos/inductive_logic_programming
+	url = https://github.com/reverse-distill-computer-textbooks/inductive_logic_programming.git
+[submodule "reverse-distill-computer-textbooks-repos/interconnection_networks_an_engineering_approach"]
+	path = reverse-distill-computer-textbooks-repos/interconnection_networks_an_engineering_approach
+	url = https://github.com/reverse-distill-computer-textbooks/interconnection_networks_an_engineering_approach.git
+[submodule "reverse-distill-computer-textbooks-repos/introduction_to_data_compression"]
+	path = reverse-distill-computer-textbooks-repos/introduction_to_data_compression
+	url = https://github.com/reverse-distill-computer-textbooks/introduction_to_data_compression.git
+[submodule "reverse-distill-computer-textbooks-repos/introduction_to_hol"]
+	path = reverse-distill-computer-textbooks-repos/introduction_to_hol
+	url = https://github.com/reverse-distill-computer-textbooks/introduction_to_hol.git
+[submodule "reverse-distill-computer-textbooks-repos/introduction_to_probability_models"]
+	path = reverse-distill-computer-textbooks-repos/introduction_to_probability_models
+	url = https://github.com/reverse-distill-computer-textbooks/introduction_to_probability_models.git
+[submodule "reverse-distill-computer-textbooks-repos/introduction_to_the_theory_of_error_correcting_codes"]
+	path = reverse-distill-computer-textbooks-repos/introduction_to_the_theory_of_error_correcting_codes
+	url = https://github.com/reverse-distill-computer-textbooks/introduction_to_the_theory_of_error_correcting_codes.git
+[submodule "reverse-distill-computer-textbooks-repos/knowledge_based_systems_in_artificial_intelligence"]
+	path = reverse-distill-computer-textbooks-repos/knowledge_based_systems_in_artificial_intelligence
+	url = https://github.com/reverse-distill-computer-textbooks/knowledge_based_systems_in_artificial_intelligence.git
+[submodule "reverse-distill-computer-textbooks-repos/knowledge_representation_and_reasoning"]
+	path = reverse-distill-computer-textbooks-repos/knowledge_representation_and_reasoning
+	url = https://github.com/reverse-distill-computer-textbooks/knowledge_representation_and_reasoning.git
+[submodule "reverse-distill-computer-textbooks-repos/knowledge_representation_sowa"]
+	path = reverse-distill-computer-textbooks-repos/knowledge_representation_sowa
+	url = https://github.com/reverse-distill-computer-textbooks/knowledge_representation_sowa.git
+[submodule "reverse-distill-computer-textbooks-repos/language_as_a_cognitive_process_syntax"]
+	path = reverse-distill-computer-textbooks-repos/language_as_a_cognitive_process_syntax
+	url = https://github.com/reverse-distill-computer-textbooks/language_as_a_cognitive_process_syntax.git
+[submodule "reverse-distill-computer-textbooks-repos/lisp_1_5_programmers_manual"]
+	path = reverse-distill-computer-textbooks-repos/lisp_1_5_programmers_manual
+	url = https://github.com/reverse-distill-computer-textbooks/lisp_1_5_programmers_manual.git
+[submodule "reverse-distill-computer-textbooks-repos/lisp_winston_horn"]
+	path = reverse-distill-computer-textbooks-repos/lisp_winston_horn
+	url = https://github.com/reverse-distill-computer-textbooks/lisp_winston_horn.git
+[submodule "reverse-distill-computer-textbooks-repos/logic_for_problem_solving"]
+	path = reverse-distill-computer-textbooks-repos/logic_for_problem_solving
+	url = https://github.com/reverse-distill-computer-textbooks/logic_for_problem_solving.git
+[submodule "reverse-distill-computer-textbooks-repos/logical_foundations_of_artificial_intelligence"]
+	path = reverse-distill-computer-textbooks-repos/logical_foundations_of_artificial_intelligence
+	url = https://github.com/reverse-distill-computer-textbooks/logical_foundations_of_artificial_intelligence.git
+[submodule "reverse-distill-computer-textbooks-repos/machine_learning_tom_mitchell"]
+	path = reverse-distill-computer-textbooks-repos/machine_learning_tom_mitchell
+	url = https://github.com/reverse-distill-computer-textbooks/machine_learning_tom_mitchell.git
+[submodule "reverse-distill-computer-textbooks-repos/markov_decision_processes_puterman"]
+	path = reverse-distill-computer-textbooks-repos/markov_decision_processes_puterman
+	url = https://github.com/reverse-distill-computer-textbooks/markov_decision_processes_puterman.git
+[submodule "reverse-distill-computer-textbooks-repos/natural_language_processing_for_prolog_programmers"]
+	path = reverse-distill-computer-textbooks-repos/natural_language_processing_for_prolog_programmers
+	url = https://github.com/reverse-distill-computer-textbooks/natural_language_processing_for_prolog_programmers.git
+[submodule "reverse-distill-computer-textbooks-repos/natural_language_understanding_james_allen"]
+	path = reverse-distill-computer-textbooks-repos/natural_language_understanding_james_allen
+	url = https://github.com/reverse-distill-computer-textbooks/natural_language_understanding_james_allen.git
+[submodule "reverse-distill-computer-textbooks-repos/on_lisp"]
+	path = reverse-distill-computer-textbooks-repos/on_lisp
+	url = https://github.com/reverse-distill-computer-textbooks/on_lisp.git
+[submodule "reverse-distill-computer-textbooks-repos/paradigms_of_artificial_intelligence_programming"]
+	path = reverse-distill-computer-textbooks-repos/paradigms_of_artificial_intelligence_programming
+	url = https://github.com/reverse-distill-computer-textbooks/paradigms_of_artificial_intelligence_programming.git
+[submodule "reverse-distill-computer-textbooks-repos/pattern_classification_and_scene_analysis"]
+	path = reverse-distill-computer-textbooks-repos/pattern_classification_and_scene_analysis
+	url = https://github.com/reverse-distill-computer-textbooks/pattern_classification_and_scene_analysis.git
+[submodule "reverse-distill-computer-textbooks-repos/principles_of_artificial_intelligence_nilsson"]
+	path = reverse-distill-computer-textbooks-repos/principles_of_artificial_intelligence_nilsson
+	url = https://github.com/reverse-distill-computer-textbooks/principles_of_artificial_intelligence_nilsson.git
+[submodule "reverse-distill-computer-textbooks-repos/principles_of_constraint_programming"]
+	path = reverse-distill-computer-textbooks-repos/principles_of_constraint_programming
+	url = https://github.com/reverse-distill-computer-textbooks/principles_of_constraint_programming.git
+[submodule "reverse-distill-computer-textbooks-repos/probabilistic_graphical_models"]
+	path = reverse-distill-computer-textbooks-repos/probabilistic_graphical_models
+	url = https://github.com/reverse-distill-computer-textbooks/probabilistic_graphical_models.git
+[submodule "reverse-distill-computer-textbooks-repos/probabilistic_reasoning_in_intelligent_systems"]
+	path = reverse-distill-computer-textbooks-repos/probabilistic_reasoning_in_intelligent_systems
+	url = https://github.com/reverse-distill-computer-textbooks/probabilistic_reasoning_in_intelligent_systems.git
+[submodule "reverse-distill-computer-textbooks-repos/probability_random_variables_and_stochastic_processes"]
+	path = reverse-distill-computer-textbooks-repos/probability_random_variables_and_stochastic_processes
+	url = https://github.com/reverse-distill-computer-textbooks/probability_random_variables_and_stochastic_processes.git
+[submodule "reverse-distill-computer-textbooks-repos/problem_solving_methods_in_artificial_intelligence"]
+	path = reverse-distill-computer-textbooks-repos/problem_solving_methods_in_artificial_intelligence
+	url = https://github.com/reverse-distill-computer-textbooks/problem_solving_methods_in_artificial_intelligence.git
+[submodule "reverse-distill-computer-textbooks-repos/programming_in_prolog"]
+	path = reverse-distill-computer-textbooks-repos/programming_in_prolog
+	url = https://github.com/reverse-distill-computer-textbooks/programming_in_prolog.git
+[submodule "reverse-distill-computer-textbooks-repos/prolog_programming_for_artificial_intelligence"]
+	path = reverse-distill-computer-textbooks-repos/prolog_programming_for_artificial_intelligence
+	url = https://github.com/reverse-distill-computer-textbooks/prolog_programming_for_artificial_intelligence.git
+[submodule "reverse-distill-computer-textbooks-repos/readings_in_knowledge_representation"]
+	path = reverse-distill-computer-textbooks-repos/readings_in_knowledge_representation
+	url = https://github.com/reverse-distill-computer-textbooks/readings_in_knowledge_representation.git
+[submodule "reverse-distill-computer-textbooks-repos/reinforcement_learning_an_introduction"]
+	path = reverse-distill-computer-textbooks-repos/reinforcement_learning_an_introduction
+	url = https://github.com/reverse-distill-computer-textbooks/reinforcement_learning_an_introduction.git
+[submodule "reverse-distill-computer-textbooks-repos/reliability_engineering_elsayed"]
+	path = reverse-distill-computer-textbooks-repos/reliability_engineering_elsayed
+	url = https://github.com/reverse-distill-computer-textbooks/reliability_engineering_elsayed.git
+[submodule "reverse-distill-computer-textbooks-repos/rule_based_expert_systems_mycin"]
+	path = reverse-distill-computer-textbooks-repos/rule_based_expert_systems_mycin
+	url = https://github.com/reverse-distill-computer-textbooks/rule_based_expert_systems_mycin.git
+[submodule "reverse-distill-computer-textbooks-repos/scripts_plans_goals_and_understanding"]
+	path = reverse-distill-computer-textbooks-repos/scripts_plans_goals_and_understanding
+	url = https://github.com/reverse-distill-computer-textbooks/scripts_plans_goals_and_understanding.git
+[submodule "reverse-distill-computer-textbooks-repos/semantic_web_for_the_working_ontologist"]
+	path = reverse-distill-computer-textbooks-repos/semantic_web_for_the_working_ontologist
+	url = https://github.com/reverse-distill-computer-textbooks/semantic_web_for_the_working_ontologist.git
+[submodule "reverse-distill-computer-textbooks-repos/simply_logical"]
+	path = reverse-distill-computer-textbooks-repos/simply_logical
+	url = https://github.com/reverse-distill-computer-textbooks/simply_logical.git
+[submodule "reverse-distill-computer-textbooks-repos/statistical_learning_theory_vapnik"]
+	path = reverse-distill-computer-textbooks-repos/statistical_learning_theory_vapnik
+	url = https://github.com/reverse-distill-computer-textbooks/statistical_learning_theory_vapnik.git
+[submodule "reverse-distill-computer-textbooks-repos/stochastic_processes_ross"]
+	path = reverse-distill-computer-textbooks-repos/stochastic_processes_ross
+	url = https://github.com/reverse-distill-computer-textbooks/stochastic_processes_ross.git
+[submodule "reverse-distill-computer-textbooks-repos/symbolic_logic_and_mechanical_theorem_proving"]
+	path = reverse-distill-computer-textbooks-repos/symbolic_logic_and_mechanical_theorem_proving
+	url = https://github.com/reverse-distill-computer-textbooks/symbolic_logic_and_mechanical_theorem_proving.git
+[submodule "reverse-distill-computer-textbooks-repos/text_compression"]
+	path = reverse-distill-computer-textbooks-repos/text_compression
+	url = https://github.com/reverse-distill-computer-textbooks/text_compression.git
+[submodule "reverse-distill-computer-textbooks-repos/the_architecture_of_cognition"]
+	path = reverse-distill-computer-textbooks-repos/the_architecture_of_cognition
+	url = https://github.com/reverse-distill-computer-textbooks/the_architecture_of_cognition.git
+[submodule "reverse-distill-computer-textbooks-repos/the_atomic_components_of_thought"]
+	path = reverse-distill-computer-textbooks-repos/the_atomic_components_of_thought
+	url = https://github.com/reverse-distill-computer-textbooks/the_atomic_components_of_thought.git
+[submodule "reverse-distill-computer-textbooks-repos/the_description_logic_handbook"]
+	path = reverse-distill-computer-textbooks-repos/the_description_logic_handbook
+	url = https://github.com/reverse-distill-computer-textbooks/the_description_logic_handbook.git
+[submodule "reverse-distill-computer-textbooks-repos/the_elements_of_statistical_learning"]
+	path = reverse-distill-computer-textbooks-repos/the_elements_of_statistical_learning
+	url = https://github.com/reverse-distill-computer-textbooks/the_elements_of_statistical_learning.git
+[submodule "reverse-distill-computer-textbooks-repos/the_emotion_machine"]
+	path = reverse-distill-computer-textbooks-repos/the_emotion_machine
+	url = https://github.com/reverse-distill-computer-textbooks/the_emotion_machine.git
+[submodule "reverse-distill-computer-textbooks-repos/the_handbook_of_artificial_intelligence"]
+	path = reverse-distill-computer-textbooks-repos/the_handbook_of_artificial_intelligence
+	url = https://github.com/reverse-distill-computer-textbooks/the_handbook_of_artificial_intelligence.git
+[submodule "reverse-distill-computer-textbooks-repos/the_little_schemer"]
+	path = reverse-distill-computer-textbooks-repos/the_little_schemer
+	url = https://github.com/reverse-distill-computer-textbooks/the_little_schemer.git
+[submodule "reverse-distill-computer-textbooks-repos/the_soar_cognitive_architecture"]
+	path = reverse-distill-computer-textbooks-repos/the_soar_cognitive_architecture
+	url = https://github.com/reverse-distill-computer-textbooks/the_soar_cognitive_architecture.git
+[submodule "reverse-distill-computer-textbooks-repos/the_society_of_mind"]
+	path = reverse-distill-computer-textbooks-repos/the_society_of_mind
+	url = https://github.com/reverse-distill-computer-textbooks/the_society_of_mind.git
+[submodule "reverse-distill-computer-textbooks-repos/understanding_natural_language"]
+	path = reverse-distill-computer-textbooks-repos/understanding_natural_language
+	url = https://github.com/reverse-distill-computer-textbooks/understanding_natural_language.git
+[submodule "reverse-distill-computer-textbooks-repos/unified_theories_of_cognition"]
+	path = reverse-distill-computer-textbooks-repos/unified_theories_of_cognition
+	url = https://github.com/reverse-distill-computer-textbooks/unified_theories_of_cognition.git
+[submodule "reverse-distill-computer-textbooks-repos/the_art_of_prolog"]
+	path = reverse-distill-computer-textbooks-repos/the_art_of_prolog
+	url = https://github.com/reverse-distill-computer-textbooks/the_art_of_prolog.git
