@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{language}}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{metaDescription}}"><meta name="theme-color" content="{{themeColor}}"><title>{{title}}</title><link rel="icon" type="image/svg+xml" href="../assets/logo.svg"><link rel="stylesheet" href="../assets/evolution.css"></head>
+<body>
+<a class="skip" href="#tutorials">{{skip}}</a>
+<header><a href="../">{{home}}</a></header>
+<main>
+<h1>{{heading}}</h1>
+<p>{{intro}}</p>
+<ul id="tutorials" aria-label="{{listLabel}}">
+{{#tutorials}}<li><h2>{{title}}</h2><p>{{description}}</p><p class="status">{{status}}</p><p class="links"><a href="{{site}}">{{siteLabel}}<span class="sr-only">: {{title}}</span></a><a href="{{repo}}">{{repoLabel}}<span class="sr-only">: {{title}}</span></a></p></li>
+{{/tutorials}}</ul>
+<p><a href="{{ideasUrl}}">{{ideasLabel}}</a></p>
+</main>
+</body></html>

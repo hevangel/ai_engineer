@@ -1,4 +1,4 @@
-import {renderSite} from './render-site.mjs';
+import {renderSite,renderEvolution} from './render-site.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -62,6 +62,8 @@ console.log(`Checked ${ids.size} entries, local photos, credits and statuses (${
 const template=await fs.readFile(path.join(root,'templates/index.html'),'utf8');
 assert.equal((await fs.readFile(path.join(root,'index.html'),'utf8')).replaceAll('\r\n','\n'),renderSite(template,ui,catalog),'Stale index.html; run node scripts/render-site.mjs');
 console.log('Validated JSON-generated page shell');
+assert.equal((await fs.readFile(path.join(root,'evolution/index.html'),'utf8')).replaceAll('\r\n','\n'),renderEvolution(await fs.readFile(path.join(root,'templates/evolution.html'),'utf8'),await json('data/evolution.json')),'Stale evolution/index.html; run node scripts/render-site.mjs');
+console.log('Validated JSON-generated evolution front page');
 
 const imports=await json('data/image-import.json'),syncConfig=await json('data/sync.json');
 for(const [id,selection]of Object.entries(imports.selections)){assert(selection.query?.trim(),'Missing photo query '+id);new RegExp(selection.titlePattern.source,selection.titlePattern.flags);}

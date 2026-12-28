@@ -353,7 +353,7 @@
 	path = reverse-distill-computer-textbooks-repos/computer_arithmetic
 	url = https://github.com/reverse-distill-computer-textbooks/computer_arithmetic.git
 [submodule "x86_evolution"]
-	path = x86_evolution
+	path = evolution/x86_evolution
 	url = https://github.com/hevangel/x86_evolution.git
 [submodule "reverse-distill-computer-textbooks-repos/computer_networking_a_top_down_approach"]
 	path = reverse-distill-computer-textbooks-repos/computer_networking_a_top_down_approach
@@ -374,10 +374,10 @@
 	path = reverse-distill-computer-textbooks-repos/reverse-distill-computer-textbooks.github.io
 	url = https://github.com/reverse-distill-computer-textbooks/reverse-distill-computer-textbooks.github.io.git
 [submodule "bus-evolution"]
-	path = bus-evolution
+	path = evolution/bus-evolution
 	url = https://github.com/hevangel/bus-evolution.git
 [submodule "display-evolution"]
-	path = display-evolution
+	path = evolution/display-evolution
 	url = https://github.com/hevangel/display-evolution.git
 [submodule "reverse-distill-computer-textbooks-repos/a_course_in_number_theory_and_cryptography"]
 	path = reverse-distill-computer-textbooks-repos/a_course_in_number_theory_and_cryptography
@@ -676,3 +676,9 @@
 [submodule "reverse-distill-computer-textbooks-repos/the_art_of_prolog"]
 	path = reverse-distill-computer-textbooks-repos/the_art_of_prolog
 	url = https://github.com/reverse-distill-computer-textbooks/the_art_of_prolog.git
+[submodule "evolution/graphics-evolution"]
+	path = evolution/graphics-evolution
+	url = https://github.com/hevangel/graphics-evolution.git
+[submodule "evolution/memory-evolution"]
+	path = evolution/memory-evolution
+	url = https://github.com/hevangel/memory-evolution.git

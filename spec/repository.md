@@ -28,9 +28,12 @@ All changes to this repository are made by AI coding agents. Humans do not edit 
 | `ai_fpga_engineer/` | FPGA designs, implementation, and verification |
 | `hdl-workbench/` | Browser-based HDL workbench and its implementation |
 | `e1647-rs/` | Experimental IEEE 1647 e-language Rust tooling, tokenizer and future language/simulator integration |
-| `x86_evolution/` | Static guide to x86 pin, instruction, and feature changes; owned by that repository |
-| `bus-evolution/` | Interactive static page on computer bus evolution; owned by that repository |
-| `display-evolution/` | Interactive static tutorial on computer display evolution; owned by that repository |
+| `evolution/index.html` | Front page for the evolution tutorials, generated from `templates/evolution.html` and `data/evolution.json`; owned by this repository |
+| `evolution/x86_evolution/` | Static guide to x86 pin, instruction, and feature changes; owned by that repository |
+| `evolution/bus-evolution/` | Interactive static page on computer bus evolution; owned by that repository |
+| `evolution/display-evolution/` | Interactive static tutorial on computer display evolution; owned by that repository |
+| `evolution/graphics-evolution/` | Tutorial on computer graphics evolution, in preparation; owned by that repository |
+| `evolution/memory-evolution/` | Tutorial on computer memory evolution, in preparation; owned by that repository |
 | `learning/` | Pinned textbook study/reference repositories and their local index |
 | `spec/` | Repository governance, website maintenance, cross-project roadmap, project manager instructions and dependency inventory |
 | `.gitmodules` | Canonical submodule URLs; the root Git tree pins each submodule commit |

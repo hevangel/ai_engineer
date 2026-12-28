@@ -1,0 +1,52 @@
+{
+  "language": "en",
+  "themeColor": "#f6f5f0",
+  "title": "Evolution tutorials | AI Engineer",
+  "metaDescription": "Tutorials tracing how computer hardware changed: x86, buses, displays, graphics and memory.",
+  "skip": "Skip to the tutorials",
+  "home": "AI Engineer timeline",
+  "heading": "Evolution tutorials",
+  "intro": "Each tutorial traces one hardware thread over decades: what broke, what replaced it, and what it cost.",
+  "listLabel": "Tutorials",
+  "siteLabel": "Read the tutorial",
+  "repoLabel": "Source on GitHub",
+  "ideasLabel": "See the list of tutorial ideas on GitHub",
+  "ideasUrl": "https://github.com/hevangel/ai_engineer/issues?q=is%3Aissue+%22Evolution+tutorials%3A+idea+list%22",
+  "tutorials": [
+    {
+      "title": "x86 evolution",
+      "description": "Pin, instruction and feature changes from the 8080 through current Intel and AMD chips.",
+      "status": "Published",
+      "site": "https://hevangel.github.io/x86_evolution/",
+      "repo": "https://github.com/hevangel/x86_evolution"
+    },
+    {
+      "title": "Bus evolution",
+      "description": "Computer buses from 1960s mainframe I/O channels to modern coherent serial interconnects.",
+      "status": "Published",
+      "site": "https://hevangel.github.io/bus-evolution/",
+      "repo": "https://github.com/hevangel/bus-evolution"
+    },
+    {
+      "title": "Display evolution",
+      "description": "Display hardware and signaling from CRTs to OLED and MicroLED, DisplayPort and HDMI.",
+      "status": "Published",
+      "site": "https://hevangel.github.io/display-evolution/",
+      "repo": "https://github.com/hevangel/display-evolution"
+    },
+    {
+      "title": "Graphics evolution",
+      "description": "How pixels are made: framebuffers, blitters, sprites, fixed-function 3D, shaders and GPU compute.",
+      "status": "In preparation, site not published yet",
+      "site": "https://hevangel.github.io/graphics-evolution/",
+      "repo": "https://github.com/hevangel/graphics-evolution"
+    },
+    {
+      "title": "Memory evolution",
+      "description": "Core memory, DRAM, SDRAM, DDR and HBM, plus caches and the memory wall.",
+      "status": "In preparation, site not published yet",
+      "site": "https://hevangel.github.io/memory-evolution/",
+      "repo": "https://github.com/hevangel/memory-evolution"
+    }
+  ]
+}

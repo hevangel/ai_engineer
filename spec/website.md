@@ -11,6 +11,10 @@ Read [timeline.md](timeline.md) for the data contracts and [scripts/README.md](.
 - Keep generated output out of source control unless the repository's chosen publishing workflow requires it.
 - Build site content from tracked files and the pinned submodule revisions so a checkout can reproduce the same presentation.
 
+## Evolution front page
+
+`evolution/index.html` lists the evolution tutorials and needs no JavaScript. `node scripts/render-site.mjs` generates it from `templates/evolution.html` and `data/evolution.json`; `--check` detects a stale copy. It is styled by `assets/evolution.css` and linked from the main page navigation. The local server and the publishing script expose only this file from `evolution/`, never the tutorial submodules; each tutorial publishes its own GitHub Pages site.
+
 ## Architecture and data flow
 
 The site is plain HTML, CSS and browser JavaScript, with no package installation. The checked-in `index.html` is generated from `templates/index.html` and `data/ui.json` by `node scripts/render-site.mjs`; serving the checkout needs no build. It supplies the semantic page shell and controls; `assets/timeline.css` supplies the responsive layout; `assets/timeline.js` fetches the following tracked JSON files and renders the archive in the browser:

@@ -4,7 +4,7 @@ All commands run from the repository root with Node.js 22 or newer. No packages 
 
 | Command | Purpose |
 | --- | --- |
-| `node scripts/render-site.mjs` | Generate the static HTML shell from `templates/index.html` and `data/ui.json`; `--check` detects a stale page. |
+| `node scripts/render-site.mjs` | Generate `index.html` from `templates/index.html` and `data/ui.json`, and `evolution/index.html` from `templates/evolution.html` and `data/evolution.json`; `--check` detects a stale page. |
 | `node scripts/publish-pages.mjs --ref HEAD` | Preview the committed static snapshot; add `--publish` only for an authorized release to `gh-pages`. |
 | `node scripts/serve.mjs` | Serve only the website files on `127.0.0.1:4173`; set `PORT` to choose another port. |
 | `node scripts/check-submodules.mjs` | Report dirty or uninitialized submodule worktrees; exits nonzero if any are found. |
