@@ -51,7 +51,7 @@
     {
       "title": "Audio evolution",
       "description": "PC speaker, sound chips, FM synthesis, wavetable, PCM, perceptual and neural codecs, with sound you can play.",
-      "status": "In preparation, site not published yet",
+      "status": "Published",
       "site": "https://hevangel.github.io/audio-evolution/",
       "repo": "https://github.com/hevangel/audio-evolution"
     }

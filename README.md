@@ -69,7 +69,7 @@ The website reads a checked-in snapshot of GitHub issue/project metadata. It doe
 | [Display evolution](https://github.com/hevangel/display-evolution) ([site](https://hevangel.github.io/display-evolution/)) | Interactive static tutorial on computer display hardware and signaling protocols from CRTs to OLED/MicroLED, DisplayPort and HDMI |
 | [Graphics evolution](https://github.com/hevangel/graphics-evolution) ([site](https://hevangel.github.io/graphics-evolution/)) | Tutorial on how pixels are made, from framebuffers to GPU compute |
 | [Memory evolution](https://github.com/hevangel/memory-evolution) ([site](https://hevangel.github.io/memory-evolution/)) | Tutorial on computer memory from core memory to HBM |
-| [Audio evolution](https://github.com/hevangel/audio-evolution) | Tutorial on computer audio from the PC speaker to perceptual codecs; in preparation |
+| [Audio evolution](https://github.com/hevangel/audio-evolution) ([site](https://hevangel.github.io/audio-evolution/)) | Tutorial on computer audio from the PC speaker to perceptual and neural codecs |
 
 The evolution tutorials are submodules under `evolution/`. `evolution/index.html` is their front page.
 
