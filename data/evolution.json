@@ -37,14 +37,14 @@
     {
       "title": "Graphics evolution",
       "description": "How pixels are made: framebuffers, blitters, sprites, fixed-function 3D, shaders and GPU compute.",
-      "status": "In preparation, site not published yet",
+      "status": "Published",
       "site": "https://hevangel.github.io/graphics-evolution/",
       "repo": "https://github.com/hevangel/graphics-evolution"
     },
     {
       "title": "Memory evolution",
       "description": "Core memory, DRAM, SDRAM, DDR and HBM, plus caches and the memory wall.",
-      "status": "In preparation, site not published yet",
+      "status": "Published",
       "site": "https://hevangel.github.io/memory-evolution/",
       "repo": "https://github.com/hevangel/memory-evolution"
     }

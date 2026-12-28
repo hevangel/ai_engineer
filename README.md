@@ -67,8 +67,8 @@ The website reads a checked-in snapshot of GitHub issue/project metadata. It doe
 | [x86 evolution](https://github.com/hevangel/x86_evolution) ([site](https://hevangel.github.io/x86_evolution/)) | Static guide to x86 pin, instruction, and feature changes from the 8080 through current Intel and AMD chips |
 | [Bus evolution](https://github.com/hevangel/bus-evolution) ([site](https://hevangel.github.io/bus-evolution/)) | Interactive static page tracing computer bus architectures from 1960s mainframe I/O channels to modern coherent serial interconnects |
 | [Display evolution](https://github.com/hevangel/display-evolution) ([site](https://hevangel.github.io/display-evolution/)) | Interactive static tutorial on computer display hardware and signaling protocols from CRTs to OLED/MicroLED, DisplayPort and HDMI |
-| [Graphics evolution](https://github.com/hevangel/graphics-evolution) | Tutorial on how pixels are made, from framebuffers to GPU compute; in preparation |
-| [Memory evolution](https://github.com/hevangel/memory-evolution) | Tutorial on computer memory from core memory to HBM; in preparation |
+| [Graphics evolution](https://github.com/hevangel/graphics-evolution) ([site](https://hevangel.github.io/graphics-evolution/)) | Tutorial on how pixels are made, from framebuffers to GPU compute |
+| [Memory evolution](https://github.com/hevangel/memory-evolution) ([site](https://hevangel.github.io/memory-evolution/)) | Tutorial on computer memory from core memory to HBM |
 
 The evolution tutorials are submodules under `evolution/`. `evolution/index.html` is their front page.
 

@@ -32,8 +32,8 @@ All changes to this repository are made by AI coding agents. Humans do not edit 
 | `evolution/x86_evolution/` | Static guide to x86 pin, instruction, and feature changes; owned by that repository |
 | `evolution/bus-evolution/` | Interactive static page on computer bus evolution; owned by that repository |
 | `evolution/display-evolution/` | Interactive static tutorial on computer display evolution; owned by that repository |
-| `evolution/graphics-evolution/` | Tutorial on computer graphics evolution, in preparation; owned by that repository |
-| `evolution/memory-evolution/` | Tutorial on computer memory evolution, in preparation; owned by that repository |
+| `evolution/graphics-evolution/` | Tutorial on computer graphics evolution; owned by that repository |
+| `evolution/memory-evolution/` | Tutorial on computer memory evolution; owned by that repository |
 | `learning/` | Pinned textbook study/reference repositories and their local index |
 | `spec/` | Repository governance, website maintenance, cross-project roadmap, project manager instructions and dependency inventory |
 | `.gitmodules` | Canonical submodule URLs; the root Git tree pins each submodule commit |
