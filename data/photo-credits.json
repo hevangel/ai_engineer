@@ -3641,5 +3641,355 @@
     "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Soundblaster-1.0-ct1320.jpg/960px-Soundblaster-1.0-ct1320.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
     "representative": true
+  },
+  "sw_pdp11_unix": {
+    "creator": "Jeff Keyzer",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-11-40_Minicomputer,_1973,_Technisches_Museum_Wien_(edited,_white_background).jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_pdp11_rsx11m": {
+    "creator": "Jeff Keyzer",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-11-40_Minicomputer,_1973,_Technisches_Museum_Wien_(edited,_white_background).jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_pdp11_rt11": {
+    "creator": "Jeff Keyzer",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-11-40_Minicomputer,_1973,_Technisches_Museum_Wien_(edited,_white_background).jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_pdp11_rstse": {
+    "creator": "Jeff Keyzer",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-11-40_Minicomputer,_1973,_Technisches_Museum_Wien_(edited,_white_background).jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_pdp11_mumps": {
+    "creator": "Jeff Keyzer",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-11-40_Minicomputer,_1973,_Technisches_Museum_Wien_(edited,_white_background).jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_pdp10_its": {
+    "creator": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-10_(DECsystem_10)_mainframe_computer_system_at_Living_Computer_Museum_(strongly_edited_image).jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_pdp10_tops10": {
+    "creator": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-10_(DECsystem_10)_mainframe_computer_system_at_Living_Computer_Museum_(strongly_edited_image).jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_pdp10_tops20": {
+    "creator": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-10_(DECsystem_10)_mainframe_computer_system_at_Living_Computer_Museum_(strongly_edited_image).jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_pdp10_emacs_teco": {
+    "creator": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-10_(DECsystem_10)_mainframe_computer_system_at_Living_Computer_Museum_(strongly_edited_image).jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_pdp10_maclisp_macsyma": {
+    "creator": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-10_(DECsystem_10)_mainframe_computer_system_at_Living_Computer_Museum_(strongly_edited_image).jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_pdp10_adventure_zork": {
+    "creator": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-10_(DECsystem_10)_mainframe_computer_system_at_Living_Computer_Museum_(strongly_edited_image).jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_pdp7_unix_b": {
+    "creator": "No machine-readable author provided. Matiashf assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pdp-7-oslo-2004.jpeg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_pdp8_os8_focal": {
+    "creator": "Morn, Wolfgang Stief (https://www.flickr.com/photos/stiefkind/16736865797/)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-8,_Stuttgart,_cropped.jpg",
+    "changes": "Cropped from File:DEC PDP-8, Stuttgart.jpg by the Commons contributor; downscaled to 960 px wide by Wikimedia Commons; displayed with contain sizing.",
+    "representative": true
+  },
+  "sw_s360_rtcc": {
+    "creator": "Carlo Nardone",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IBM_System_360_Model_30_(1964,_1965)_-_Computer_History_Museum_(2007-11-10_23.06.42_by_Carlo_Nardone).jpg",
+    "changes": "Downscaled to 960 px wide by Wikimedia Commons; displayed with contain sizing.",
+    "representative": true
+  },
+  "sw_s360_acp_pars": {
+    "creator": "Carlo Nardone",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IBM_System_360_Model_30_(1964,_1965)_-_Computer_History_Museum_(2007-11-10_23.06.42_by_Carlo_Nardone).jpg",
+    "changes": "Downscaled to 960 px wide by Wikimedia Commons; displayed with contain sizing.",
+    "representative": true
+  },
+  "sw_s360_faa_9020": {
+    "creator": "Carlo Nardone",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IBM_System_360_Model_30_(1964,_1965)_-_Computer_History_Museum_(2007-11-10_23.06.42_by_Carlo_Nardone).jpg",
+    "changes": "Downscaled to 960 px wide by Wikimedia Commons; displayed with contain sizing.",
+    "representative": true
+  },
+  "sw_s360_spss": {
+    "creator": "Carlo Nardone",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IBM_System_360_Model_30_(1964,_1965)_-_Computer_History_Museum_(2007-11-10_23.06.42_by_Carlo_Nardone).jpg",
+    "changes": "Downscaled to 960 px wide by Wikimedia Commons; displayed with contain sizing.",
+    "representative": true
+  },
+  "sw_s360_sas": {
+    "creator": "Carlo Nardone",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IBM_System_360_Model_30_(1964,_1965)_-_Computer_History_Museum_(2007-11-10_23.06.42_by_Carlo_Nardone).jpg",
+    "changes": "Downscaled to 960 px wide by Wikimedia Commons; displayed with contain sizing.",
+    "representative": true
+  },
+  "sw_8008_plm8": {
+    "creator": "Rama",
+    "license": "CC BY-SA 3.0 fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Micral_N_prototype-PR082-IMG_5371-white.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_8008_mcs8_interp8": {
+    "creator": "Rama",
+    "license": "CC BY-SA 3.0 fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Micral_N_prototype-PR082-IMG_5371-white.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_8008_sysmic": {
+    "creator": "Rama",
+    "license": "CC BY-SA 3.0 fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Micral_N_prototype-PR082-IMG_5371-white.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_8008_intellec8_mon": {
+    "creator": "Bobo11",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mark-8-Minicomputer--Museum-Enter-6094747.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_8008_scelbi_mark8_mon": {
+    "creator": "Unknown",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Scelbi_8H.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_8008_traf_o_data": {
+    "creator": "Bobo11",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mark-8-Minicomputer--Museum-Enter-6094747.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_8008_scelbi_lib": {
+    "creator": "Carlo Nardone (original photograph); User:Clusternote (clipped derivative)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SCELBI-8B_(1974)_-_Computer_History_Museum_(2007-11-10_21.24.22_by_Carlo_Nardone)_clipped.jpg",
+    "changes": "Clipped from the original photograph by User:Clusternote; downscaled to 960 px wide by Wikimedia Commons; displayed with contain sizing.",
+    "representative": true
+  },
+  "sw_8008_mcm70_apl": {
+    "creator": "Nash Gordon",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MCM_Model_70_microcomputer_1974.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_wordstar": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_dbase2": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_supercalc": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_multiplan": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_mbasic": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_bascom": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_cbasic": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_peachtree": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_bds_c": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_ms_m80_l80_f80": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_pli80": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_pascal_mt_plus": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_pip": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_ed": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_asm_mac": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_ddt_sid": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_modem7_xmodem": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_kermit80": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_zork": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_adventure": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_cpm_super_star_trek": {
+    "creator": "Sandra Fauconnier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_z80_turbo_pascal": {
+    "creator": "Bilby",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Osborne_1_open.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_z80_zcpr": {
+    "creator": "Bilby",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Osborne_1_open.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
+  },
+  "sw_z80_vde": {
+    "creator": "Bilby",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Osborne_1_open.jpg",
+    "changes": "Thumbnail resized by Wikimedia; displayed with contain sizing, no recoloring.",
+    "representative": true
   }
 }

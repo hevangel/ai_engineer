@@ -335,6 +335,76 @@
       "title": "Atari 7800",
       "cpu": "MOS 6502C",
       "catalog": "system_atari_7800"
+    },
+    {
+      "id": "pdp7",
+      "catalog": "system_pdp7",
+      "title": "DEC PDP-7",
+      "cpu": "18-bit PDP-7 (Am29xx reconstruction)",
+      "year": 1964
+    },
+    {
+      "id": "ibm_360_model30",
+      "catalog": "system_ibm_360_model30",
+      "title": "IBM System/360 Model 30",
+      "cpu": "IBM System/360 (32-bit)",
+      "year": 1964
+    },
+    {
+      "id": "pdp8",
+      "catalog": "system_pdp8",
+      "title": "DEC PDP-8",
+      "cpu": "12-bit PDP-8 (Am29xx reconstruction)",
+      "year": 1965
+    },
+    {
+      "id": "pdp10",
+      "catalog": "system_pdp10",
+      "title": "DEC PDP-10",
+      "cpu": "36-bit PDP-10 (Am29xx reconstruction)",
+      "year": 1966
+    },
+    {
+      "id": "pdp11",
+      "catalog": "system_pdp11",
+      "title": "DEC PDP-11",
+      "cpu": "16-bit PDP-11 (Am29xx reconstruction)",
+      "year": 1970
+    },
+    {
+      "id": "mark_8",
+      "catalog": "system_mark_8",
+      "title": "Mark-8",
+      "cpu": "Intel 8008",
+      "year": 1974
+    },
+    {
+      "id": "mcm_70",
+      "catalog": "system_mcm_70",
+      "title": "MCM/70",
+      "cpu": "Intel 8008",
+      "year": 1974
+    },
+    {
+      "id": "scelbi_8h",
+      "catalog": "system_scelbi_8h",
+      "title": "SCELBI-8H",
+      "cpu": "Intel 8008",
+      "year": 1974
+    },
+    {
+      "id": "scelbi_8b",
+      "catalog": "system_scelbi_8b",
+      "title": "SCELBI 8B",
+      "cpu": "Intel 8008",
+      "year": 1975
+    },
+    {
+      "id": "osborne_1",
+      "catalog": "system_osborne_1",
+      "title": "Osborne 1",
+      "cpu": "Zilog Z80A",
+      "year": 1981
     }
   ],
   "entries": [
@@ -1447,6 +1517,1134 @@
         "source": "https://commons.wikimedia.org/wiki/File:Ballerburg.png",
         "caption": "Representative image of the software, its medium or its machine; the credit names the file actually pictured."
       }
+    },
+    {
+      "id": "sw_pdp11_unix",
+      "title": "Unix (V6, V7, 2BSD) & C",
+      "system": "pdp11",
+      "layer": "os",
+      "category": "operating-system",
+      "year": 1975,
+      "sourceMaterial": "Historical C/assembly source",
+      "summary": "Bell Labs Unix V6/V7 and 2BSD rewritten in C for the 16-bit PDP-11",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 315,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/315"
+      },
+      "image": {
+        "src": "images/system_pdp11.jpg",
+        "alt": "DEC PDP-11 · Am29xx reconstruction (representative photo for Unix (V6, V7, 2BSD) & C)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-11-40_Minicomputer,_1973,_Technisches_Museum_Wien_(edited,_white_background).jpg"
+      }
+    },
+    {
+      "id": "sw_pdp11_rsx11m",
+      "title": "RSX-11M / RSX-11M-Plus",
+      "system": "pdp11",
+      "layer": "os",
+      "category": "operating-system",
+      "year": 1973,
+      "sourceMaterial": "Distribution tapes and manuals",
+      "summary": "DEC real-time multitasking OS whose architecture influenced VMS and Windows NT",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 316,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/316"
+      },
+      "image": {
+        "src": "images/system_pdp11.jpg",
+        "alt": "DEC PDP-11 · Am29xx reconstruction (representative photo for RSX-11M / RSX-11M-Plus)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-11-40_Minicomputer,_1973,_Technisches_Museum_Wien_(edited,_white_background).jpg"
+      }
+    },
+    {
+      "id": "sw_pdp11_rt11",
+      "title": "RT-11",
+      "system": "pdp11",
+      "layer": "os",
+      "category": "operating-system",
+      "year": 1973,
+      "sourceMaterial": "Distribution tapes and manuals",
+      "summary": "Lightweight single-user real-time OS for PDP-11 lab and embedded systems",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 317,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/317"
+      },
+      "image": {
+        "src": "images/system_pdp11.jpg",
+        "alt": "DEC PDP-11 · Am29xx reconstruction (representative photo for RT-11)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-11-40_Minicomputer,_1973,_Technisches_Museum_Wien_(edited,_white_background).jpg"
+      }
+    },
+    {
+      "id": "sw_pdp11_rstse",
+      "title": "RSTS/E",
+      "system": "pdp11",
+      "layer": "os",
+      "category": "operating-system",
+      "year": 1970,
+      "sourceMaterial": "Distribution tapes and manuals",
+      "summary": "Multi-user timesharing OS built around BASIC-PLUS on PDP-11",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 318,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/318"
+      },
+      "image": {
+        "src": "images/system_pdp11.jpg",
+        "alt": "DEC PDP-11 · Am29xx reconstruction (representative photo for RSTS/E)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-11-40_Minicomputer,_1973,_Technisches_Museum_Wien_(edited,_white_background).jpg"
+      }
+    },
+    {
+      "id": "sw_pdp11_mumps",
+      "title": "MUMPS (DSM-11)",
+      "system": "pdp11",
+      "layer": "software",
+      "category": "language",
+      "year": 1977,
+      "sourceMaterial": "Manuals and surviving binaries",
+      "summary": "Combined language and hierarchical database originally built for medical records",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 319,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/319"
+      },
+      "image": {
+        "src": "images/system_pdp11.jpg",
+        "alt": "DEC PDP-11 · Am29xx reconstruction (representative photo for MUMPS (DSM-11))",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-11-40_Minicomputer,_1973,_Technisches_Museum_Wien_(edited,_white_background).jpg"
+      }
+    },
+    {
+      "id": "sw_pdp10_its",
+      "title": "ITS",
+      "system": "pdp10",
+      "layer": "os",
+      "category": "operating-system",
+      "year": 1967,
+      "sourceMaterial": "Archival source (MIT AI Lab)",
+      "summary": "MIT Incompatible Timesharing System for the 36-bit PDP-10",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 320,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/320"
+      },
+      "image": {
+        "src": "images/system_pdp10.jpg",
+        "alt": "DEC PDP-10 · Am29xx reconstruction (representative photo for ITS)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-10_(DECsystem_10)_mainframe_computer_system_at_Living_Computer_Museum_(strongly_edited_image).jpg"
+      }
+    },
+    {
+      "id": "sw_pdp10_tops10",
+      "title": "TOPS-10",
+      "system": "pdp10",
+      "layer": "os",
+      "category": "operating-system",
+      "year": 1967,
+      "sourceMaterial": "Distribution tapes and manuals",
+      "summary": "DEC commercial timesharing OS for the PDP-10 and DECsystem-10",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 321,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/321"
+      },
+      "image": {
+        "src": "images/system_pdp10.jpg",
+        "alt": "DEC PDP-10 · Am29xx reconstruction (representative photo for TOPS-10)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-10_(DECsystem_10)_mainframe_computer_system_at_Living_Computer_Museum_(strongly_edited_image).jpg"
+      }
+    },
+    {
+      "id": "sw_pdp10_tops20",
+      "title": "TOPS-20",
+      "system": "pdp10",
+      "layer": "os",
+      "category": "operating-system",
+      "year": 1976,
+      "sourceMaterial": "Distribution tapes and manuals",
+      "summary": "DEC TENEX-derived timesharing OS for the DECSYSTEM-20",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 322,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/322"
+      },
+      "image": {
+        "src": "images/system_pdp10.jpg",
+        "alt": "DEC PDP-10 · Am29xx reconstruction (representative photo for TOPS-20)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-10_(DECsystem_10)_mainframe_computer_system_at_Living_Computer_Museum_(strongly_edited_image).jpg"
+      }
+    },
+    {
+      "id": "sw_pdp10_emacs_teco",
+      "title": "Emacs & TECO",
+      "system": "pdp10",
+      "layer": "software",
+      "category": "application",
+      "year": 1976,
+      "sourceMaterial": "Archival TECO macro source",
+      "summary": "TECO editor and the original Emacs macro suite created on ITS",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 323,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/323"
+      },
+      "image": {
+        "src": "images/system_pdp10.jpg",
+        "alt": "DEC PDP-10 · Am29xx reconstruction (representative photo for Emacs & TECO)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-10_(DECsystem_10)_mainframe_computer_system_at_Living_Computer_Museum_(strongly_edited_image).jpg"
+      }
+    },
+    {
+      "id": "sw_pdp10_maclisp_macsyma",
+      "title": "Maclisp & Macsyma",
+      "system": "pdp10",
+      "layer": "software",
+      "category": "language",
+      "year": 1966,
+      "sourceMaterial": "Archival source and manuals",
+      "summary": "MIT Maclisp dialect and the Macsyma computer algebra system",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 324,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/324"
+      },
+      "image": {
+        "src": "images/system_pdp10.jpg",
+        "alt": "DEC PDP-10 · Am29xx reconstruction (representative photo for Maclisp & Macsyma)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-10_(DECsystem_10)_mainframe_computer_system_at_Living_Computer_Museum_(strongly_edited_image).jpg"
+      }
+    },
+    {
+      "id": "sw_pdp10_adventure_zork",
+      "title": "Colossal Cave Adventure & Zork",
+      "system": "pdp10",
+      "layer": "software",
+      "category": "game",
+      "year": 1975,
+      "sourceMaterial": "Fortran and MDL source",
+      "summary": "Original Fortran Adventure and MDL Zork (Dungeon) on the PDP-10",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 325,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/325"
+      },
+      "image": {
+        "src": "images/system_pdp10.jpg",
+        "alt": "DEC PDP-10 · Am29xx reconstruction (representative photo for Colossal Cave Adventure & Zork)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-10_(DECsystem_10)_mainframe_computer_system_at_Living_Computer_Museum_(strongly_edited_image).jpg"
+      }
+    },
+    {
+      "id": "sw_pdp7_unix_b",
+      "title": "Original Unix & B language",
+      "system": "pdp7",
+      "layer": "os",
+      "category": "operating-system",
+      "year": 1969,
+      "sourceMaterial": "Recovered listings and manuals",
+      "summary": "Ken Thompson’s first Unix in PDP-7 assembly alongside the B language",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 326,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/326"
+      },
+      "image": {
+        "src": "images/system_pdp7.jpg",
+        "alt": "DEC PDP-7 · Am29xx reconstruction (representative photo for Original Unix & B language)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Pdp-7-oslo-2004.jpeg"
+      }
+    },
+    {
+      "id": "sw_pdp8_os8_focal",
+      "title": "OS/8 & FOCAL",
+      "system": "pdp8",
+      "layer": "os",
+      "category": "operating-system",
+      "year": 1968,
+      "sourceMaterial": "Distribution tapes and listings",
+      "summary": "Flagship PDP-8 disk operating system and interactive algebraic language",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 327,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/327"
+      },
+      "image": {
+        "src": "images/system_pdp8.jpg",
+        "alt": "DEC PDP-8 · Am29xx reconstruction (representative photo for OS/8 & FOCAL)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:DEC_PDP-8,_Stuttgart,_cropped.jpg"
+      }
+    },
+    {
+      "id": "sw_s360_rtcc",
+      "title": "NASA RTCC",
+      "system": "ibm_360_model30",
+      "layer": "software",
+      "category": "application",
+      "year": 1967,
+      "sourceMaterial": "NASA manuals and archives",
+      "summary": "Apollo mission-control telemetry and trajectory real-time S/360-75 system",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 328,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/328"
+      },
+      "image": {
+        "src": "images/system_ibm_360_model30.jpg",
+        "alt": "IBM System/360 Model 30 (representative photo for NASA RTCC)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:IBM_System_360_Model_30_(1964,_1965)_-_Computer_History_Museum_(2007-11-10_23.06.42_by_Carlo_Nardone).jpg"
+      }
+    },
+    {
+      "id": "sw_s360_acp_pars",
+      "title": "ACP / PARS",
+      "system": "ibm_360_model30",
+      "layer": "os",
+      "category": "operating-system",
+      "year": 1965,
+      "sourceMaterial": "IBM documentation and archives",
+      "summary": "High-throughput airline reservation transaction OS derived from SABRE",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 329,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/329"
+      },
+      "image": {
+        "src": "images/system_ibm_360_model30.jpg",
+        "alt": "IBM System/360 Model 30 (representative photo for ACP / PARS)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:IBM_System_360_Model_30_(1964,_1965)_-_Computer_History_Museum_(2007-11-10_23.06.42_by_Carlo_Nardone).jpg"
+      }
+    },
+    {
+      "id": "sw_s360_faa_9020",
+      "title": "FAA IBM 9020",
+      "system": "ibm_360_model30",
+      "layer": "software",
+      "category": "application",
+      "year": 1970,
+      "sourceMaterial": "FAA technical documentation",
+      "summary": "Fault-tolerant S/360 cluster software for U.S. en-route air traffic control",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 330,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/330"
+      },
+      "image": {
+        "src": "images/system_ibm_360_model30.jpg",
+        "alt": "IBM System/360 Model 30 (representative photo for FAA IBM 9020)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:IBM_System_360_Model_30_(1964,_1965)_-_Computer_History_Museum_(2007-11-10_23.06.42_by_Carlo_Nardone).jpg"
+      }
+    },
+    {
+      "id": "sw_s360_spss",
+      "title": "SPSS",
+      "system": "ibm_360_model30",
+      "layer": "software",
+      "category": "application",
+      "year": 1968,
+      "sourceMaterial": "Manuals and archival Fortran",
+      "summary": "Statistical Package for the Social Sciences originally built on S/360",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 331,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/331"
+      },
+      "image": {
+        "src": "images/system_ibm_360_model30.jpg",
+        "alt": "IBM System/360 Model 30 (representative photo for SPSS)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:IBM_System_360_Model_30_(1964,_1965)_-_Computer_History_Museum_(2007-11-10_23.06.42_by_Carlo_Nardone).jpg"
+      }
+    },
+    {
+      "id": "sw_s360_sas",
+      "title": "SAS",
+      "system": "ibm_360_model30",
+      "layer": "software",
+      "category": "application",
+      "year": 1972,
+      "sourceMaterial": "Manuals and archival papers",
+      "summary": "Statistical Analysis System originally developed on IBM System/360",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 332,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/332"
+      },
+      "image": {
+        "src": "images/system_ibm_360_model30.jpg",
+        "alt": "IBM System/360 Model 30 (representative photo for SAS)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:IBM_System_360_Model_30_(1964,_1965)_-_Computer_History_Museum_(2007-11-10_23.06.42_by_Carlo_Nardone).jpg"
+      }
+    },
+    {
+      "id": "sw_8008_plm8",
+      "title": "PL/M-8 cross-compiler",
+      "system": "micral_n",
+      "layer": "software",
+      "category": "language",
+      "year": 1973,
+      "sourceMaterial": "Intel Fortran source and manuals",
+      "summary": "Gary Kildall’s first high-level microprocessor language for the Intel 8008",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 334,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/334"
+      },
+      "image": {
+        "src": "images/system_micral_n.jpg",
+        "alt": "Micral N (representative photo for PL/M-8 cross-compiler)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Micral_N_prototype-PR082-IMG_5371-white.jpg"
+      }
+    },
+    {
+      "id": "sw_8008_mcs8_interp8",
+      "title": "MCS-8 Cross-Asm & INTERP/8",
+      "system": "micral_n",
+      "layer": "software",
+      "category": "utility",
+      "year": 1972,
+      "sourceMaterial": "Intel Fortran IV listings",
+      "summary": "Official Intel 8008 cross-assembler and simulator toolchain",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 335,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/335"
+      },
+      "image": {
+        "src": "images/system_micral_n.jpg",
+        "alt": "Micral N (representative photo for MCS-8 Cross-Asm & INTERP/8)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Micral_N_prototype-PR082-IMG_5371-white.jpg"
+      }
+    },
+    {
+      "id": "sw_8008_sysmic",
+      "title": "SYSMIC / Prologue",
+      "system": "micral_n",
+      "layer": "os",
+      "category": "operating-system",
+      "year": 1973,
+      "sourceMaterial": "Historical manuals and docs",
+      "summary": "R2E Micral N real-time OS for industrial control and automation",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 336,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/336"
+      },
+      "image": {
+        "src": "images/system_micral_n.jpg",
+        "alt": "Micral N (representative photo for SYSMIC / Prologue)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Micral_N_prototype-PR082-IMG_5371-white.jpg"
+      }
+    },
+    {
+      "id": "sw_8008_intellec8_mon",
+      "title": "Intellec 8 Monitor",
+      "system": "mark_8",
+      "layer": "firmware",
+      "category": "firmware",
+      "year": 1973,
+      "sourceMaterial": "Intel monitor listing and ROM",
+      "summary": "ROM debug monitor for memory inspection, breakpoints and paper tape",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 337,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/337"
+      },
+      "image": {
+        "src": "images/system_mark_8.jpg",
+        "alt": "Mark-8 (representative photo for Intellec 8 Monitor)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Mark-8-Minicomputer--Museum-Enter-6094747.jpg"
+      }
+    },
+    {
+      "id": "sw_8008_scelbi_mark8_mon",
+      "title": "SCELBI MEA & Mark-8 Monitors",
+      "system": "scelbi_8h",
+      "layer": "firmware",
+      "category": "firmware",
+      "year": 1974,
+      "sourceMaterial": "Printed assembly listings",
+      "summary": "Small resident editor/assembler and octal/hex monitors for 8008 kits",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 338,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/338"
+      },
+      "image": {
+        "src": "images/system_scelbi_8h.jpg",
+        "alt": "SCELBI-8H (representative photo for SCELBI MEA & Mark-8 Monitors)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Scelbi_8H.jpg"
+      }
+    },
+    {
+      "id": "sw_8008_traf_o_data",
+      "title": "Traf-O-Data",
+      "system": "mark_8",
+      "layer": "software",
+      "category": "application",
+      "year": 1972,
+      "sourceMaterial": "Historical descriptions and docs",
+      "summary": "16-channel paper-tape traffic counter analyzer written for the 8008",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 339,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/339"
+      },
+      "image": {
+        "src": "images/system_mark_8.jpg",
+        "alt": "Mark-8 (representative photo for Traf-O-Data)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Mark-8-Minicomputer--Museum-Enter-6094747.jpg"
+      }
+    },
+    {
+      "id": "sw_8008_scelbi_lib",
+      "title": "SCELBI Software Library",
+      "system": "scelbi_8b",
+      "layer": "software",
+      "category": "game",
+      "year": 1975,
+      "sourceMaterial": "Printed SCELBI book listings",
+      "summary": "Space Capture, Galaxy and floating-point math package for the 8008",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 340,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/340"
+      },
+      "image": {
+        "src": "images/system_scelbi_8b.jpg",
+        "alt": "SCELBI 8B (representative photo for SCELBI Software Library)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:SCELBI-8B_(1974)_-_Computer_History_Museum_(2007-11-10_21.24.22_by_Carlo_Nardone)_clipped.jpg"
+      }
+    },
+    {
+      "id": "sw_8008_mcm70_apl",
+      "title": "MCM/70 APL",
+      "system": "mcm_70",
+      "layer": "software",
+      "category": "language",
+      "year": 1974,
+      "sourceMaterial": "Manuals and recovered ROMs",
+      "summary": "Full APL interpreter on an 8008 using bank-switching and cassette VM",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 341,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/341"
+      },
+      "image": {
+        "src": "images/system_mcm_70.jpg",
+        "alt": "MCM/70 (representative photo for MCM/70 APL)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:MCM_Model_70_microcomputer_1974.jpg"
+      }
+    },
+    {
+      "id": "sw_cpm_wordstar",
+      "title": "WordStar",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "application",
+      "year": 1978,
+      "sourceMaterial": "CP/M binary and manuals",
+      "summary": "Defining CP/M word processor written in 8080 assembly with Ctrl diamond keys",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 344,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/344"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for WordStar)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_dbase2",
+      "title": "dBASE II",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "application",
+      "year": 1981,
+      "sourceMaterial": "CP/M binary and manuals",
+      "summary": "Iconic 8080 assembly relational DBMS with built-in scripting language",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 345,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/345"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for dBASE II)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_supercalc",
+      "title": "SuperCalc",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "application",
+      "year": 1980,
+      "sourceMaterial": "CP/M binary and manuals",
+      "summary": "Premier CP/M spreadsheet bundled with the Osborne 1 for 8080/Z80",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 346,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/346"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for SuperCalc)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_multiplan",
+      "title": "Microsoft Multiplan",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "application",
+      "year": 1982,
+      "sourceMaterial": "CP/M binary and manuals",
+      "summary": "Microsoft 8080-compatible spreadsheet competitor to SuperCalc on CP/M",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 347,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/347"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for Microsoft Multiplan)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_mbasic",
+      "title": "Microsoft BASIC-80 (MBASIC)",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "language",
+      "year": 1977,
+      "sourceMaterial": "CP/M binary and manuals",
+      "summary": "Flagship Microsoft BASIC interpreter for 8080 and Z80 CP/M systems",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 348,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/348"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for Microsoft BASIC-80 (MBASIC))",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_bascom",
+      "title": "Microsoft BASCOM",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "language",
+      "year": 1979,
+      "sourceMaterial": "CP/M binary and manuals",
+      "summary": "Companion BASIC compiler to MBASIC for CP/M-80",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 349,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/349"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for Microsoft BASCOM)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_cbasic",
+      "title": "CBASIC",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "language",
+      "year": 1977,
+      "sourceMaterial": "CP/M binary and manuals",
+      "summary": "Semi-compiled p-code BASIC with BCD arithmetic for business software",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 350,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/350"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for CBASIC)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_peachtree",
+      "title": "Peachtree Accounting",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "application",
+      "year": 1979,
+      "sourceMaterial": "CP/M CBASIC binaries and docs",
+      "summary": "Commercial CP/M accounting suite originally built in CBASIC",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 351,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/351"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for Peachtree Accounting)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_bds_c",
+      "title": "BDS C",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "language",
+      "year": 1979,
+      "sourceMaterial": "Public-domain source and binary",
+      "summary": "Fast K&R C subset compiler for floppy-based 8080 CP/M systems",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 352,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/352"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for BDS C)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_ms_m80_l80_f80",
+      "title": "M80 / L80 / FORTRAN-80",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "language",
+      "year": 1977,
+      "sourceMaterial": "CP/M binaries and manuals",
+      "summary": "Microsoft MACRO-80 assembler, LINK-80 linker and FORTRAN-80 compiler",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 353,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/353"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for M80 / L80 / FORTRAN-80)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_pli80",
+      "title": "Digital Research PL/I-80",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "language",
+      "year": 1980,
+      "sourceMaterial": "CP/M binaries and manuals",
+      "summary": "Digital Research PL/I compiler for commercial CP/M-80 development",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 354,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/354"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for Digital Research PL/I-80)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_pascal_mt_plus",
+      "title": "Pascal/MT+",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "language",
+      "year": 1980,
+      "sourceMaterial": "CP/M binaries and manuals",
+      "summary": "Digital Research native-code Pascal compiler for CP/M-80",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 355,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/355"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for Pascal/MT+)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_pip",
+      "title": "Digital Research PIP",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "utility",
+      "year": 1974,
+      "sourceMaterial": "CP/M binary and source",
+      "summary": "Peripheral Interchange Program for copying files and device transfers",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 356,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/356"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for Digital Research PIP)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_ed",
+      "title": "Digital Research ED",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "utility",
+      "year": 1974,
+      "sourceMaterial": "CP/M binary and source",
+      "summary": "Standard CP/M-80 context and line text editor",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 357,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/357"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for Digital Research ED)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_asm_mac",
+      "title": "Digital Research ASM / MAC",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "utility",
+      "year": 1974,
+      "sourceMaterial": "CP/M binaries and source",
+      "summary": "Standard CP/M-80 Intel 8080 assembler and macro assembler",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 358,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/358"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for Digital Research ASM / MAC)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_ddt_sid",
+      "title": "Digital Research DDT / SID",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "utility",
+      "year": 1974,
+      "sourceMaterial": "CP/M binaries and source",
+      "summary": "Dynamic Debugging Tool and Symbolic Instruction Debugger for 8080 CP/M",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 359,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/359"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for Digital Research DDT / SID)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_modem7_xmodem",
+      "title": "MODEM7 / XMODEM",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "utility",
+      "year": 1977,
+      "sourceMaterial": "CPMUG assembly source",
+      "summary": "Foundational CP/M telecom program and XMODEM error-checking protocol",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 360,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/360"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for MODEM7 / XMODEM)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_kermit80",
+      "title": "Kermit-80",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "utility",
+      "year": 1982,
+      "sourceMaterial": "Columbia Kermit assembly source",
+      "summary": "Terminal emulator and Kermit file-transfer utility for CP/M-80",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 361,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/361"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for Kermit-80)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_cpm_zork",
+      "title": "Zork I, II, & III (CP/M)",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "game",
+      "year": 1980,
+      "sourceMaterial": "Z-machine interpreter and story",
+      "summary": "8080 CP/M Z-machine interpreter running the Infocom fiction catalog",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 362,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/362"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for Zork I, II, & III (CP/M))",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ],
+      "derivedFrom": [
+        "sw_pdp10_adventure_zork"
+      ]
+    },
+    {
+      "id": "sw_cpm_adventure",
+      "title": "Colossal Cave Adventure (CP/M)",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "game",
+      "year": 1979,
+      "sourceMaterial": "CPMUG Fortran/BDS C source",
+      "summary": "Early CP/M-80 port of Colossal Cave Adventure via CPMUG",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 363,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/363"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for Colossal Cave Adventure (CP/M))",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ],
+      "derivedFrom": [
+        "sw_pdp10_adventure_zork"
+      ]
+    },
+    {
+      "id": "sw_cpm_super_star_trek",
+      "title": "Super Star Trek",
+      "system": "altair_8800",
+      "layer": "software",
+      "category": "game",
+      "year": 1978,
+      "sourceMaterial": "MBASIC source listing",
+      "summary": "Classic CP/M text game distributed as MBASIC source code",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 364,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/364"
+      },
+      "image": {
+        "src": "images/system_altair_8800.jpg",
+        "alt": "MITS Altair 8800 (representative photo for Super Star Trek)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:HomeComputerMuseum_-_MITS_Altair_8800.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_z80_turbo_pascal",
+      "title": "Borland Turbo Pascal (CP/M)",
+      "system": "osborne_1",
+      "layer": "software",
+      "category": "language",
+      "year": 1983,
+      "sourceMaterial": "CP/M Z80 binary and manuals",
+      "summary": "Classic Z80-only Borland Turbo Pascal IDE and compiler for CP/M-80",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 365,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/365"
+      },
+      "image": {
+        "src": "images/system_osborne_1.jpg",
+        "alt": "Osborne 1 (representative photo for Borland Turbo Pascal (CP/M))",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Osborne_1_open.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_z80_zcpr",
+      "title": "ZCPR / Z-System",
+      "system": "osborne_1",
+      "layer": "os",
+      "category": "operating-system",
+      "year": 1982,
+      "sourceMaterial": "Archival Z80 assembly source",
+      "summary": "Enhanced Z80-only CP/M command processor replacement and environment",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 366,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/366"
+      },
+      "image": {
+        "src": "images/system_osborne_1.jpg",
+        "alt": "Osborne 1 (representative photo for ZCPR / Z-System)",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Osborne_1_open.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
+    },
+    {
+      "id": "sw_z80_vde",
+      "title": "VDE (Video Display Editor)",
+      "system": "osborne_1",
+      "layer": "software",
+      "category": "application",
+      "year": 1985,
+      "sourceMaterial": "CP/M Z80 binary and manuals",
+      "summary": "Popular WordStar-compatible Z80-only full-screen CP/M editor",
+      "issue": {
+        "repo": "hevangel/ai_sw_engineer",
+        "number": 367,
+        "url": "https://github.com/hevangel/ai_sw_engineer/issues/367"
+      },
+      "image": {
+        "src": "images/system_osborne_1.jpg",
+        "alt": "Osborne 1 (representative photo for VDE (Video Display Editor))",
+        "representative": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Osborne_1_open.jpg"
+      },
+      "dependsOn": [
+        "sw_cpm22"
+      ]
     }
   ]
 }
