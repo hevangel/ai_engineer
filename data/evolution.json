@@ -2,7 +2,7 @@
   "language": "en",
   "themeColor": "#f6f5f0",
   "title": "Evolution tutorials | AI Engineer",
-  "metaDescription": "Tutorials tracing how computer hardware changed: x86, buses, displays, graphics and memory.",
+  "metaDescription": "Tutorials tracing how computer hardware changed: x86, buses, displays, graphics, memory and audio.",
   "skip": "Skip to the tutorials",
   "home": "AI Engineer timeline",
   "heading": "Evolution tutorials",
@@ -47,6 +47,13 @@
       "status": "Published",
       "site": "https://hevangel.github.io/memory-evolution/",
       "repo": "https://github.com/hevangel/memory-evolution"
+    },
+    {
+      "title": "Audio evolution",
+      "description": "PC speaker, sound chips, FM synthesis, wavetable, PCM and perceptual codecs, with sound you can play.",
+      "status": "In preparation, site not published yet",
+      "site": "https://hevangel.github.io/audio-evolution/",
+      "repo": "https://github.com/hevangel/audio-evolution"
     }
   ]
 }

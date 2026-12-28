@@ -682,3 +682,6 @@
 [submodule "evolution/memory-evolution"]
 	path = evolution/memory-evolution
 	url = https://github.com/hevangel/memory-evolution.git
+[submodule "evolution/audio-evolution"]
+	path = evolution/audio-evolution
+	url = https://github.com/hevangel/audio-evolution.git

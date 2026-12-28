@@ -14,7 +14,7 @@ test('front page lists every tutorial with escaped JSON text',async()=>{
  const data=JSON.parse(await read('data/evolution.json'));
  data.intro='<b>&';
  const page=renderEvolution(await read('templates/evolution.html'),data);
- assert.equal(data.tutorials.length,5);
+ assert.equal(data.tutorials.length,6);
  for(const tutorial of data.tutorials){assert(page.includes(`href="${tutorial.site}"`));assert(page.includes(`href="${tutorial.repo}"`));}
  assert(page.includes('&lt;b&gt;&amp;'));
  assert(!page.includes('{{')&&!page.includes('<script'));

@@ -34,6 +34,7 @@ All changes to this repository are made by AI coding agents. Humans do not edit 
 | `evolution/display-evolution/` | Interactive static tutorial on computer display evolution; owned by that repository |
 | `evolution/graphics-evolution/` | Tutorial on computer graphics evolution; owned by that repository |
 | `evolution/memory-evolution/` | Tutorial on computer memory evolution; owned by that repository |
+| `evolution/audio-evolution/` | Tutorial on computer audio evolution; owned by that repository |
 | `learning/` | Pinned textbook study/reference repositories and their local index |
 | `spec/` | Repository governance, website maintenance, cross-project roadmap, project manager instructions and dependency inventory |
 | `.gitmodules` | Canonical submodule URLs; the root Git tree pins each submodule commit |
