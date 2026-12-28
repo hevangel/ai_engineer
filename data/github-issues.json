@@ -2942,6 +2942,77 @@
           "projectItemId": "PVTI_lAHOALQ9dM4BoWAFzhG0V5I"
         }
       ]
+    },
+    {
+      "issue": {
+        "repo": "hevangel/ai_hw_engineer",
+        "number": 479,
+        "url": "https://github.com/hevangel/ai_hw_engineer/issues/479"
+      },
+      "title": "[Chip] Intel iAPX 432 family — GDP, Interface Processor, BIU and MCU",
+      "path": "design/intel_iapx432",
+      "members": [
+        {
+          "part": "43201",
+          "paths": [],
+          "existingIssue": null,
+          "issue": {
+            "repo": "hevangel/ai_hw_engineer",
+            "number": 480,
+            "url": "https://github.com/hevangel/ai_hw_engineer/issues/480",
+            "nodeId": "I_kwDOUDSvDc8AAAABqKzORg"
+          },
+          "projectItemId": "PVTI_lAHOALQ9dM4BoWAFzhTDPRU"
+        },
+        {
+          "part": "43202",
+          "paths": [],
+          "existingIssue": null,
+          "issue": {
+            "repo": "hevangel/ai_hw_engineer",
+            "number": 481,
+            "url": "https://github.com/hevangel/ai_hw_engineer/issues/481",
+            "nodeId": "I_kwDOUDSvDc8AAAABqKzOZQ"
+          },
+          "projectItemId": "PVTI_lAHOALQ9dM4BoWAFzhTDPRQ"
+        },
+        {
+          "part": "43203",
+          "paths": [],
+          "existingIssue": null,
+          "issue": {
+            "repo": "hevangel/ai_hw_engineer",
+            "number": 482,
+            "url": "https://github.com/hevangel/ai_hw_engineer/issues/482",
+            "nodeId": "I_kwDOUDSvDc8AAAABqKzOnQ"
+          },
+          "projectItemId": "PVTI_lAHOALQ9dM4BoWAFzhTDPRo"
+        },
+        {
+          "part": "43204",
+          "paths": [],
+          "existingIssue": null,
+          "issue": {
+            "repo": "hevangel/ai_hw_engineer",
+            "number": 483,
+            "url": "https://github.com/hevangel/ai_hw_engineer/issues/483",
+            "nodeId": "I_kwDOUDSvDc8AAAABqKzO3A"
+          },
+          "projectItemId": "PVTI_lAHOALQ9dM4BoWAFzhTDPR8"
+        },
+        {
+          "part": "43205",
+          "paths": [],
+          "existingIssue": null,
+          "issue": {
+            "repo": "hevangel/ai_hw_engineer",
+            "number": 484,
+            "url": "https://github.com/hevangel/ai_hw_engineer/issues/484",
+            "nodeId": "I_kwDOUDSvDc8AAAABqKzO6w"
+          },
+          "projectItemId": "PVTI_lAHOALQ9dM4BoWAFzhTDPSQ"
+        }
+      ]
     }
   ],
   "implementationInventory": [

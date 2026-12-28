@@ -224,6 +224,10 @@
     {
       "issue": "https://github.com/hevangel/ai_engineer/issues/49",
       "reason": "Bus infrastructure or reconstruction workflow, not a concrete historical expansion-card model."
+    },
+    {
+      "issue": "https://github.com/hevangel/ai_hw_engineer/issues/445",
+      "reason": "Datapoint 2200 uses a discrete TTL CPU; rejected as a separate [Chip] issue and consolidated into ai_hw_engineer#446."
     }
   ]
 }

@@ -2,6 +2,20 @@
   "version": 1,
   "description": "Curated Commons search queries and title filters. They do not establish photo identity; inspect and qualify every selected photograph.",
   "selections": {
+    "chip_intel_pentium_ii": {
+      "query": "File:Pentium II 300 Deschutes - SL2W8-4428.jpg",
+      "titlePattern": {
+        "source": "Pentium II 300 Deschutes",
+        "flags": "i"
+      }
+    },
+    "chip_intel_pentium_iii": {
+      "query": "File:KL Intel Pentium III Coppermine.jpg",
+      "titlePattern": {
+        "source": "KL Intel Pentium III Coppermine",
+        "flags": "i"
+      }
+    },
     "system_micral_n": {
       "query": "\"Micral N\"",
       "titlePattern": {
@@ -436,6 +450,13 @@
         "flags": "i"
       }
     },
+    "chip_intel_iapx432": {
+      "query": "File:Intel C43202 chip (15597749830).jpg",
+      "titlePattern": {
+        "source": "^File:Intel C43202 chip \\(15597749830\\)\\.jpg$",
+        "flags": "i"
+      }
+    },
     "amd_am27xx": {
       "query": "File:EPROM AMD AM2716.JPG",
       "titlePattern": {
@@ -494,7 +515,8 @@
     "amd_am9511",
     "amd_amz8000",
     "amd_am27xx",
-    "amd_am29xxx"
+    "amd_am29xxx",
+    "chip_intel_iapx432"
   ],
   "excludeTitles": {
     "card_adlib": {
@@ -528,6 +550,9 @@
     "userAgent": "AIEngineerTimeline/1.0 (historical hardware catalog; github.com/hevangel/ai_engineer)"
   },
   "requireExact": [
+    "chipset_amd_640",
+    "chipset_amd_750",
+    "chipset_amd_760",
     "amd_am2501",
     "amd_am9102",
     "amd_am9517",
@@ -544,6 +569,7 @@
     "amd_am9518",
     "amd_am9519",
     "amd_amz8000",
+    "chip_intel_iapx432",
     "amd_am26xx",
     "amd_am27xx",
     "amd_am28xx",
